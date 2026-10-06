@@ -87,12 +87,12 @@ const Hero = () => {
 
         {/* Left Intro Column */}
         <div className="lg:col-span-7 space-y-6 text-left order-2 lg:order-1 animate-slide-up">
-          <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50">
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/60 dark:border-cyan-500/25 shadow-sm">
             <span className="flex h-2.5 w-2.5 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
             </span>
-            <span className="text-xs sm:text-sm font-medium text-indigo-700 dark:text-indigo-300">
+            <span className="text-xs sm:text-sm font-semibold text-indigo-700 dark:text-cyan-300">
               Open to Work & Freelance Collaborations
             </span>
           </div>
@@ -105,33 +105,33 @@ const Hero = () => {
               Raju Kumar
             </h1>
             <div className="h-10 sm:h-12 flex items-center">
-              <span className="text-xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400">
+              <span className="text-xl sm:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-sky-500 to-cyan-500 dark:from-indigo-400 dark:via-sky-300 dark:to-cyan-300">
                 {text}
               </span>
-              <span className="w-[3px] h-6 sm:h-8 ml-1 bg-indigo-600 dark:bg-indigo-400 animate-cursor-blink"></span>
+              <span className="w-[3px] h-6 sm:h-8 ml-1 bg-cyan-500 dark:bg-cyan-400 animate-cursor-blink"></span>
             </div>
           </div>
 
-          <p className="text-base sm:text-lg text-slate-700 dark:text-slate-350 max-w-xl leading-relaxed">
-            I architect full-stack MERN applications featuring real-time WebSockets, Redux Toolkit state stores, 2FA auth security, AI assistant integration, and MongoDB database schema design. Creator of <strong>Talk-Sphere</strong> and <strong>Glam Beauty</strong>.
+          <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 max-w-xl leading-relaxed font-normal">
+            I architect full-stack MERN applications featuring real-time WebSockets & WebRTC, Redux Toolkit state stores, 2FA auth security, Google Gemini AI integration, and MongoDB database schema design. Creator of <strong className="text-indigo-600 dark:text-cyan-300 font-semibold">Talk-Sphere</strong> and <strong className="text-indigo-600 dark:text-cyan-300 font-semibold">Glam Beauty</strong>.
           </p>
 
           {/* Quick Tech Badge Highlights */}
           <div className="flex flex-wrap gap-2 pt-1">
-            {['React.js', 'Node.js & Express', 'MongoDB', 'Socket.io', 'Redux Toolkit', '2FA & JWT Auth', 'AI API Integration'].map((badge, idx) => (
-              <span key={idx} className="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+            {['React.js', 'Node.js & Express', 'MongoDB', 'Socket.io & WebRTC', 'Google Gemini AI', 'Redux Toolkit', 'Razorpay SDK', '2FA & JWT Auth'].map((badge, idx) => (
+              <span key={idx} className="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800/90 text-slate-700 dark:text-slate-300 hover:border-cyan-500/40 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">
                 {badge}
               </span>
             ))}
           </div>
 
           {/* Social Links */}
-          <div className="flex items-center space-x-4 pt-2">
+          <div className="flex items-center space-x-3.5 pt-2">
             <a
               href="https://github.com/raju95yadav"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-xl glass border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:scale-105 transition-all"
+              className="p-3 rounded-xl glass border border-slate-200 dark:border-slate-800/80 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-cyan-300 hover:scale-105 active:scale-95 transition-all"
               aria-label="GitHub Profile"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
@@ -140,15 +140,16 @@ const Hero = () => {
               href="https://www.linkedin.com/in/raju-kumar-774497334"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-3 rounded-xl glass border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:scale-105 transition-all"
+              className="p-3 rounded-xl glass border border-slate-200 dark:border-slate-800/80 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-cyan-300 hover:scale-105 active:scale-95 transition-all"
               aria-label="LinkedIn Profile"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
             </a>
             <a
-              href="tel:9406031628"
-              className="p-3 rounded-xl glass border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:scale-105 transition-all"
+              href="tel:+919576207053"
+              className="p-3 rounded-xl glass border border-slate-200 dark:border-slate-800/80 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-cyan-300 hover:scale-105 active:scale-95 transition-all"
               aria-label="Call Raju"
+              title="+91 9576207053"
             >
               <Phone size={20} />
             </a>
@@ -158,7 +159,7 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row flex-wrap gap-3.5 pt-4">
             <button
               onClick={() => handleScrollTo('projects')}
-              className="inline-flex items-center justify-center space-x-2 px-7 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center space-x-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold shadow-lg shadow-indigo-600/25 hover:shadow-cyan-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
             >
               <Eye size={18} />
               <span>View Projects</span>
@@ -169,7 +170,7 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Download Raju Kumar Resume PDF"
-              className="inline-flex items-center justify-center space-x-2 px-7 py-3.5 rounded-xl glass border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 font-semibold hover:scale-[1.02] active:scale-[0.98] transition-all"
+              className="inline-flex items-center justify-center space-x-2 px-7 py-3.5 rounded-xl glass border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 font-semibold hover:border-cyan-500/30 hover:scale-[1.02] active:scale-[0.98] transition-all"
             >
               <Download size={18} />
               <span>Download Resume</span>
@@ -177,15 +178,15 @@ const Hero = () => {
           </div>
         </div>
 
-        {/* Right Photo Column */}
+        {/* Right Photo Column: Refined Ambient Aura */}
         <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
-          <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 group">
-            {/* Glowing Decorative Background rings */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-3xl rotate-6 opacity-30 group-hover:rotate-12 transition-transform duration-500 blur-xl"></div>
-            <div className="absolute inset-0 bg-gradient-to-bl from-pink-500 to-violet-500 rounded-3xl -rotate-3 opacity-25 group-hover:-rotate-6 transition-transform duration-500 blur-xl"></div>
+          <div className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-92 md:h-92 group">
+            {/* Elegant Soft Ambient Radial Lighting */}
+            <div className="absolute -inset-4 bg-gradient-to-tr from-indigo-600/30 via-sky-500/20 to-cyan-400/30 rounded-3xl blur-2xl opacity-60 group-hover:opacity-85 transition-opacity duration-700"></div>
+            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500/20 to-cyan-500/20 rounded-3xl blur-md opacity-40"></div>
 
             {/* Main Picture Frame */}
-            <div className="relative w-full h-full rounded-3xl overflow-hidden border-2 border-slate-200/50 dark:border-slate-800/50 shadow-2xl glass p-3 hover:scale-[1.01] transition-transform duration-500">
+            <div className="relative w-full h-full rounded-3xl overflow-hidden border border-slate-200/80 dark:border-cyan-500/25 shadow-2xl glass p-3 hover:scale-[1.01] transition-transform duration-500">
               <img
                 src={avatarImg}
                 alt="Raju Kumar"

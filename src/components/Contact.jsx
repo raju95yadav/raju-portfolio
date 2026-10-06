@@ -49,15 +49,15 @@ const Contact = () => {
         <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Get In Touch
         </h2>
-        <div className="w-16 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 mx-auto mt-4 rounded-full"></div>
-        <p className="mt-4 text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+        <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-cyan-400 mx-auto mt-4 rounded-full"></div>
+        <p className="mt-4 text-slate-600 dark:text-slate-300 text-base leading-relaxed">
           Open to full-stack engineering roles, project collaborations, and freelance opportunities.
         </p>
       </div>
 
       <div className="max-w-xl mx-auto w-full">
         <div className="flex flex-col gap-4">
-          <div className="glass p-6 sm:p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800/60 shadow-xl flex flex-col justify-center gap-6">
+          <div className="glass p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 shadow-xl flex flex-col justify-center gap-6 hover:border-cyan-500/30 transition-colors">
             <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 text-center">
               Direct Contact Channels
             </h3>
@@ -69,7 +69,7 @@ const Contact = () => {
                     href={info.link}
                     target={info.link.startsWith('http') ? '_blank' : '_self'}
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 hover:border-indigo-500/50 dark:hover:border-indigo-400/50 hover:scale-[1.01] transition-all"
+                    className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 hover:border-cyan-500/50 dark:hover:border-cyan-400/50 hover:scale-[1.01] transition-all"
                   >
                     <div className="flex items-center space-x-4">
                       <div className="p-3 bg-white dark:bg-slate-800 rounded-xl shadow-md flex-shrink-0">

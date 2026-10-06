@@ -57,9 +57,9 @@ const About = () => {
         <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           About Me
         </h2>
-        <div className="w-16 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 mx-auto mt-4 rounded-full"></div>
-        <p className="mt-4 text-slate-600 dark:text-slate-400 text-base leading-relaxed">
-          Full-Stack Software Engineer passionate about real-time communication, microservices, Redux state management, and production-grade security architectures.
+        <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-cyan-400 mx-auto mt-4 rounded-full"></div>
+        <p className="mt-4 text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+          Full-Stack Software Engineer passionate about real-time communication, WebRTC video calling, Redux Toolkit state architecture, and production-grade security systems.
         </p>
       </div>
 

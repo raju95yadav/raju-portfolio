@@ -39,7 +39,7 @@ function App() {
       {isLoading ? (
         <LoadingScreen />
       ) : (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 selection:bg-indigo-500/30 transition-colors duration-300 relative bg-gradient-mesh">
+        <div className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-100 selection:bg-indigo-500/25 transition-colors duration-300 relative bg-gradient-mesh">
 
           <Navbar theme={theme} toggleTheme={toggleTheme} />
           

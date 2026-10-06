@@ -34,13 +34,13 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
       ></div>
 
       {/* Modal Container */}
-      <div className="relative bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-slate-200/80 dark:border-slate-800/80 z-10 animate-slide-up max-h-[92vh] flex flex-col">
+      <div className="relative bg-white dark:bg-[#0b1120] w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 dark:border-cyan-500/20 z-10 animate-slide-up max-h-[92vh] flex flex-col">
         
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md sticky top-0 z-20 flex flex-col gap-3">
+        <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/90 dark:bg-[#070b14]/90 backdrop-blur-md sticky top-0 z-20 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <span className="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/40">
+              <span className="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider bg-indigo-50 dark:bg-cyan-950/60 text-indigo-700 dark:text-cyan-300 border border-indigo-200/60 dark:border-cyan-500/30">
                 Case Study
               </span>
               <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -49,7 +49,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
             </div>
             <button 
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               aria-label="Close modal"
             >
               <X size={20} />
@@ -67,7 +67,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-cyan-500/40 hover:text-cyan-600 dark:hover:text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                 <span>Repo</span>
@@ -76,7 +76,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white hover:from-indigo-500 hover:to-cyan-500 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors"
               >
                 <ExternalLink size={14} />
                 <span>Live Demo</span>
@@ -90,10 +90,10 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
               <button
                 key={t.id}
                 onClick={() => setActiveTab(t.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap ${
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === t.id
-                    ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200/80 dark:border-slate-700/60'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                    ? 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow-sm'
+                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60'
                 }`}
               >
                 {t.icon}
@@ -283,14 +283,14 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 backdrop-blur-md">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/90 dark:bg-[#070b14]/90 backdrop-blur-md">
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">
             Project: <strong className="text-slate-800 dark:text-slate-200">{project.title}</strong>
           </span>
           <div className="flex justify-end gap-3 w-full sm:w-auto">
             <button
               onClick={onClose}
-              className="px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
               Close Window
             </button>
@@ -298,7 +298,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center space-x-1.5 px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-md shadow-indigo-600/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center space-x-1.5 px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white hover:from-indigo-500 hover:to-cyan-500 shadow-md shadow-indigo-600/20 hover:shadow-cyan-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <ExternalLink size={16} />
               <span>Visit Live App</span>

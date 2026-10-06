@@ -40,11 +40,11 @@ const Experience = () => {
       icon: <Briefcase className="text-emerald-600 dark:text-emerald-400" size={24} />,
       description: "Engineered robust full-stack MERN applications featuring real-time WebSockets, state management, and multi-tier user role portals.",
       highlights: [
-        "Architected Talk-Sphere: A real-time socket communication suite with embedded AI copilot assistance and live user status.",
-        "Designed Glam Beauty: Enterprise e-commerce portal with 4-role RBAC authorization and Redux Toolkit state synchronization.",
+        "Architected Talk-Sphere: Real-time communication platform with WebRTC P2P HD audio/video calling, streaming Google Gemini AI assistant, and WaveSurfer.js audio waveforms.",
+        "Engineered Glam Beauty: Enterprise e-commerce portal with Razorpay payment checkout, Recharts analytics dashboards with MongoDB aggregations, and 4-role RBAC security.",
         "Implemented 2FA authentication, JWT cookie encryption, and optimized REST APIs with MongoDB document relationships."
       ],
-      technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "Redux Toolkit", "JWT / 2FA Auth"]
+      technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.io", "WebRTC", "Google Gemini API", "Razorpay SDK", "Recharts", "Redux Toolkit", "JWT / 2FA Auth"]
     }
   ];
 
@@ -84,15 +84,15 @@ const Experience = () => {
     <section id="experience" className="py-12 relative">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 mb-4">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-cyan-300 border border-indigo-200/60 dark:border-cyan-500/25 mb-4 shadow-sm">
           <Briefcase size={14} />
           <span>Work & Research Experience</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Experience & Achievements
         </h2>
-        <div className="w-12 h-1 bg-indigo-600 dark:bg-indigo-400 mx-auto mt-4 rounded-full"></div>
-        <p className="mt-4 text-slate-600 dark:text-slate-400">
+        <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-cyan-400 mx-auto mt-4 rounded-full"></div>
+        <p className="mt-4 text-slate-600 dark:text-slate-300">
           Hands-on research internship experience at NIT Jamshedpur alongside full-stack engineering accomplishments.
         </p>
       </div>

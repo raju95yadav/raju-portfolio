@@ -28,7 +28,7 @@ const Footer = () => {
             <a
               href="#home"
               onClick={handleScrollToTop}
-              className="text-lg font-bold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-indigo-600 dark:from-violet-400 dark:to-indigo-400 font-sans"
+              className="text-lg font-bold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-sky-400 to-cyan-400 font-sans hover:opacity-90 transition-opacity"
             >
               RAJU.DEV
             </a>
@@ -38,7 +38,7 @@ const Footer = () => {
           </div>
 
           {/* Core Tech Stack Branding Tag */}
-          <div className="flex items-center space-x-1.5 px-4 py-2 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200/30 dark:border-slate-800/30 text-xs sm:text-sm text-slate-600 dark:text-slate-400 shadow-sm">
+          <div className="flex items-center space-x-1.5 px-4 py-2 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200/50 dark:border-slate-800/50 text-xs sm:text-sm text-slate-600 dark:text-slate-400 shadow-sm">
             <span>Built with React + Tailwind</span>
             <span className="text-slate-300 dark:text-slate-700">|</span>
             <span>Deployed on Vercel</span>
@@ -52,7 +52,7 @@ const Footer = () => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all hover:scale-105"
+                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-cyan-300 hover:border-cyan-500/40 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all hover:scale-105"
                 aria-label={link.label}
               >
                 {link.icon}

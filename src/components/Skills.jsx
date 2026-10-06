@@ -153,16 +153,16 @@ const Skills = () => {
     <section id="skills" ref={sectionRef} className="py-10 relative">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 mb-2">
-          <Sparkles className="text-indigo-600 dark:text-indigo-400" size={14} />
-          <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/60 dark:border-cyan-500/25 mb-2 shadow-sm">
+          <Sparkles className="text-indigo-600 dark:text-cyan-400" size={14} />
+          <span className="text-xs font-semibold text-indigo-700 dark:text-cyan-300 uppercase tracking-wider">
             Technical Skillset Matrix
           </span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Skills & Technologies Applied
         </h2>
-        <div className="w-16 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 mx-auto mt-3 rounded-full"></div>
+        <div className="w-20 h-1 bg-gradient-to-r from-indigo-500 via-sky-400 to-cyan-400 mx-auto mt-3 rounded-full"></div>
         <p className="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
           Technical skills extracted directly from my official resume.
         </p>

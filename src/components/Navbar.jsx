@@ -76,14 +76,14 @@ const Navbar = ({ theme, toggleTheme }) => {
           <a 
             href="#home" 
             onClick={(e) => handleNavClick(e, 'home')}
-            className="text-xl sm:text-2xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 dark:from-violet-400 dark:via-indigo-400 dark:to-purple-400 font-sans cursor-pointer hover:opacity-90 transition-opacity"
+            className="text-xl sm:text-2xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-sky-400 to-cyan-400 font-sans cursor-pointer hover:opacity-90 transition-opacity"
             title="Return to top"
           >
             RAJU<span className="text-slate-900 dark:text-slate-100 font-light">.DEV</span>
           </a>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center space-x-1.5 bg-slate-100/80 dark:bg-slate-900/80 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 backdrop-blur-md">
+          <div className="hidden lg:flex items-center space-x-1.5 bg-slate-100/90 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md">
             {navLinks.map((link) => {
               if (link.isCta) {
                 return (
@@ -91,7 +91,7 @@ const Navbar = ({ theme, toggleTheme }) => {
                     key={link.id}
                     href={`#${link.id}`}
                     onClick={(e) => handleNavClick(e, link.id)}
-                    className="ml-1 px-4 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-500 rounded-xl shadow-md shadow-indigo-600/20 hover:scale-105 active:scale-95 transition-all"
+                    className="ml-1 px-4 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 rounded-xl shadow-md shadow-indigo-600/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"
                   >
                     {link.label}
                   </a>
@@ -102,9 +102,9 @@ const Navbar = ({ theme, toggleTheme }) => {
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={(e) => handleNavClick(e, link.id)}
-                  className={`relative px-3.5 py-1.5 text-xs font-semibold transition-all rounded-xl ${
+                  className={`relative px-3.5 py-1.5 text-xs font-semibold transition-all rounded-xl cursor-pointer ${
                     activeSection === link.id
-                      ? 'text-indigo-700 dark:text-indigo-300 bg-white dark:bg-slate-800 shadow-sm border border-slate-200/60 dark:border-slate-700/60 font-bold'
+                      ? 'text-cyan-600 dark:text-cyan-300 bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-cyan-500/30 font-bold'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
