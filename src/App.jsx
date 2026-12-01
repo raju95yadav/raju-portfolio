@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -8,6 +9,7 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import LoadingScreen from './components/LoadingScreen';
+import { AmbientBackground, ScrollProgressBar } from './components/MotionPrimitives';
 
 function App() {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
@@ -26,24 +28,32 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2000);
+    }, 1750);
     return () => clearTimeout(timer);
   }, []);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   return (
-    <>
+    <AnimatePresence mode="wait">
       {isLoading ? (
-        <LoadingScreen />
+        <LoadingScreen key="loader" onSkip={() => setIsLoading(false)} />
       ) : (
-        <div className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-100 selection:bg-indigo-500/25 transition-colors duration-300 relative bg-gradient-mesh">
+        <motion.div
+          key="app-shell"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.55, ease: 'easeOut' }}
+          className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-100 selection:bg-indigo-500/25 transition-colors duration-300 relative bg-gradient-mesh"
+        >
+          <ScrollProgressBar />
+          <AmbientBackground />
 
           <Navbar theme={theme} toggleTheme={toggleTheme} />
-          
-          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-24 sm:space-y-32">
+
+          <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-24 sm:space-y-32">
             <Hero />
             <About />
             <Skills />
@@ -51,11 +61,11 @@ function App() {
             <Experience />
             <Contact />
           </main>
-          
+
           <Footer />
-        </div>
+        </motion.div>
       )}
-    </>
+    </AnimatePresence>
   );
 }
 
