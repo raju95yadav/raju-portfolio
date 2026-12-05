@@ -13,6 +13,14 @@ import Footer from './components/Footer';
 import LoadingScreen from './components/LoadingScreen';
 import { ScrollProgressBar } from './components/MotionPrimitives';
 
+const HERO_BACK_TICKER_ITEMS = [
+  'B.TECH CSE GGV BILASPUR',
+  'NIT JAMSHEDPUR INTERN',
+  'SYSTEM ARCHITECTURE',
+  'FULL-STACK MERN',
+  'DISTRIBUTED REAL-TIME',
+];
+
 const STACK_TICKER_ITEMS = [
   'REACT 19',
   'NODE.JS & EXPRESS 5',
@@ -69,11 +77,15 @@ function App() {
               <Hero />
             </div>
 
-            {/* Placement 1: Black Tilted Tape directly below Hero */}
+            {/* Placement 1: Dual Opposing Crossed Tapes directly below Hero */}
             <AngledMarquee
+              crossedBackItems={HERO_BACK_TICKER_ITEMS}
               items={STACK_TICKER_ITEMS}
               variant="black"
-              speedSeconds={34}
+              direction="left"
+              tiltClass="-rotate-1"
+              speedSeconds={28}
+              crossedBackSpeedSeconds={32}
               ariaLabel="Core engineering technologies"
             />
 
@@ -87,7 +99,8 @@ function App() {
             <AngledMarquee
               items={IMPACT_TICKER_ITEMS}
               variant="crimson"
-              speedSeconds={26}
+              direction="left"
+              speedSeconds={28}
               ariaLabel="Key internship and engineering milestones"
             />
 

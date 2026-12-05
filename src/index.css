@@ -29,25 +29,26 @@
   --animate-spin-slow: spin 16s linear infinite;
   --animate-spin-reverse-slow: spinReverse 22s linear infinite;
   --animate-cursor-blink: cursorBlink 0.85s step-end infinite;
-  --animate-marquee: marquee 32s linear infinite;
-  --animate-marquee-reverse: marqueeReverse 36s linear infinite;
+}
 
-  @keyframes spinReverse {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
-  }
-  @keyframes cursorBlink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-  }
-  @keyframes marquee {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
-  }
-  @keyframes marqueeReverse {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0%); }
-  }
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeReverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
 }
 
 @layer base {
@@ -143,7 +144,23 @@
   font-family: var(--font-script);
 }
 
-/* Pause marquee on hover */
+/* Seamless Marquee Utilities (kept outside @theme so Tailwind v4 never strips keyframes) */
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeReverse 28s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover,
 .marquee-track:hover {
   animation-play-state: paused;
 }
