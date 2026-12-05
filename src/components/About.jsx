@@ -1,304 +1,307 @@
-import { useRef } from 'react';
-import {
-  Award,
-  Code2,
-  GraduationCap,
-  Flame,
-  Cpu,
-  ShieldCheck,
-  Zap,
-  Globe,
-  Code,
-  Lock,
-  Sparkles,
-} from 'lucide-react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import {
-  CountUpValue,
-  SectionHeader,
-  SectionReveal,
-  SpotlightCard,
-  StaggerContainer,
-  StaggerItem,
-} from './MotionPrimitives';
+import { useState, useEffect } from 'react';
+import { ArrowRight, Layers, ShieldCheck, Cpu, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+const STACK_CARDS = [
+  {
+    id: 'nitjsr',
+    tag: 'RESEARCH INTERNSHIP',
+    metric: '2 Mos',
+    title: 'NIT Jamshedpur Frontend Engineer Intern',
+    detail: 'Hyperledger Fabric UI • BLS12-381 mcl-wasm • 5 Role Portals',
+    accentBg: 'bg-[#111111] text-[#F4F3EE]',
+    icon: <ShieldCheck size={16} />,
+    restRotate: -3,
+  },
+  {
+    id: 'talksphere',
+    tag: 'LOAD BENCHMARK',
+    metric: '2,000 VUs',
+    title: 'TalkSphere Audited Load (0% Socket Drops)',
+    detail: 'LiveKit O(N) SFU • Coturn TURN • BullMQ 768-dim RAG',
+    accentBg: 'bg-[#C81E1E] text-[#FFFFFF]',
+    icon: <Cpu size={16} />,
+    restRotate: 2,
+  },
+  {
+    id: 'glambeauty',
+    tag: 'MULTI-REPO ECOSYSTEM',
+    metric: '3 Repos',
+    title: 'Glam-Beauty Decoupled Storefront, Admin & API',
+    detail: 'React 19 + Recharts Admin • Razorpay HMAC • PDFKit GST',
+    accentBg: 'bg-[#111111] text-[#F4F3EE]',
+    icon: <Layers size={16} />,
+    restRotate: -1.5,
+  },
+  {
+    id: 'vitest',
+    tag: 'AUTOMATED QA',
+    metric: '23 / 23',
+    title: 'Vitest + RTL Automated QA Suites Passing',
+    detail: '7 Suites • Web Crypto RSA/AES Tests • 0 Failed / 0 Skipped',
+    accentBg: 'bg-[#047857] text-[#FFFFFF]',
+    icon: <CheckCircle2 size={16} />,
+    restRotate: 3,
+  },
+];
+
+const METRICS_STRIP = [
+  { value: '3+', label: 'Flagship Systems' },
+  { value: '2 Mos', label: 'NITJSR Internship' },
+  { value: '23/23', label: 'Vitest Suites' },
+  { value: '2,000 VU', label: 'Load Scale' },
+  { value: 'B.Tech CSE', label: 'GGV Bilaspur 2027' },
+];
+
+const AFFILIATIONS = [
+  { name: 'NIT Jamshedpur', sub: 'CSE Research Intern' },
+  { name: 'GGU Central University', sub: 'B.Tech CSE • 2027' },
+  { name: 'TalkSphere', sub: 'Real-Time + RAG' },
+  { name: 'Glam-Beauty', sub: '3-Repo E-Commerce' },
+];
 
 const About = () => {
-  const timelineRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 80%', 'end 75%'],
-  });
-  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const stats = [
-    {
-      icon: <Award className="text-indigo-500" size={22} />,
-      value: <CountUpValue target={3} suffix=" Flagship" />,
-      label: 'Systems & Research',
-    },
-    {
-      icon: <Code2 className="text-cyan-500" size={22} />,
-      value: <CountUpValue target={25} suffix="+" />,
-      label: 'Verified Tech Stack',
-    },
-    {
-      icon: <Cpu className="text-emerald-500" size={22} />,
-      value: <CountUpValue target={23} suffix="/23" />,
-      label: 'Vitest QA Passed',
-    },
-  ];
+  useEffect(() => {
+    if (isPaused) return undefined;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % STACK_CARDS.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isPaused, activeIndex]);
 
-  const focusTraits = [
-    {
-      icon: <Flame size={20} strokeWidth={2.3} />,
-      title: 'Real-Time Media & Document RAG',
-      description:
-        'Socket.io clusters with Redis Pub/Sub, WebRTC P2P + Coturn TURN, LiveKit O(N) SFU, and async BullMQ 768-dim vector RAG.',
-      tone: 'indigo',
-    },
-    {
-      icon: <Lock size={20} strokeWidth={2.3} />,
-      title: 'Blockchain & Client-Side Crypto',
-      description:
-        'Hyperledger Fabric REST UI, IPFS storage, Web Crypto RSA-OAEP/AES-GCM, and in-browser BLS12-381 pairing via mcl-wasm.',
-      tone: 'emerald',
-    },
-    {
-      icon: <ShieldCheck size={20} strokeWidth={2.3} />,
-      title: 'Multi-App RBAC & Payments',
-      description:
-        'Decoupled Storefront & Admin SPAs, Email OTP & Google OAuth, Cross-App SSO, Razorpay HMAC-SHA256, and PDFKit GST invoicing.',
-      tone: 'cyan',
-    },
-    {
-      icon: <Sparkles size={20} strokeWidth={2.3} />,
-      title: 'Testing & Production Scale',
-      description:
-        'Automated Vitest + React Testing Library suites (23/23 passing) and 7-scenario load testing audited up to 2,000 VUs.',
-      tone: 'violet',
-    },
-  ];
-
-  const toneStyles = {
-    indigo: 'bg-indigo-50/80 dark:bg-indigo-950/25 border-indigo-200/60 dark:border-indigo-900/40 text-indigo-600 dark:text-indigo-400',
-    emerald: 'bg-emerald-50/80 dark:bg-emerald-950/25 border-emerald-200/60 dark:border-emerald-900/40 text-emerald-600 dark:text-emerald-400',
-    cyan: 'bg-cyan-50/80 dark:bg-cyan-950/25 border-cyan-200/60 dark:border-cyan-900/40 text-cyan-600 dark:text-cyan-400',
-    violet: 'bg-violet-50/80 dark:bg-violet-950/25 border-violet-200/60 dark:border-violet-900/40 text-violet-600 dark:text-violet-400',
+  const handleNextCard = () => {
+    setActiveIndex((prev) => (prev + 1) % STACK_CARDS.length);
   };
 
-  const milestones = [
-    {
-      year: 'Late 2026',
-      title: 'TalkSphere v2 — LiveKit SFU, QR Auth & Document RAG',
-      description:
-        'Upgraded TalkSphere with LiveKit SFU group calls, HMAC-SHA1 Coturn TURN, WhatsApp-style QR device linking, BullMQ 768-dim Gemini Document RAG with cited sources, and 2,000-VU load benchmarking.',
-      icon: <Zap size={18} className="text-cyan-500" />,
-      bgIcon: 'bg-cyan-500/10',
-    },
-    {
-      year: 'Jun–Jul 2026',
-      title: 'NIT Jamshedpur Internship — Blockchain Healthcare UI',
-      description:
-        'Worked 2 months as Frontend Engineer under Dr. Dinesh Kumar (CSE, NIT Jamshedpur). Built the React 19 + Tailwind v4 interface, 5 role dashboards, L0–L3 consent matrix, IPFS upload gate, Block Explorer, and BLS12-381 mcl-wasm decryption sandbox (23/23 Vitest tests).',
-      icon: <ShieldCheck size={18} className="text-emerald-500" />,
-      bgIcon: 'bg-emerald-500/10',
-    },
-    {
-      year: '2025 – 2026',
-      title: 'Glam-Beauty — 3-Repo Cosmetics E-Commerce Ecosystem',
-      description:
-        'Engineered decoupled Customer Storefront (React 19), Admin Console (React 18 + Recharts), and Express 5 API with Email OTP/Google OAuth, Razorpay HMAC-SHA256 verification, 6-stage tracking, Cloudinary streaming, and PDFKit GST invoices.',
-      icon: <Globe size={18} className="text-indigo-500" />,
-      bgIcon: 'bg-indigo-500/10',
-    },
-    {
-      year: '2023 – 2024',
-      title: 'Core CS & Full-Stack MERN Foundations',
-      description:
-        'Initiated B.Tech in CSE at Guru Ghasidas Vishwavidyalaya, mastering JavaScript ES6+, DSA, Operating Systems, RDBMS schema design, and RESTful MERN architecture.',
-      icon: <Code size={18} className="text-violet-500" />,
-      bgIcon: 'bg-violet-500/10',
-    },
-  ];
-
   return (
-    <section id="about" className="py-12 relative">
-      <SectionHeader
-        badge="Engineer Profile"
-        icon={<Sparkles size={14} />}
-        title="About Me"
-        subtitle="Full-Stack MERN Developer & Frontend Engineer passionate about real-time WebRTC/SFU systems, Document RAG AI, decoupled e-commerce architectures, and client-side blockchain cryptography."
-      />
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Left Column: Academic Card + Animated Metrics */}
-        <SectionReveal className="lg:col-span-5 space-y-6">
-          <SpotlightCard className="glass p-7 sm:p-8 rounded-3xl border border-slate-200/70 dark:border-slate-800/80 shadow-xl space-y-6 group">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-cyan-400">
-                <GraduationCap size={20} />
-              </div>
-              <span>Academic & Research Foundation</span>
-            </h3>
-
-            <div className="space-y-4 text-left border-l-2 border-indigo-500/35 pl-4 ml-1">
-              <div>
-                <h4 className="text-base font-bold text-slate-800 dark:text-slate-100">
-                  B.Tech in Computer Science & Engineering
-                </h4>
-                <p className="text-sm font-semibold text-indigo-600 dark:text-cyan-400">
-                  Guru Ghasidas Vishwavidyalaya, Bilaspur
-                </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Expected Graduation: 2027
-                </p>
-              </div>
-
-              <div className="pt-2 border-t border-slate-200/60 dark:border-slate-800/60">
-                <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100">
-                  Summer Research Intern (Frontend Engineer)
-                </h4>
-                <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                  NIT Jamshedpur • Dept. of CSE (Jun – Jul 2026)
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3 pt-2">
-              {stats.map((stat, idx) => (
-                <motion.div
-                  key={idx}
-                  whileHover={{ y: -3, scale: 1.03 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                  className="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800/80 text-center shadow-sm hover:border-cyan-500/40"
-                >
-                  <div className="p-2 bg-slate-50 dark:bg-slate-800 rounded-xl shadow-sm mb-2">
-                    {stat.icon}
-                  </div>
-                  <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">
-                    {stat.value}
-                  </span>
-                  <span className="text-[10px] sm:text-xs text-slate-600 dark:text-slate-400 mt-1 leading-tight">
-                    {stat.label}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </SpotlightCard>
-        </SectionReveal>
-
-        {/* Right Column: Bio & 4 Focus Cards */}
-        <SectionReveal delay={0.1} className="lg:col-span-7 space-y-6 text-left">
-          <div className="space-y-4">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-              Architecting Scalable Web, Real-Time &amp; Cryptographic UIs
-            </h3>
-
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              I specialize in full-stack MERN engineering and high-security frontend architectures. During my 2-month Summer Internship at{' '}
-              <strong className="text-slate-900 dark:text-white">NIT Jamshedpur</strong>, I served as{' '}
-              <strong className="text-emerald-600 dark:text-emerald-400">Frontend Engineer</strong> for a decentralized healthcare access control framework combining Hyperledger Fabric, IPFS, Web Crypto, and in-browser BLS12-381 pairing decryption.
-            </p>
-
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Beyond research, I built <strong className="text-indigo-600 dark:text-cyan-300">TalkSphere</strong> (combining Socket.io chat, WebRTC + LiveKit SFU calls, QR linking, and BullMQ Document RAG) and{' '}
-              <strong className="text-indigo-600 dark:text-cyan-300">Glam-Beauty</strong> (a decoupled 3-repo luxury cosmetics storefront &amp; Recharts admin suite with Razorpay HMAC-SHA256 verification and PDFKit GST invoicing).
-            </p>
-          </div>
-
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            {focusTraits.map((trait, idx) => (
-              <StaggerItem key={idx}>
-                <motion.div
-                  whileHover={{ y: -3 }}
-                  className={`flex items-start space-x-3 p-4 rounded-2xl border h-full transition-shadow hover:shadow-md ${toneStyles[trait.tone]}`}
-                >
-                  <div className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/70 shadow-sm flex-shrink-0">
-                    {trait.icon}
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 dark:text-white text-sm">
-                      {trait.title}
-                    </h4>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                      {trait.description}
-                    </p>
-                  </div>
-                </motion.div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </SectionReveal>
+    <section id="about" className="py-12 sm:py-16 relative">
+      {/* Top Section Index */}
+      <div className="flex items-center justify-between border-b border-[#D4D2CA] pb-3 mb-10 sm:mb-14 font-mono text-[11px] uppercase tracking-[0.16em] text-[#5A5852]">
+        <span>01 // ABOUT &amp; PROFILE</span>
+        <span>BILASPUR &amp; JAMSHEDPUR, INDIA</span>
       </div>
 
-      {/* Scroll-Driven Journey Timeline */}
-      <div className="mt-20 pt-14 border-t border-slate-200/60 dark:border-slate-800/60">
-        <SectionReveal className="text-center max-w-3xl mx-auto mb-12">
-          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Journey &amp; Engineering Milestones
-          </h3>
-          <div className="w-16 h-1 bg-gradient-to-r from-indigo-500 to-cyan-400 mx-auto mt-3 rounded-full" />
-          <p className="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-            Progression from core CS fundamentals to production MERN systems and NIT Jamshedpur research engineering.
-          </p>
-        </SectionReveal>
+      {/* Two-Column Editorial Split */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        {/* LEFT COLUMN: Two-Tone Editorial Bio */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-7 space-y-7 text-left"
+        >
+          {/* Large Two-Tone Editorial Headline */}
+          <h2 className="text-2xl sm:text-3xl lg:text-[2.35rem] font-bold leading-[1.22] tracking-[-0.025em] text-[#78756E]">
+            <span className="text-[#111111]">Hi, I&apos;m Raju — </span>
+            <span>a Full-Stack &amp; Frontend Engineer </span>
+            <span className="text-[#111111]">
+              who builds real-time platforms, multi-repo commerce engines, and cryptographic web interfaces{' '}
+            </span>
+            <span>that actually run in production. </span>
+            <span className="text-[#111111]">
+              Three flagship systems, a NIT Jamshedpur internship, and 23/23 verified test suites later,{' '}
+            </span>
+            <span>I turn complex architecture into </span>
+            <span className="text-[#111111]">software that works far beyond localhost.</span>
+          </h2>
 
-        <div ref={timelineRef} className="relative max-w-4xl mx-auto">
-          {/* Static Track */}
-          <div className="absolute left-6 md:left-1/2 top-4 bottom-4 w-0.5 bg-slate-200 dark:bg-slate-800 -translate-x-[1px]" />
-          {/* Animated Scroll-Linked Glowing Progress Line */}
-          <motion.div
-            style={{ scaleY: lineScaleY, originY: 0 }}
-            className="absolute left-6 md:left-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-indigo-500 via-cyan-400 to-emerald-400 -translate-x-[1px] shadow-[0_0_12px_rgba(6,182,212,0.6)]"
-          />
+          {/* Concise Authentic Paragraphs */}
+          <div className="space-y-4 text-sm sm:text-[15px] text-[#5A5852] leading-relaxed max-w-2xl">
+            <p>
+              I&apos;m a B.Tech Computer Science &amp; Engineering undergraduate at{' '}
+              <strong className="text-[#111111] font-semibold">
+                Guru Ghasidas Vishwavidyalaya (GGV Bilaspur, 2027 batch)
+              </strong>
+              . I focus on building end-to-end engineering systems with measurable reliability, clean API boundaries, and crisp frontend execution.
+            </p>
+            <p>
+              In full-stack production, I engineered{' '}
+              <strong className="text-[#111111] font-semibold">TalkSphere</strong> (React 19, Express 5, Socket.io, WebRTC + LiveKit O(N) SFU calling, QR device linking, and BullMQ 768-dim Document RAG) and{' '}
+              <strong className="text-[#111111] font-semibold">Glam-Beauty</strong> (a decoupled 3-repo storefront, Recharts admin console, Razorpay HMAC-SHA256 verification, and PDFKit A4 GST invoicing).
+            </p>
+            <p>
+              During my 2-month Summer Internship as{' '}
+              <strong className="text-[#111111] font-semibold">
+                Frontend Engineer at NIT Jamshedpur
+              </strong>{' '}
+              (June–July 2026 under Dr. Dinesh Kumar), I built the React 19 + Tailwind v4 client and browser Web Crypto / BLS12-381 WASM decryption workflows for a Hyperledger Fabric healthcare access control framework.
+            </p>
+          </div>
+        </motion.div>
 
-          <div className="space-y-12">
-            {milestones.map((step, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className={`flex flex-col md:flex-row items-start relative ${
-                  idx % 2 === 0 ? 'md:flex-row-reverse' : ''
-                }`}
-              >
-                {/* Pulsing Central Node */}
-                <motion.div
-                  initial={{ scale: 0.6 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-                  className="absolute left-6 md:left-1/2 w-9 h-9 rounded-full border-4 border-slate-50 dark:border-[#070b14] flex items-center justify-center -translate-x-1/2 bg-white dark:bg-slate-900 z-10 shadow-md"
-                >
-                  <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" />
-                </motion.div>
+        {/* RIGHT COLUMN: Interactive Tilted Stacked Cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 flex flex-col items-center lg:items-end"
+        >
+          <div
+            className="w-full max-w-[21rem] sm:max-w-[23rem]"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            {/* Card Deck Stack Container */}
+            <div
+              onClick={handleNextCard}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleNextCard();
+                }
+              }}
+              aria-label="Cycle engineering highlight card"
+              className="relative h-[18.5rem] sm:h-[20rem] w-full cursor-pointer select-none focus:outline-none"
+            >
+              {STACK_CARDS.map((card, idx) => {
+                const offset =
+                  (idx - activeIndex + STACK_CARDS.length) % STACK_CARDS.length;
+                const isFront = offset === 0;
+                const rotation = isFront
+                  ? card.restRotate * 0.45
+                  : card.restRotate + offset * 0.7;
 
-                {/* Card */}
-                <div className="w-full md:w-1/2 pl-14 md:pl-0 md:px-8">
-                  <SpotlightCard className="glass p-6 rounded-3xl border border-slate-200/70 dark:border-slate-800/70 shadow-xl group text-left">
-                    <div className="flex items-center justify-between mb-3.5">
-                      <span className="text-xs font-bold font-mono tracking-wider px-3 py-1 bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-cyan-300 rounded-lg border border-indigo-200/60 dark:border-cyan-500/20">
-                        {step.year}
+                return (
+                  <motion.div
+                    key={card.id}
+                    style={{
+                      zIndex: STACK_CARDS.length - offset,
+                    }}
+                    animate={{
+                      rotate: rotation,
+                      y: offset * 10,
+                      x: offset * 4,
+                      scale: 1 - offset * 0.045,
+                      opacity: offset > 3 ? 0 : 1 - offset * 0.08,
+                    }}
+                    whileHover={isFront ? { y: -4, rotate: 0 } : {}}
+                    transition={{
+                      type: 'spring',
+                      stiffness: 260,
+                      damping: 22,
+                    }}
+                    className={`absolute inset-0 p-6 sm:p-7 border border-[#111111] rounded-none flex flex-col justify-between shadow-[6px_6px_0px_0px_rgba(17,17,17,0.12)] ${
+                      isFront ? 'bg-[#FFFFFF]' : 'bg-[#F7F6F2]'
+                    }`}
+                  >
+                    {/* Card Top Tag & Index */}
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${card.accentBg}`}
+                      >
+                        {card.icon}
+                        <span>{card.tag}</span>
                       </span>
-                      <div className={`p-2 rounded-xl ${step.bgIcon}`}>{step.icon}</div>
+                      <span className="font-mono text-xs font-bold text-[#5A5852]">
+                        0{idx + 1}/0{STACK_CARDS.length}
+                      </span>
                     </div>
-                    <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                      {step.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {step.description}
-                    </p>
-                  </SpotlightCard>
-                </div>
 
-                <div className="hidden md:block w-1/2" />
-              </motion.div>
+                    {/* Hero Metric & Title */}
+                    <div className="my-auto py-3 text-left">
+                      <div className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#111111] leading-none mb-3">
+                        {card.metric}
+                      </div>
+                      <h3 className="text-base sm:text-lg font-bold text-[#111111] leading-snug">
+                        {card.title}
+                      </h3>
+                    </div>
+
+                    {/* Footer Detail + Click Prompt */}
+                    <div className="pt-3 border-t border-[#D4D2CA] flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10px] text-[#5A5852] truncate">
+                        {card.detail}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-[#111111] flex-shrink-0">
+                        <span>Next</span>
+                        <ArrowRight size={11} />
+                      </span>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Stack Controls / Dot Indicators */}
+            <div className="mt-7 flex items-center justify-between px-1">
+              <div className="flex items-center gap-1.5">
+                {STACK_CARDS.map((c, idx) => (
+                  <button
+                    key={c.id}
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Show card ${idx + 1}: ${c.title}`}
+                    className={`h-1.5 transition-all cursor-pointer ${
+                      activeIndex === idx
+                        ? 'w-7 bg-[#111111]'
+                        : 'w-2.5 bg-[#D4D2CA] hover:bg-[#5A5852]'
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#5A5852]">
+                {isPaused ? 'Paused • Click card' : 'Auto-cycling • Click to flip'}
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* BOTTOM HAIRLINE 5-COLUMN METRICS & AFFILIATION STRIP */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-16 sm:mt-20"
+      >
+        {/* 5-Column Hairline Metrics Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-t border-b border-l border-[#D4D2CA] bg-[#F7F6F2]">
+          {METRICS_STRIP.map((item, idx) => (
+            <div
+              key={idx}
+              className={`p-5 sm:p-6 border-r border-b lg:border-b-0 border-[#D4D2CA] text-left hover:bg-[#FFFFFF] transition-colors ${
+                idx === METRICS_STRIP.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+              }`}
+            >
+              <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#111111]">
+                {item.value}
+              </div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5A5852] mt-1.5">
+                {item.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Monochrome Editorial Affiliation Badges */}
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5A5852]">
+            INSTITUTIONS &amp; ECOSYSTEMS
+          </span>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {AFFILIATIONS.map((aff) => (
+              <div
+                key={aff.name}
+                className="px-3.5 py-2 bg-[#F7F6F2] border border-[#D4D2CA] hover:border-[#111111] transition-colors flex items-center gap-2.5"
+              >
+                <span className="w-1.5 h-1.5 bg-[#111111]" />
+                <span className="text-xs font-bold text-[#111111]">{aff.name}</span>
+                <span className="font-mono text-[10px] text-[#5A5852] hidden sm:inline">
+                  / {aff.sub}
+                </span>
+              </div>
             ))}
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
