@@ -14,10 +14,10 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 
 const MODAL_TABS = [
-  { id: 'overview', label: 'Overview & Impact', icon: <Layers size={16} /> },
-  { id: 'features', label: 'Key Features', icon: <CheckCircle2 size={16} /> },
-  { id: 'architecture', label: 'System Architecture', icon: <Cpu size={16} /> },
-  { id: 'techstack', label: 'Tech Stack Matrix', icon: <Code size={16} /> },
+  { id: 'overview', label: 'Overview & Impact', icon: <Layers size={15} /> },
+  { id: 'features', label: 'Key Features', icon: <CheckCircle2 size={15} /> },
+  { id: 'architecture', label: 'Architecture', icon: <Cpu size={15} /> },
+  { id: 'techstack', label: 'Tech Matrix', icon: <Code size={15} /> },
 ];
 
 const ProjectModal = ({ project, isOpen, onClose }) => {
@@ -29,15 +29,24 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
   };
 
   useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveTab('overview');
+        onClose();
+      }
+    };
+
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = 'unset';
     }
     return () => {
       document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   return (
     <AnimatePresence>
@@ -46,75 +55,63 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
         >
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+            className="fixed inset-0 bg-[#111111]/60 backdrop-blur-[2px]"
             onClick={handleClose}
           />
 
-          {/* Modal Container */}
+          {/* Editorial Modal Container */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 24 }}
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 24 }}
-            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="relative bg-white dark:bg-[#0b1120] w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 dark:border-cyan-500/25 z-10 max-h-[92vh] flex flex-col"
+            exit={{ opacity: 0, scale: 0.96, y: 18 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="relative bg-[#F4F3EE] w-full max-w-4xl border border-[#111111] shadow-[12px_12px_0px_0px_rgba(17,17,17,0.25)] z-10 max-h-[92vh] flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/90 dark:bg-[#070b14]/90 backdrop-blur-md sticky top-0 z-20 flex flex-col gap-3">
+            <div className="px-6 py-4 border-b border-[#D4D2CA] bg-[#F7F6F2] sticky top-0 z-20 flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
-                  <span className="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider bg-indigo-50 dark:bg-cyan-950/60 text-indigo-700 dark:text-cyan-300 border border-indigo-200/60 dark:border-cyan-500/30">
-                    Case Study
+                <div className="flex items-center space-x-2.5">
+                  <span className="px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest bg-[#111111] text-[#F4F3EE]">
+                    CASE STUDY {project.index}
                   </span>
-                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                    • {project.category}
+                  <span className="font-mono text-xs text-[#5A5852]">
+                    / {project.category}
                   </span>
                 </div>
                 <button
                   onClick={handleClose}
-                  className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="p-2 border border-[#D4D2CA] hover:border-[#111111] hover:bg-[#111111] hover:text-[#F4F3EE] text-[#111111] transition-colors cursor-pointer"
                   aria-label="Close modal"
                 >
-                  <X size={20} />
+                  <X size={18} />
                 </button>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111111] tracking-tight">
                     {project.title}
                   </h3>
                   {project.subtitle && (
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      {project.subtitle}
-                    </p>
+                    <p className="text-xs text-[#5A5852] mt-0.5">{project.subtitle}</p>
                   )}
                 </div>
 
-                {/* Action Pills */}
+                {/* Action Links */}
                 <div className="flex flex-wrap items-center gap-2">
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-cyan-500/40 hover:text-cyan-600 dark:hover:text-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                      className="px-3 py-1.5 border border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#111111] hover:text-[#F4F3EE] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors"
                     >
-                      <svg
-                        className="w-3.5 h-3.5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                        <path d="M9 18c-4.51 2-5-2-7-2" />
-                      </svg>
-                      <span>Repo</span>
+                      <span>GitHub ↗</span>
                     </a>
                   )}
                   {project.secondaryLiveUrl && (
@@ -122,9 +119,9 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                       href={project.secondaryLiveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-cyan-300 hover:bg-indigo-500/20 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                      className="px-3 py-1.5 border border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#111111] hover:text-[#F4F3EE] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors"
                     >
-                      <ExternalLink size={14} />
+                      <ExternalLink size={13} />
                       <span>{project.secondaryLiveLabel || 'Admin'}</span>
                     </a>
                   )}
@@ -133,124 +130,108 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white hover:from-indigo-500 hover:to-cyan-500 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-colors"
+                      className="px-3.5 py-1.5 bg-[#111111] text-[#F4F3EE] border border-[#111111] hover:bg-[#2A2A2A] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors"
                     >
-                      <ExternalLink size={14} />
+                      <ExternalLink size={13} />
                       <span>Live Demo</span>
                     </a>
                   ) : (
-                    <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5">
-                      <ShieldCheck size={14} />
-                      <span>NIT Jamshedpur Research</span>
+                    <span className="px-3 py-1.5 bg-[#111111] text-[#F4F3EE] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                      <ShieldCheck size={13} />
+                      <span>NITJSR Research</span>
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Modal Navigation Tabs with sliding layoutId pill */}
-              <div className="flex items-center space-x-1 border-t border-slate-200/60 dark:border-slate-800/80 pt-2 overflow-x-auto">
+              {/* Tabs */}
+              <div className="flex items-center space-x-1.5 border-t border-[#D4D2CA] pt-3 overflow-x-auto">
                 {MODAL_TABS.map((t) => {
                   const active = activeTab === t.id;
                   return (
                     <button
                       key={t.id}
                       onClick={() => setActiveTab(t.id)}
-                      className={`relative px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`px-3.5 py-2 border font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer ${
                         active
-                          ? 'text-white'
-                          : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                          ? 'bg-[#111111] text-[#F4F3EE] border-[#111111]'
+                          : 'bg-[#FFFFFF] text-[#5A5852] border-[#D4D2CA] hover:border-[#111111] hover:text-[#111111]'
                       }`}
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="modalTabPill"
-                          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                          className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 shadow-sm"
-                        />
-                      )}
-                      <span className="relative z-10">{t.icon}</span>
-                      <span className="relative z-10">{t.label}</span>
+                      {t.icon}
+                      <span>{t.label}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Modal Scrollable Body */}
-            <div className="p-6 overflow-y-auto space-y-6 flex-1">
+            {/* Scrollable Body */}
+            <div className="p-6 overflow-y-auto space-y-6 flex-1 bg-[#F4F3EE]">
               <AnimatePresence mode="wait">
                 {activeTab === 'overview' && (
                   <motion.div
                     key="overview"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.22 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2 }}
                     className="space-y-6"
                   >
-                    <div className="relative h-48 sm:h-64 rounded-2xl overflow-hidden shadow-md border border-slate-200/50 dark:border-slate-800/50">
+                    <div className="relative h-52 sm:h-64 border border-[#111111] overflow-hidden bg-[#141414]">
                       <img
                         src={project.image}
                         alt={project.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-top"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
-                      <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/85 via-transparent to-transparent" />
+                      <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2">
                         {project.badges.map((b, idx) => (
                           <span
                             key={idx}
-                            className="px-3 py-1 text-xs font-semibold text-cyan-200 bg-slate-950/85 backdrop-blur-md rounded-lg border border-cyan-500/35"
+                            className="px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#F4F3EE] bg-[#111111]/90 border border-[#5A5852]"
                           >
-                            ⚡ {b}
+                            {b}
                           </span>
                         ))}
                       </div>
                     </div>
 
                     {project.metrics && (
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-[#D4D2CA] bg-[#FFFFFF]">
                         {project.metrics.map((m, idx) => (
-                          <motion.div
+                          <div
                             key={idx}
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.05 }}
-                            className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/45 border border-slate-200/60 dark:border-slate-800/70 text-center"
+                            className="p-4 border-r border-b border-[#D4D2CA] text-left"
                           >
-                            <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                            <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#5A5852] mb-1">
                               {m.label}
                             </span>
-                            <span className="text-sm sm:text-base font-extrabold text-indigo-600 dark:text-cyan-300">
+                            <span className="text-sm sm:text-base font-extrabold text-[#111111]">
                               {m.value}
                             </span>
-                          </motion.div>
+                          </div>
                         ))}
                       </div>
                     )}
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/35 space-y-2 text-left">
-                        <h4 className="text-base font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2">
-                          <AlertTriangle
-                            size={18}
-                            className="text-amber-600 dark:text-amber-400"
-                          />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div className="p-5 bg-[#FFFFFF] border border-[#D4D2CA] space-y-2 text-left">
+                        <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+                          <AlertTriangle size={15} />
                           <span>The Core Problem</span>
                         </h4>
-                        <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#5A5852] leading-relaxed">
                           {project.caseStudy.problem}
                         </p>
                       </div>
 
-                      <div className="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/35 space-y-2 text-left">
-                        <h4 className="text-base font-bold text-emerald-900 dark:text-emerald-300 flex items-center gap-2">
-                          <CheckCircle2
-                            size={18}
-                            className="text-emerald-600 dark:text-emerald-400"
-                          />
+                      <div className="p-5 bg-[#FFFFFF] border border-[#111111] space-y-2 text-left">
+                        <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+                          <CheckCircle2 size={15} />
                           <span>The Solution Delivered</span>
                         </h4>
-                        <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#5A5852] leading-relaxed">
                           {project.caseStudy.solution}
                         </p>
                       </div>
@@ -261,42 +242,30 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 {activeTab === 'features' && (
                   <motion.div
                     key="features"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.22 }}
-                    className="space-y-6 text-left"
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2 }}
+                    className="space-y-4 text-left"
                   >
-                    <div className="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/25 border border-indigo-100 dark:border-indigo-900/40">
-                      <h4 className="text-sm font-bold text-indigo-900 dark:text-cyan-300 mb-1">
-                        Verified Feature Breakdown
-                      </h4>
-                      <p className="text-xs text-slate-600 dark:text-slate-400">
-                        Source-verified capabilities implemented across the live codebase.
-                      </p>
-                    </div>
-
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {project.features.map((feature, idx) => (
-                        <motion.div
+                        <div
                           key={idx}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: idx * 0.04 }}
-                          className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/45 border border-slate-200/60 dark:border-slate-800/70 flex items-start gap-3 hover:border-cyan-500/40 transition-colors"
+                          className="p-4 bg-[#FFFFFF] border border-[#D4D2CA] hover:border-[#111111] flex items-start gap-3 transition-colors"
                         >
-                          <div className="p-2 rounded-xl bg-indigo-100 dark:bg-cyan-950/60 text-indigo-600 dark:text-cyan-400 flex-shrink-0 mt-0.5">
-                            <Zap size={16} />
+                          <div className="p-2 bg-[#111111] text-[#F4F3EE] flex-shrink-0 mt-0.5">
+                            <Zap size={14} />
                           </div>
                           <div className="space-y-1">
-                            <span className="block text-xs font-mono font-bold text-indigo-600 dark:text-cyan-400">
-                              Module #{idx + 1}
+                            <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#5A5852]">
+                              MODULE #{String(idx + 1).padStart(2, '0')}
                             </span>
-                            <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
+                            <p className="text-xs sm:text-sm text-[#111111] leading-relaxed">
                               {feature}
                             </p>
                           </div>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   </motion.div>
@@ -305,39 +274,39 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 {activeTab === 'architecture' && (
                   <motion.div
                     key="architecture"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.22 }}
-                    className="space-y-6 text-left"
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2 }}
+                    className="space-y-5 text-left"
                   >
-                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/45 border border-slate-200/60 dark:border-slate-800/70 space-y-3">
-                      <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <Cpu className="text-indigo-600 dark:text-cyan-400" size={18} />
+                    <div className="p-5 bg-[#FFFFFF] border border-[#111111] space-y-2">
+                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+                        <Cpu size={15} />
                         <span>Technical System Architecture</span>
                       </h4>
-                      <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#5A5852] leading-relaxed">
                         {project.caseStudy.architecture}
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/45 border border-slate-200/60 dark:border-slate-800/70 space-y-3">
-                        <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                          <AlertTriangle className="text-violet-500" size={18} />
-                          <span>Technical Challenges Overcome</span>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div className="p-5 bg-[#FFFFFF] border border-[#D4D2CA] space-y-2">
+                        <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+                          <AlertTriangle size={15} />
+                          <span>Technical Challenges</span>
                         </h4>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#5A5852] leading-relaxed">
                           {project.caseStudy.challenges}
                         </p>
                       </div>
 
-                      <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/45 border border-slate-200/60 dark:border-slate-800/70 space-y-3">
-                        <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                          <Lightbulb className="text-amber-500" size={18} />
+                      <div className="p-5 bg-[#FFFFFF] border border-[#D4D2CA] space-y-2">
+                        <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111] flex items-center gap-2">
+                          <Lightbulb size={15} />
                           <span>Engineering Learnings</span>
                         </h4>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#5A5852] leading-relaxed">
                           {project.caseStudy.learnings}
                         </p>
                       </div>
@@ -348,42 +317,28 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                 {activeTab === 'techstack' && (
                   <motion.div
                     key="techstack"
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.22 }}
-                    className="space-y-6 text-left"
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2 }}
+                    className="space-y-4 text-left"
                   >
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/45 border border-slate-200/60 dark:border-slate-800/70">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-1">
-                        Technology Stack Responsibilities
-                      </h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        Exact roles of technologies verified in {project.title}.
-                      </p>
-                    </div>
-
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {project.techDetails.map((tech, idx) => (
-                        <motion.div
+                        <div
                           key={idx}
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: idx * 0.04 }}
-                          className="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800/80 flex items-start gap-3"
+                          className="p-4 bg-[#FFFFFF] border border-[#D4D2CA] flex items-start gap-3"
                         >
-                          <div className="p-2 rounded-xl bg-indigo-50 dark:bg-cyan-950/60 text-indigo-600 dark:text-cyan-300 font-mono text-xs font-bold">
-                            {idx + 1}
+                          <div className="px-2 py-1 bg-[#111111] text-[#F4F3EE] font-mono text-[11px] font-bold">
+                            {String(idx + 1).padStart(2, '0')}
                           </div>
                           <div>
-                            <h5 className="font-bold text-slate-900 dark:text-white text-sm">
-                              {tech.name}
-                            </h5>
-                            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+                            <h5 className="font-bold text-[#111111] text-sm">{tech.name}</h5>
+                            <p className="text-xs text-[#5A5852] mt-1 leading-relaxed">
                               {tech.role}
                             </p>
                           </div>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   </motion.div>
@@ -392,25 +347,25 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between px-6 py-4 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/90 dark:bg-[#070b14]/90 backdrop-blur-md">
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">
-                Project: <strong className="text-slate-800 dark:text-slate-200">{project.title}</strong>
+            <div className="flex items-center justify-between px-6 py-4 border-t border-[#D4D2CA] bg-[#F7F6F2]">
+              <span className="font-mono text-xs text-[#5A5852] hidden sm:inline">
+                PROJECT // <strong className="text-[#111111]">{project.title}</strong>
               </span>
-              <div className="flex justify-end gap-3 w-full sm:w-auto">
+              <div className="flex justify-end gap-2.5 w-full sm:w-auto">
                 <button
                   onClick={handleClose}
-                  className="px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider border border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#111111] hover:text-[#F4F3EE] transition-colors cursor-pointer"
                 >
-                  Close Window
+                  Close
                 </button>
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-1.5 px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white hover:from-indigo-500 hover:to-cyan-500 shadow-md shadow-indigo-600/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                    className="inline-flex items-center space-x-1.5 px-5 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-[#111111] text-[#F4F3EE] border border-[#111111] hover:bg-[#2A2A2A] transition-colors"
                   >
-                    <ExternalLink size={16} />
+                    <ExternalLink size={14} />
                     <span>Visit Live App</span>
                   </a>
                 )}

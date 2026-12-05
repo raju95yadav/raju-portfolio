@@ -1,26 +1,30 @@
 import { useState } from 'react';
 import {
-  Search,
   ExternalLink,
   FileText,
-  Sparkles,
-  Award,
+  Plus,
+  Minus,
   ShieldCheck,
+  ArrowUpRight,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProjectModal from './ProjectModal';
 import talkSphereImg from '../assets/talk-sphere.png';
 import glamBeautyImg from '../assets/glam-beauty.png';
 import healthcareBlockchainImg from '../assets/healthcare-blockchain.jpg';
-import { SectionHeader, SectionReveal, SpotlightCard } from './MotionPrimitives';
 
 const PROJECTS_DATA = [
   {
     id: 'talk-sphere',
+    index: '01',
     title: 'TalkSphere',
+    domainTag: 'REAL-TIME COMM & AI',
+    browserUrl: 'talk-sphere-pi.vercel.app',
     subtitle: 'Unified Real-Time Chat, Notes & Document-Grounded AI Workspace',
     category: 'Full Stack • Real-Time & AI',
-    filterCategories: ['Full Stack', 'Real-Time & AI'],
+    stackSummary: 'React 19, Express 5, MongoDB, Redis 7, Socket.io, LiveKit SFU, BullMQ',
+    year: '2026',
+    impactSummary: '2,000 VUs Audited • 0% Socket Drops • 10.56ms p95 Lag',
     badges: [
       'LiveKit O(N) SFU + WebRTC',
       'BullMQ Document RAG',
@@ -44,7 +48,7 @@ const PROJECTS_DATA = [
     ],
     image: talkSphereImg,
     description:
-      'A unified real-time communication and AI collaboration workspace built with React 19, Express 5, MongoDB, and Redis 7. Combines 1-on-1 & RBAC group chat, hybrid WebRTC P2P (HMAC-SHA1 Coturn TURN) + LiveKit O(N) SFU calling, WhatsApp-style QR device linking, 1-click personal note sharing, and SSE streaming Gemini AI + BullMQ Document RAG.',
+      'A unified real-time communication and AI collaboration platform built with React 19, Express 5, MongoDB, and Redis 7. Combines 1-on-1 & RBAC group chat, hybrid WebRTC P2P (ephemeral HMAC-SHA1 Coturn TURN + pc.restartIce) and LiveKit O(N) SFU calling, WhatsApp-style QR device linking, 1-click personal note sharing, and SSE streaming Gemini AI + BullMQ Document RAG.',
     liveUrl: 'https://talk-sphere-pi.vercel.app/',
     githubUrl: 'https://github.com/raju95yadav/talk-sphere',
     metrics: [
@@ -102,10 +106,15 @@ const PROJECTS_DATA = [
   },
   {
     id: 'glam-beauty',
+    index: '02',
     title: 'Glam-Beauty',
+    domainTag: '3-REPO E-COMMERCE',
+    browserUrl: 'beauty-glam-five.vercel.app',
     subtitle: 'Decoupled 3-Repo Luxury Cosmetics Storefront, Admin & GST Ecosystem',
     category: 'Full Stack • E-Commerce',
-    filterCategories: ['Full Stack', 'E-Commerce'],
+    stackSummary: 'React 19 & 18, Express 5.2, MongoDB (13 Models), Razorpay, PDFKit, Recharts',
+    year: '2025 – 2026',
+    impactSummary: '3 Decoupled Repos • HMAC-SHA256 Payments • A4 GST PDFs',
     badges: [
       '3-Repo Architecture',
       'Razorpay HMAC-SHA256',
@@ -188,10 +197,15 @@ const PROJECTS_DATA = [
   },
   {
     id: 'healthcare-blockchain',
+    index: '03',
     title: 'Blockchain Healthcare Access Control',
+    domainTag: 'NITJSR INTERNSHIP • CRYPTO UI',
+    browserUrl: 'nitjsr.ac.in / medledger-fabric',
     subtitle: 'NIT Jamshedpur Summer Internship — Frontend & Client Crypto Layer',
     category: 'Internship • Blockchain & Security',
-    filterCategories: ['Internship & Crypto', 'Blockchain & Security'],
+    stackSummary: 'React 19, Vite 8, Tailwind v4, mcl-wasm (BLS12-381), Web Crypto, IPFS, Vitest',
+    year: 'Jun – Jul 2026',
+    impactSummary: '5 Clinical Portals • In-Browser BGW05 • 23/23 Vitest Pass',
     badges: [
       'NIT Jamshedpur Intern',
       'Hyperledger Fabric UI',
@@ -214,7 +228,6 @@ const PROJECTS_DATA = [
     ],
     image: healthcareBlockchainImg,
     isInternshipProject: true,
-    internshipBadge: 'NIT Jamshedpur • 2-Month Internship (Jun–Jul 2026)',
     description:
       'Engineered the complete React 19 + Tailwind CSS v4 frontend & client-side cryptography layer during a 2-month Summer Internship at NIT Jamshedpur (under Dr. Dinesh Kumar). Abstracts Hyperledger Fabric, IPFS, 2048-bit RSA-OAEP Web Crypto, and in-browser Boneh–Gentry–Waters (BGW05) BLS12-381 pairing decryption into 5 role-based clinical workspaces.',
     metrics: [
@@ -272,33 +285,14 @@ const PROJECTS_DATA = [
   },
 ];
 
-const FILTER_OPTIONS = [
-  'All',
-  'Full Stack',
-  'Real-Time & AI',
-  'E-Commerce',
-  'Internship & Crypto',
-];
-
 const Projects = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedFilter, setSelectedFilter] = useState('All');
+  const [expandedId, setExpandedId] = useState('talk-sphere');
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const filteredProjects = PROJECTS_DATA.filter((project) => {
-    const q = searchQuery.toLowerCase();
-    const matchesSearch =
-      project.title.toLowerCase().includes(q) ||
-      project.subtitle.toLowerCase().includes(q) ||
-      project.tags.some((tag) => tag.toLowerCase().includes(q)) ||
-      project.description.toLowerCase().includes(q);
-
-    const matchesFilter =
-      selectedFilter === 'All' || project.filterCategories.includes(selectedFilter);
-
-    return matchesSearch && matchesFilter;
-  });
+  const handleToggle = (id) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
 
   const handleOpenModal = (project) => {
     setSelectedProject(project);
@@ -308,7 +302,7 @@ const Projects = () => {
   const scrollToCertificates = () => {
     const el = document.getElementById('certificates');
     if (el) {
-      const offset = 84;
+      const offset = 76;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elRect = el.getBoundingClientRect().top;
       window.scrollTo({ top: elRect - bodyRect - offset, behavior: 'smooth' });
@@ -316,250 +310,269 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-12 relative">
-      <SectionHeader
-        badge="Production & Research Systems"
-        icon={<Sparkles size={14} />}
-        title="Featured Projects & Case Studies"
-        subtitle="Explore TalkSphere, Glam-Beauty, and the NIT Jamshedpur Blockchain Healthcare Access Control platform—each backed by verified architectures and deep case studies."
-      />
+    <section id="projects" className="py-12 sm:py-16 relative">
+      {/* Section Header Strip */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-2">
+        <div>
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5A5852] block mb-2">
+            02 // SELECTED ARCHITECTURE &amp; WORK
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#111111]">
+            Featured Projects
+          </h2>
+        </div>
+        <p className="font-mono text-xs text-[#5A5852] max-w-sm text-left sm:text-right">
+          Click any row to inspect architecture, stack metadata, and live preview.
+        </p>
+      </div>
 
-      {/* Filter & Search Bar */}
-      <SectionReveal className="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center mb-10">
-        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 bg-slate-100/90 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80">
-          {FILTER_OPTIONS.map((opt) => {
-            const active = selectedFilter === opt;
-            return (
-              <button
-                key={opt}
-                onClick={() => setSelectedFilter(opt)}
-                className={`relative px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-colors whitespace-nowrap cursor-pointer ${
-                  active
-                    ? 'text-white'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+      {/* Editorial Full-Width Interactive Accordion List */}
+      <div className="border-t border-b border-[#111111] divide-y divide-[#111111]">
+        {PROJECTS_DATA.map((project) => {
+          const isExpanded = expandedId === project.id;
+
+          return (
+            <div key={project.id} className="bg-[#F4F3EE]">
+              {/* Accordion Header Row */}
+              <div
+                onClick={() => handleToggle(project.id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleToggle(project.id);
+                  }
+                }}
+                aria-expanded={isExpanded}
+                className={`group w-full py-6 sm:py-8 px-1 sm:px-2 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer transition-colors ${
+                  isExpanded ? 'bg-[#F7F6F2]' : 'hover:bg-[#F7F6F2]/80'
                 }`}
               >
-                {active && (
-                  <motion.span
-                    layoutId="projectFilterPill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 shadow-md shadow-indigo-600/20"
-                  />
-                )}
-                <span className="relative z-10">{opt}</span>
-              </button>
-            );
-          })}
-        </div>
+                {/* Left: Index + Giant Bold Title + Domain Tag */}
+                <div className="flex flex-wrap items-baseline gap-3 sm:gap-5 text-left">
+                  <span className="font-mono text-xs sm:text-sm font-bold text-[#5A5852] group-hover:text-[#111111] transition-colors">
+                    {project.index}
+                  </span>
+                  <h3 className="text-2xl sm:text-4xl lg:text-[2.9rem] font-extrabold tracking-tight text-[#111111] leading-none group-hover:translate-x-1 transition-transform duration-200">
+                    {project.title}
+                  </h3>
+                  <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 border border-[#D4D2CA] bg-[#FFFFFF] text-[#5A5852]">
+                    {project.domainTag}
+                  </span>
+                </div>
 
-        <div className="relative w-full lg:w-80 flex-shrink-0">
-          <Search
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-            size={18}
-          />
-          <input
-            type="text"
-            placeholder="Search WebRTC, RAG, Razorpay, Fabric..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900/90 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-slate-800 dark:text-slate-100 text-sm transition-all shadow-sm"
-          />
-        </div>
-      </SectionReveal>
+                {/* Right: Quick Link + Expand/Collapse (+/-) Indicator */}
+                <div className="flex items-center justify-between md:justify-end gap-3 flex-shrink-0">
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-[#111111] bg-[#FFFFFF] hover:bg-[#111111] hover:text-[#F4F3EE] text-[#111111] font-mono text-[11px] font-bold uppercase tracking-wider transition-colors"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleOpenModal(project);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-[#111111] bg-[#FFFFFF] hover:bg-[#111111] hover:text-[#F4F3EE] text-[#111111] font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      <span>Case Study</span>
+                      <ArrowUpRight size={13} />
+                    </button>
+                  )}
 
-      {/* Responsive Grid: 2 columns on md+, 3rd card spans or sits cleanly in 3-col on xl */}
-      <motion.div
-        layout
-        className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7"
-      >
-        <AnimatePresence mode="popLayout">
-          {filteredProjects.length > 0 ? (
-            filteredProjects.map((project, idx) => (
-              <motion.div
-                layout
-                key={project.id}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="flex"
-              >
-                <SpotlightCard
-                  glowColor={
-                    project.isInternshipProject
-                      ? 'rgba(16, 185, 129, 0.16)'
-                      : 'rgba(6, 182, 212, 0.15)'
-                  }
-                  className={`group glass rounded-3xl shadow-xl border w-full ${
-                    project.isInternshipProject
-                      ? 'border-emerald-500/35 dark:border-emerald-500/30 hover:border-emerald-400/60'
-                      : 'border-slate-200/70 dark:border-slate-800/80 hover:border-cyan-500/45'
-                  } hover:shadow-2xl transition-colors duration-300`}
-                >
-                  {/* Image Preview */}
-                  <div className="relative h-52 sm:h-56 overflow-hidden border-b border-slate-100 dark:border-slate-800/70">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent" />
+                  <span
+                    className={`w-9 h-9 flex items-center justify-center border border-[#111111] transition-colors ${
+                      isExpanded
+                        ? 'bg-[#111111] text-[#F4F3EE]'
+                        : 'bg-transparent text-[#111111] group-hover:bg-[#111111] group-hover:text-[#F4F3EE]'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {isExpanded ? <Minus size={16} /> : <Plus size={16} />}
+                  </span>
+                </div>
+              </div>
 
-                    {/* Top Category / Internship Pill */}
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-center gap-2">
-                      <span
-                        className={`text-white text-[11px] font-bold px-3 py-1 rounded-lg shadow-sm border border-white/15 ${
-                          project.isInternshipProject
-                            ? 'bg-gradient-to-r from-emerald-600 to-cyan-600'
-                            : 'bg-gradient-to-r from-indigo-600 to-cyan-600'
-                        }`}
-                      >
-                        {project.category}
-                      </span>
-                      {project.isInternshipProject && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur-md border border-emerald-400/35 text-emerald-300 text-[10px] font-bold">
-                          <Award size={12} />
-                          NITJSR &apos;26
-                        </span>
-                      )}
-                    </div>
+              {/* Expanded 2-Column Content */}
+              <AnimatePresence initial={false}>
+                {isExpanded && (
+                  <motion.div
+                    key="content"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden bg-[#F7F6F2] border-t border-[#D4D2CA]"
+                  >
+                    <div className="p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                      {/* Left Column: Summary + 2x2 Metadata Grid + Actions */}
+                      <div className="lg:col-span-6 space-y-6 text-left">
+                        <p className="text-sm sm:text-[15px] text-[#5A5852] leading-relaxed">
+                          {project.description}
+                        </p>
 
-                    {/* Bottom Overlay Spec Badges */}
-                    <div className="absolute bottom-3 left-3.5 right-3.5 flex flex-wrap gap-1.5">
-                      {project.badges.slice(0, 3).map((badge, bIdx) => (
-                        <span
-                          key={bIdx}
-                          className="bg-slate-950/85 backdrop-blur-md text-cyan-300 text-[10px] font-semibold px-2.5 py-1 rounded-md border border-cyan-500/30"
-                        >
-                          {badge}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
-                    <div>
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-xs font-semibold text-indigo-600 dark:text-cyan-400 mt-0.5 mb-3">
-                        {project.subtitle}
-                      </p>
-
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                        {project.description}
-                      </p>
-
-                      {/* 2-Column Highlight Metrics */}
-                      <div className="grid grid-cols-2 gap-2.5 mb-4 p-3 bg-slate-100/80 dark:bg-slate-900/75 rounded-2xl border border-slate-200/60 dark:border-slate-800/70">
-                        {project.metrics.slice(0, 2).map((m, mIdx) => (
-                          <div key={mIdx} className="text-left">
-                            <span className="block text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
-                              {m.label}
+                        {/* 2x2 Bordered Metadata Grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-[#D4D2CA] bg-[#FFFFFF]">
+                          <div className="p-3.5 border-r border-b border-[#D4D2CA]">
+                            <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#5A5852] mb-1">
+                              CATEGORY
                             </span>
-                            <span className="text-xs font-bold text-indigo-600 dark:text-cyan-300">
-                              {m.value}
+                            <span className="text-xs font-bold text-[#111111]">
+                              {project.category}
                             </span>
                           </div>
-                        ))}
+                          <div className="p-3.5 border-r border-b border-[#D4D2CA]">
+                            <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#5A5852] mb-1">
+                              YEAR
+                            </span>
+                            <span className="text-xs font-bold text-[#111111]">
+                              {project.year}
+                            </span>
+                          </div>
+                          <div className="p-3.5 border-r border-b border-[#D4D2CA]">
+                            <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#5A5852] mb-1">
+                              STACK
+                            </span>
+                            <span className="text-xs font-semibold text-[#111111] leading-snug block">
+                              {project.stackSummary}
+                            </span>
+                          </div>
+                          <div className="p-3.5 border-r border-b border-[#D4D2CA]">
+                            <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#5A5852] mb-1">
+                              IMPACT / METRICS
+                            </span>
+                            <span className="text-xs font-bold text-[#111111] leading-snug block">
+                              {project.impactSummary}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#111111] text-[#F4F3EE] border border-[#111111] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#2A2A2A] transition-colors"
+                            >
+                              <span>Live Demo</span>
+                              <ArrowUpRight size={14} />
+                            </a>
+                          )}
+
+                          {project.secondaryLiveUrl && (
+                            <a
+                              href={project.secondaryLiveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#FFFFFF] text-[#111111] border border-[#111111] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#111111] hover:text-[#F4F3EE] transition-colors"
+                            >
+                              <span>{project.secondaryLiveLabel || 'Admin'}</span>
+                              <ExternalLink size={13} />
+                            </a>
+                          )}
+
+                          {project.githubUrl && (
+                            <a
+                              href={project.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#FFFFFF] text-[#111111] border border-[#111111] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#111111] hover:text-[#F4F3EE] transition-colors"
+                            >
+                              <span>GitHub</span>
+                              <ArrowUpRight size={14} />
+                            </a>
+                          )}
+
+                          {project.isInternshipProject && (
+                            <button
+                              type="button"
+                              onClick={scrollToCertificates}
+                              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#111111] text-[#F4F3EE] border border-[#111111] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#2A2A2A] transition-colors cursor-pointer"
+                            >
+                              <ShieldCheck size={14} />
+                              <span>NITJSR Certificate</span>
+                            </button>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => handleOpenModal(project)}
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#F4F3EE] text-[#111111] border border-[#111111] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#111111] hover:text-[#F4F3EE] transition-colors cursor-pointer"
+                          >
+                            <FileText size={14} />
+                            <span>Full Case Study</span>
+                          </button>
+                        </div>
                       </div>
 
-                      {/* Tech Tags */}
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tags.slice(0, 8).map((tag, tIdx) => (
-                          <span
-                            key={tIdx}
-                            className="px-2 py-0.5 text-[11px] font-medium bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 rounded-lg"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                        {project.tags.length > 8 && (
-                          <span className="px-2 py-0.5 text-[11px] font-semibold text-indigo-600 dark:text-cyan-300 bg-indigo-50 dark:bg-cyan-950/50 rounded-lg">
-                            +{project.tags.length - 8} more
-                          </span>
-                        )}
+                      {/* Right Column: Dark-Framed macOS Browser Preview Window */}
+                      <div className="lg:col-span-6">
+                        <div
+                          onClick={() => handleOpenModal(project)}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              handleOpenModal(project);
+                            }
+                          }}
+                          aria-label={`Open full case study for ${project.title}`}
+                          className="group/browser bg-[#141414] border border-[#111111] shadow-[10px_10px_0px_0px_rgba(17,17,17,0.12)] overflow-hidden cursor-pointer"
+                        >
+                          {/* macOS Title Bar (#141414 with 3 traffic lights + URL bar) */}
+                          <div className="px-3.5 py-2.5 bg-[#141414] border-b border-[#262626] flex items-center justify-between gap-3">
+                            <div className="flex items-center gap-1.5 flex-shrink-0">
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
+                            </div>
+
+                            <div className="flex-1 max-w-xs mx-auto px-3 py-1 bg-[#1F1F1F] border border-[#2E2E2E] text-center font-mono text-[10px] text-[#A3A3A3] truncate">
+                              {project.browserUrl}
+                            </div>
+
+                            <span className="font-mono text-[10px] text-[#737373] hidden sm:inline">
+                              ↗
+                            </span>
+                          </div>
+
+                          {/* Screenshot Viewport with Smooth Hover Zoom */}
+                          <div className="relative aspect-[16/10] overflow-hidden bg-[#0D0D0D]">
+                            <img
+                              src={project.image}
+                              alt={`${project.title} preview`}
+                              className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover/browser:scale-[1.04]"
+                            />
+                            <div className="
+                              absolute bottom-3 right-3 px-2.5 py-1 bg-[#111111]/90 text-[#F4F3EE]
+                              border border-[#333333] font-mono text-[10px] uppercase tracking-wider
+                              opacity-0 group-hover/browser:opacity-100 transition-opacity duration-200
+                            ">
+                              Inspect Case Study ↗
+                            </div>
+                          </div>
+                        </div>
                       </div>
                     </div>
-
-                    {/* Action Buttons */}
-                    {project.isInternshipProject ? (
-                      <div className="grid grid-cols-2 gap-2 border-t border-slate-200/60 dark:border-slate-800/70 pt-4">
-                        <button
-                          onClick={scrollToCertificates}
-                          className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15 font-semibold text-xs transition-all cursor-pointer"
-                        >
-                          <ShieldCheck size={15} />
-                          <span>NITJSR Cert</span>
-                        </button>
-                        <motion.button
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          onClick={() => handleOpenModal(project)}
-                          className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 text-white hover:from-emerald-500 hover:to-cyan-500 font-semibold text-xs shadow-md shadow-emerald-600/20 cursor-pointer"
-                        >
-                          <FileText size={15} />
-                          <span>Case Study</span>
-                        </motion.button>
-                      </div>
-                    ) : (
-                      <div className="grid grid-cols-3 gap-2 border-t border-slate-200/60 dark:border-slate-800/70 pt-4">
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-cyan-500/40 hover:text-cyan-600 dark:hover:text-cyan-300 font-semibold text-xs transition-all"
-                        >
-                          <svg
-                            className="w-4 h-4"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          >
-                            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                            <path d="M9 18c-4.51 2-5-2-7-2" />
-                          </svg>
-                          <span>Repo</span>
-                        </a>
-
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-cyan-500/40 hover:text-cyan-600 dark:hover:text-cyan-300 font-semibold text-xs transition-all"
-                        >
-                          <ExternalLink size={15} />
-                          <span>Live</span>
-                        </a>
-
-                        <motion.button
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          onClick={() => handleOpenModal(project)}
-                          className="inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white hover:from-indigo-500 hover:to-cyan-500 font-semibold text-xs shadow-md shadow-indigo-600/20 cursor-pointer"
-                        >
-                          <FileText size={15} />
-                          <span>Case Study</span>
-                        </motion.button>
-                      </div>
-                    )}
-                  </div>
-                </SpotlightCard>
-              </motion.div>
-            ))
-          ) : (
-            <div className="col-span-full text-center py-12 glass border border-slate-200 dark:border-slate-800 rounded-3xl">
-              <p className="text-slate-500 dark:text-slate-400 font-medium">
-                No projects found matching &ldquo;{searchQuery}&rdquo;
-              </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          )}
-        </AnimatePresence>
-      </motion.div>
+          );
+        })}
+      </div>
 
       <ProjectModal
         project={selectedProject}
