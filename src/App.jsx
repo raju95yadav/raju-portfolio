@@ -79,7 +79,6 @@ function App() {
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-24 sm:space-y-32">
               <About />
-              <Skills />
               <Projects />
               <Experience />
             </div>
@@ -94,6 +93,12 @@ function App() {
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-24 sm:space-y-32">
               <Achievements />
+            </div>
+
+            {/* Full-Bleed Pure Black (#0A0A0A) Editorial Skills Index */}
+            <Skills />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
               <Contact />
             </div>
           </main>
