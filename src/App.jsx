@@ -7,6 +7,7 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
+import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import LoadingScreen from './components/LoadingScreen';
@@ -91,7 +92,8 @@ function App() {
               ariaLabel="Key internship and engineering milestones"
             />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-24 sm:space-y-32">
+              <Achievements />
               <Contact />
             </div>
           </main>

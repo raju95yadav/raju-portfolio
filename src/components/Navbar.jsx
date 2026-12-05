@@ -6,7 +6,7 @@ const NAV_LINKS = [
   { index: '01', label: 'About', id: 'about' },
   { index: '02', label: 'Projects', id: 'projects' },
   { index: '03', label: 'Experience', id: 'experience' },
-  { index: '04', label: 'Achievements', id: 'certificates' },
+  { index: '04', label: 'Achievements', id: 'achievements' },
   { index: '05', label: 'Skills', id: 'skills' },
   { index: '06', label: 'Contact', id: 'contact' },
 ];
