@@ -6,14 +6,11 @@ import avatarImg from '../assets/avatar.jpg';
 const DOMAIN_TAGS = [
   'FULL-STACK MERN',
   'REAL-TIME WEBRTC',
-  'BLOCKCHAIN UI',
 ];
 
 const ORBIT_BADGES = [
   { label: 'React 19', x: -18, y: -14, pos: 'top-6 -left-6 sm:-left-10' },
   { label: 'Node.js', x: 18, y: -12, pos: 'top-14 -right-5 sm:-right-9' },
-  { label: 'WebRTC', x: -16, y: 12, pos: 'bottom-24 -left-5 sm:-left-9' },
-  { label: 'Hyperledger', x: 14, y: 14, pos: 'bottom-28 -right-4 sm:-right-8' },
 ];
 
 const Hero = () => {
