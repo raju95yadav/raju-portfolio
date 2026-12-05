@@ -16,7 +16,7 @@ import nitCertImg from '../assets/nit-internship-certificate.jpg';
 const BENCHMARK_ROWS = [
   {
     metric: 'NITJSR',
-    title: '2-Month Frontend Engineer Internship (Blockchain Healthcare Access Control)',
+    title: '2-Month Summer Internship Only (Visiting B.Tech CSE Student from GGV Bilaspur)',
     tag: '01 JUN – 31 JUL 2026',
   },
   {
@@ -61,15 +61,15 @@ const VERIFIED_MILESTONES = [
     badge: 'VERIFIED',
   },
   {
-    title: 'B.Tech CSE — GGV Bilaspur (2027 Batch)',
-    meta: 'Guru Ghasidas Vishwavidyalaya • Central University',
+    title: 'B.Tech CSE — GGV Bilaspur (Oct 2023 – May 2027)',
+    meta: 'Guru Ghasidas Vishwavidyalaya (Central University, NAAC A++) • CGPA: 7.65/10 (Sem V)',
     badge: 'ACADEMIC',
   },
 ];
 
 const PROFILE_LINKS = [
   { label: 'GitHub (raju95yadav)', url: 'https://github.com/raju95yadav' },
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/raju-kumar-774497334' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/raju-kumar95' },
   { label: 'Resume PDF', url: '/raju_resume.pdf' },
 ];
 
@@ -199,8 +199,7 @@ const Achievements = () => {
                 Frontend Engineer — &ldquo;Blockchain-based Access Control for Healthcare Applications&rdquo;
               </h3>
               <p className="text-xs sm:text-sm text-[#5A5852] leading-relaxed">
-                Completed a 2-month Summer Internship (01 June 2026 – 31 July 2026) at the Department of Computer Science &amp; Engineering, NIT Jamshedpur under{' '}
-                <strong className="text-[#111111]">Dr. Dinesh Kumar</strong>. Delivered the complete React 19 + Tailwind v4 SPA, 5 role dashboards, Web Crypto RSA-OAEP enrollment, L0–L3 consent matrix, and BLS12-381 <code className="font-mono text-[11px] bg-[#F4F3EE] px-1">mcl-wasm</code> decryption sandbox (23/23 Vitest tests passing).
+                Official certificate issued to <strong className="text-[#111111]">Raju Kumar (B.Tech CSE student at Guru Ghasidas Vishwavidyalaya, Bilaspur)</strong> upon completing a 2-month Summer Internship (01 June 2026 – 31 July 2026) at the Dept. of CSE, NIT Jamshedpur under <strong className="text-[#111111]">Dr. Dinesh Kumar</strong>. Delivered the React 19 + Tailwind v4 SPA, 5 role dashboards, Web Crypto RSA-OAEP enrollment, L0–L3 consent matrix, and BLS12-381 <code className="font-mono text-[11px] bg-[#F4F3EE] px-1">mcl-wasm</code> decryption sandbox (23/23 Vitest tests passing).
               </p>
             </div>
           </div>

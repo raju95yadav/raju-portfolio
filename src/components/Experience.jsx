@@ -15,10 +15,10 @@ const EXPERIENCES = [
   {
     id: 'nit-jamshedpur',
     index: '01',
-    role: 'Frontend Engineer Intern',
+    role: 'Summer Research Intern (Frontend Engineer)',
     company: 'National Institute of Technology (NIT) Jamshedpur',
-    subMeta: '01 Jun – 31 Jul 2026 • 2 Months • Under Dr. Dinesh Kumar',
-    location: 'Jamshedpur, India • Dept. of CSE',
+    subMeta: '01 Jun – 31 Jul 2026 (2 Months) • Visiting Intern from GGV Bilaspur • Under Dr. Dinesh Kumar',
+    location: 'Summer Internship Only • Dept. of CSE',
     topic: 'Blockchain-Based Access Control for Healthcare Applications',
     bullets: [
       'Engineered React 19 + Tailwind CSS v4 frontend across 5 distinct role workspaces for a blockchain-based healthcare access control system.',
@@ -71,18 +71,18 @@ const EXPERIENCES = [
 ];
 
 const COURSES = [
-  'Computer Programming',
-  'Computer Networks',
-  'Computer Org & Architecture',
-  'Operating Systems',
-  'Digital Logic & Design',
-  'IoT',
-  'System Software',
-  'Software Engineering',
-  'Discrete Mathematics',
-  'RDBMS',
+  'Relational Database Management System (RDBMS)',
   'Parallel Computing',
-  'Theory of Computation',
+  'Formal Language & Automata Theory',
+  'Software Engineering',
+  'Microprocessor & Interfaces',
+  'Computer Networks',
+  'Operating Systems',
+  'Computer Org & Architecture',
+  'Data Structures & Algorithms',
+  'Discrete Mathematics',
+  'System Software',
+  'IoT',
 ];
 
 const Experience = () => {
@@ -238,17 +238,25 @@ const Experience = () => {
         <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#D4D2CA] text-left flex flex-col justify-between gap-4">
           <div>
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#5A5852] block mb-2">
-              EDUCATION // B.TECH CSE
+              EDUCATION // B.TECH CSE (HOME UNIVERSITY)
             </span>
             <h3 className="text-xl sm:text-2xl font-extrabold text-[#111111]">
-              Computer Science &amp; Engineering
+              B.Tech in Computer Science &amp; Engineering
             </h3>
             <p className="text-sm font-semibold text-[#111111] mt-1">
-              Guru Ghasidas Vishwavidyalaya (Central University)
+              Guru Ghasidas Vishwavidyalaya (GGV), Bilaspur (C.G.)
             </p>
             <p className="font-mono text-xs text-[#5A5852] mt-1">
-              Bilaspur, India • Expected Graduation: 2027
+              Central University • NAAC A++ Grade • Oct 2023 – May 2027
             </p>
+            <div className="mt-3 inline-flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-1 bg-[#111111] text-[#F4F3EE] font-mono text-[11px] font-bold">
+                CGPA: 7.65 / 10 (Sem V)
+              </span>
+              <span className="px-2.5 py-1 bg-[#FFFFFF] border border-[#D4D2CA] font-mono text-[10px] font-semibold text-[#5A5852]">
+                Sem IV SGPA: 8.30 • Sem V SGPA: 7.50
+              </span>
+            </div>
           </div>
 
           <p className="text-xs sm:text-sm text-[#5A5852] leading-relaxed">

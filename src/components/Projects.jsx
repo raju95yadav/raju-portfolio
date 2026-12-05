@@ -199,15 +199,15 @@ const PROJECTS_DATA = [
     id: 'healthcare-blockchain',
     index: '03',
     title: 'Blockchain Healthcare Access Control',
-    domainTag: 'NITJSR INTERNSHIP • CRYPTO UI',
-    browserUrl: 'nitjsr.ac.in / medledger-fabric',
-    subtitle: 'NIT Jamshedpur Summer Internship — Frontend & Client Crypto Layer',
-    category: 'Internship • Blockchain & Security',
+    domainTag: 'SUMMER INTERNSHIP @ NITJSR',
+    browserUrl: 'fabric-healthcare-ui / access-control',
+    subtitle: '2-Month Summer Internship Project at NIT Jamshedpur (Visiting B.Tech CSE Student, GGV Bilaspur)',
+    category: 'Internship Project • Blockchain & Security',
     stackSummary: 'React 19, Vite 8, Tailwind v4, mcl-wasm (BLS12-381), Web Crypto, IPFS, Vitest',
     year: 'Jun – Jul 2026',
     impactSummary: '5 Clinical Portals • In-Browser BGW05 • 23/23 Vitest Pass',
     badges: [
-      'NIT Jamshedpur Intern',
+      'Summer Intern @ NITJSR',
       'Hyperledger Fabric UI',
       'BLS12-381 mcl-wasm',
       '23/23 Vitest Pass',
@@ -501,7 +501,7 @@ const Projects = () => {
                               className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#111111] text-[#F4F3EE] border border-[#111111] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#2A2A2A] transition-colors cursor-pointer"
                             >
                               <ShieldCheck size={14} />
-                              <span>NITJSR Certificate</span>
+                              <span>Internship Certificate</span>
                             </button>
                           )}
 

@@ -225,7 +225,7 @@ const Navbar = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <span>pansariraju489@gmail.com</span>
-                  <span>NITJSR &apos;26 INTERN</span>
+                  <span>GGV BILASPUR • CSE &apos;27</span>
                 </div>
               </div>
             </motion.aside>

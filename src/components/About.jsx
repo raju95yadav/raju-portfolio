@@ -5,10 +5,10 @@ import { motion } from 'framer-motion';
 const STACK_CARDS = [
   {
     id: 'nitjsr',
-    tag: 'RESEARCH INTERNSHIP',
+    tag: '2-MO SUMMER INTERN',
     metric: '2 Mos',
-    title: 'NIT Jamshedpur Frontend Engineer Intern',
-    detail: 'Hyperledger Fabric UI • BLS12-381 mcl-wasm • 5 Role Portals',
+    title: 'Summer Research Intern @ NIT Jamshedpur',
+    detail: 'Visiting Intern from GGV Bilaspur • Fabric Healthcare UI',
     accentBg: 'bg-[#111111] text-[#F4F3EE]',
     icon: <ShieldCheck size={16} />,
     restRotate: -3,
@@ -47,15 +47,15 @@ const STACK_CARDS = [
 
 const METRICS_STRIP = [
   { value: '3+', label: 'Flagship Systems' },
-  { value: '2 Mos', label: 'NITJSR Internship' },
+  { value: '2 Mos', label: 'Summer Intern @ NITJSR' },
   { value: '23/23', label: 'Vitest Suites' },
-  { value: '2,000 VU', label: 'Load Scale' },
-  { value: 'B.Tech CSE', label: 'GGV Bilaspur 2027' },
+  { value: '7.65', label: 'B.Tech CGPA (Sem V)' },
+  { value: 'GGV CSE', label: 'Bilaspur (2023–2027)' },
 ];
 
 const AFFILIATIONS = [
-  { name: 'NIT Jamshedpur', sub: 'CSE Research Intern' },
-  { name: 'GGU Central University', sub: 'B.Tech CSE • 2027' },
+  { name: 'GGV (Central University), Bilaspur', sub: 'B.Tech CSE Student (2023–27)' },
+  { name: 'NIT Jamshedpur', sub: '2-Mo Summer Intern Only (2026)' },
   { name: 'TalkSphere', sub: 'Real-Time + RAG' },
   { name: 'Glam-Beauty', sub: '3-Repo E-Commerce' },
 ];
@@ -81,7 +81,7 @@ const About = () => {
       {/* Top Section Index */}
       <div className="flex items-center justify-between border-b border-[#D4D2CA] pb-3 mb-10 sm:mb-14 font-mono text-[11px] uppercase tracking-[0.16em] text-[#5A5852]">
         <span>01 // ABOUT &amp; PROFILE</span>
-        <span>BILASPUR &amp; JAMSHEDPUR, INDIA</span>
+        <span>GGV CENTRAL UNIVERSITY • BILASPUR (C.G.)</span>
       </div>
 
       {/* Two-Column Editorial Split */}
@@ -112,11 +112,11 @@ const About = () => {
           {/* Concise Authentic Paragraphs */}
           <div className="space-y-4 text-sm sm:text-[15px] text-[#5A5852] leading-relaxed max-w-2xl">
             <p>
-              I&apos;m a B.Tech Computer Science &amp; Engineering undergraduate at{' '}
+              I am pursuing a{' '}
               <strong className="text-[#111111] font-semibold">
-                Guru Ghasidas Vishwavidyalaya (GGV Bilaspur, 2027 batch)
-              </strong>
-              . I focus on building end-to-end engineering systems with measurable reliability, clean API boundaries, and crisp frontend execution.
+                B.Tech in Computer Science &amp; Engineering at Guru Ghasidas Vishwavidyalaya (GGV, Central University, NAAC A++ Grade), Bilaspur (C.G.)
+              </strong>{' '}
+              (Oct 2023 – May 2027, CGPA: 7.65/10 up to Semester V). My focus is building end-to-end systems with measurable reliability, clean APIs, and crisp frontend execution.
             </p>
             <p>
               In full-stack production, I engineered{' '}
@@ -124,11 +124,11 @@ const About = () => {
               <strong className="text-[#111111] font-semibold">Glam-Beauty</strong> (a decoupled 3-repo storefront, Recharts admin console, Razorpay HMAC-SHA256 verification, and PDFKit A4 GST invoicing).
             </p>
             <p>
-              During my 2-month Summer Internship as{' '}
+              As a visiting undergraduate from GGV Bilaspur, I completed a{' '}
               <strong className="text-[#111111] font-semibold">
-                Frontend Engineer at NIT Jamshedpur
+                2-month Summer Research Internship at NIT Jamshedpur
               </strong>{' '}
-              (June–July 2026 under Dr. Dinesh Kumar), I built the React 19 + Tailwind v4 client and browser Web Crypto / BLS12-381 WASM decryption workflows for a Hyperledger Fabric healthcare access control framework.
+              (01 June – 31 July 2026 under Dr. Dinesh Kumar, Dept. of CSE), building the React 19 + Tailwind v4 frontend and browser Web Crypto / BLS12-381 WASM decryption workflows for a Hyperledger Fabric healthcare access control project.
             </p>
           </div>
         </motion.div>

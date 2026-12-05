@@ -247,7 +247,7 @@ const Hero = () => {
 
               {/* Subtle Editorial Corner Frame Accent */}
               <div className="absolute top-3 left-3 px-2 py-0.5 bg-[#FFFFFF]/90 border border-[#111111] font-mono text-[10px] font-bold uppercase tracking-widest text-[#111111]">
-                NITJSR &apos;26
+                GGV CSE &apos;27
               </div>
             </div>
 

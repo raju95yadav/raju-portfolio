@@ -39,7 +39,7 @@ const Footer = () => {
           <circle cx="4" cy="4" r="2" />
         </svg>
       ),
-      url: 'https://www.linkedin.com/in/raju-kumar-774497334',
+      url: 'https://www.linkedin.com/in/raju-kumar95',
       label: 'LinkedIn',
     },
     {

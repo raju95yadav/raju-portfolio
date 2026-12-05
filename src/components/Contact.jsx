@@ -42,8 +42,8 @@ const CONTACT_INFO = [
       </svg>
     ),
     label: 'LinkedIn Profile',
-    value: 'linkedin.com/in/raju-kumar-774497334',
-    link: 'https://www.linkedin.com/in/raju-kumar-774497334',
+    value: 'linkedin.com/in/raju-kumar95',
+    link: 'https://www.linkedin.com/in/raju-kumar95',
     copyable: false,
   },
   {

@@ -138,7 +138,7 @@ const ProjectModal = ({ project, isOpen, onClose }) => {
                   ) : (
                     <span className="px-3 py-1.5 bg-[#111111] text-[#F4F3EE] font-mono text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
                       <ShieldCheck size={13} />
-                      <span>NITJSR Research</span>
+                      <span>Internship @ NITJSR</span>
                     </span>
                   )}
                 </div>
