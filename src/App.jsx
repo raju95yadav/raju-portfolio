@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import AngledMarquee from './components/AngledMarquee';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -9,32 +10,42 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import LoadingScreen from './components/LoadingScreen';
-import { AmbientBackground, ScrollProgressBar } from './components/MotionPrimitives';
+import { ScrollProgressBar } from './components/MotionPrimitives';
+
+const STACK_TICKER_ITEMS = [
+  'REACT 19',
+  'NODE.JS & EXPRESS 5',
+  'MONGODB',
+  'REDIS & BULLMQ',
+  'WEBRTC & LIVEKIT SFU',
+  'DOCUMENT RAG',
+  'HYPERLEDGER FABRIC UI',
+  'BLS12-381 WASM',
+  'RAZORPAY HMAC',
+];
+
+const IMPACT_TICKER_ITEMS = [
+  'NIT JAMSHEDPUR INTERN',
+  '23/23 VITEST PASSING',
+  '2,000 VU LOAD BENCHMARK',
+  '3 FLAGSHIP SYSTEMS',
+];
 
 function App() {
-  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const root = window.document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+    root.classList.remove('dark');
+    localStorage.removeItem('theme');
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1750);
+    }, 1350);
     return () => clearTimeout(timer);
   }, []);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
 
   return (
     <AnimatePresence mode="wait">
@@ -45,21 +56,44 @@ function App() {
           key="app-shell"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.55, ease: 'easeOut' }}
-          className="min-h-screen bg-slate-50 dark:bg-[#070b14] text-slate-800 dark:text-slate-100 selection:bg-indigo-500/25 transition-colors duration-300 relative bg-gradient-mesh"
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="min-h-screen bg-[#F4F3EE] text-[#111111] relative overflow-x-clip"
         >
           <ScrollProgressBar />
-          <AmbientBackground />
 
-          <Navbar theme={theme} toggleTheme={toggleTheme} />
+          <Navbar />
 
-          <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-24 sm:space-y-32">
-            <Hero />
-            <About />
-            <Skills />
-            <Projects />
-            <Experience />
-            <Contact />
+          <main className="relative z-10 w-full">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-10">
+              <Hero />
+            </div>
+
+            {/* Placement 1: Black Tilted Tape directly below Hero */}
+            <AngledMarquee
+              items={STACK_TICKER_ITEMS}
+              variant="black"
+              speedSeconds={34}
+              ariaLabel="Core engineering technologies"
+            />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-24 sm:space-y-32">
+              <About />
+              <Skills />
+              <Projects />
+              <Experience />
+            </div>
+
+            {/* Placement 2: Crimson Red Tilted Tape directly before Achievements / Certificate section */}
+            <AngledMarquee
+              items={IMPACT_TICKER_ITEMS}
+              variant="crimson"
+              speedSeconds={26}
+              ariaLabel="Key internship and engineering milestones"
+            />
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
+              <Contact />
+            </div>
           </main>
 
           <Footer />

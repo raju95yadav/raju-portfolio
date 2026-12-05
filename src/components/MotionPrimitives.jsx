@@ -2,84 +2,45 @@ import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useInView,
-  useMotionValue,
   useScroll,
   useSpring,
-  useTransform,
 } from 'framer-motion';
 
 /**
- * Top hairline scroll progress bar synchronized with page scroll.
+ * Top hairline scroll progress bar in crisp primary ink (#111111).
  */
 export const ScrollProgressBar = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 26,
+    stiffness: 200,
+    damping: 28,
     restDelta: 0.001,
   });
 
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[3px] origin-left z-50 bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 shadow-[0_0_12px_rgba(6,182,212,0.6)] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2px] origin-left z-50 bg-[#111111] pointer-events-none"
     />
   );
 };
 
 /**
- * Ambient animated background with subtle grid, drifting aurora orbs, and subtle pointer glow.
- */
-export const AmbientBackground = () => {
-  return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-      <div className="absolute inset-0 bg-cyber-grid opacity-55 dark:opacity-70" />
-      <motion.div
-        animate={{
-          x: [0, 45, -25, 0],
-          y: [0, -35, 25, 0],
-          scale: [1, 1.08, 0.96, 1],
-        }}
-        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-32 -left-32 w-[440px] h-[440px] rounded-full bg-indigo-500/12 dark:bg-indigo-600/14 blur-[110px]"
-      />
-      <motion.div
-        animate={{
-          x: [0, -50, 30, 0],
-          y: [0, 40, -30, 0],
-          scale: [1, 0.94, 1.1, 1],
-        }}
-        transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/3 -right-36 w-[480px] h-[480px] rounded-full bg-cyan-500/10 dark:bg-cyan-500/12 blur-[120px]"
-      />
-      <motion.div
-        animate={{
-          x: [0, 35, -35, 0],
-          y: [0, -25, 30, 0],
-        }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-40 left-1/3 w-[420px] h-[420px] rounded-full bg-emerald-500/8 dark:bg-emerald-500/10 blur-[120px]"
-      />
-    </div>
-  );
-};
-
-/**
- * Reusable scroll-triggered section reveal with clean fade + slide + blur resolution.
+ * Reusable scroll-triggered section reveal with crisp editorial motion.
  */
 export const SectionReveal = ({
   children,
   className = '',
   delay = 0,
-  y = 28,
+  y = 22,
 }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: 0.65,
+        duration: 0.55,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}
@@ -91,37 +52,31 @@ export const SectionReveal = ({
 };
 
 /**
- * Standardized animated section heading with glowing badge and expanding underline.
+ * Standardized editorial section heading with monospace tag and 1px ink divider.
  */
 export const SectionHeader = ({ badge, icon, title, subtitle }) => {
   return (
     <SectionReveal className="text-center max-w-3xl mx-auto mb-14">
       {badge && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-cyan-500/30 mb-3 shadow-sm"
-        >
-          <span className="text-indigo-600 dark:text-cyan-400">{icon}</span>
-          <span className="text-xs font-bold text-indigo-700 dark:text-cyan-300 uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-sm bg-[#F7F6F2] border border-[#D4D2CA] mb-3">
+          <span className="text-[#111111]">{icon}</span>
+          <span className="font-mono text-[11px] font-semibold text-[#5A5852] uppercase tracking-widest">
             {badge}
           </span>
-        </motion.div>
+        </div>
       )}
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111]">
         {title}
       </h2>
       <motion.div
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-        className="w-24 h-1 bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 mx-auto mt-4 rounded-full origin-center"
+        transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        className="w-16 h-[1px] bg-[#111111] mx-auto mt-4 origin-center"
       />
       {subtitle && (
-        <p className="mt-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p className="mt-4 text-[#5A5852] text-sm sm:text-base leading-relaxed">
           {subtitle}
         </p>
       )}
@@ -142,7 +97,7 @@ export const StaggerContainer = ({ children, className = '', delay = 0 }) => {
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.09,
+            staggerChildren: 0.07,
             delayChildren: delay,
           },
         },
@@ -158,12 +113,11 @@ export const StaggerItem = ({ children, className = '' }) => {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 22, scale: 0.97 },
+        hidden: { opacity: 0, y: 18 },
         visible: {
           opacity: 1,
           y: 0,
-          scale: 1,
-          transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+          transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
         },
       }}
       className={className}
@@ -174,49 +128,15 @@ export const StaggerItem = ({ children, className = '' }) => {
 };
 
 /**
- * Interactive mouse-tracking spotlight + subtle 3D hover card.
+ * Clean editorial surface card with crisp border transition and subtle lift.
  */
-export const SpotlightCard = ({
-  children,
-  className = '',
-  glowColor = 'rgba(6, 182, 212, 0.14)',
-}) => {
-  const cardRef = useRef(null);
-  const mouseX = useMotionValue(-300);
-  const mouseY = useMotionValue(-300);
-
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(-300);
-    mouseY.set(-300);
-  };
-
-  const spotlight = useTransform(
-    [mouseX, mouseY],
-    ([x, y]) =>
-      `radial-gradient(360px circle at ${x}px ${y}px, ${glowColor}, transparent 75%)`
-  );
-
+export const SpotlightCard = ({ children, className = '' }) => {
   return (
     <motion.div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      whileHover={{ y: -4 }}
-      transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      className={`relative overflow-hidden ${className}`}
+      whileHover={{ y: -3 }}
+      transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+      className={`relative transition-colors duration-200 ${className}`}
     >
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: spotlight }}
-      />
       <div className="relative z-10 h-full flex flex-col">{children}</div>
     </motion.div>
   );
@@ -232,7 +152,7 @@ export const CountUpValue = ({ target, suffix = '', prefix = '' }) => {
 
   useEffect(() => {
     if (!isInView) return;
-    const duration = 900;
+    const duration = 850;
     const start = performance.now();
 
     let rafId;

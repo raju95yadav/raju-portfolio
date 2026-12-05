@@ -1,24 +1,25 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_LINKS = [
-  { label: 'About', id: 'about' },
-  { label: 'Skills', id: 'skills' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Experience', id: 'experience' },
-  { label: 'Contact', id: 'contact', isCta: true },
+  { index: '01', label: 'About', id: 'about' },
+  { index: '02', label: 'Projects', id: 'projects' },
+  { index: '03', label: 'Experience', id: 'experience' },
+  { index: '04', label: 'Achievements', id: 'certificates' },
+  { index: '05', label: 'Skills', id: 'skills' },
+  { index: '06', label: 'Contact', id: 'contact' },
 ];
 
-const Navbar = ({ theme, toggleTheme }) => {
+const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('about');
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-      const scrollPos = window.scrollY + 140;
+      setScrolled(window.scrollY > 12);
+      const scrollPos = window.scrollY + 150;
       for (const link of NAV_LINKS) {
         const element = document.getElementById(link.id);
         if (element) {
@@ -35,6 +36,24 @@ const Navbar = ({ theme, toggleTheme }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+
+    return () => {
+      document.body.style.overflow = 'unset';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
   const handleNavClick = (e, id) => {
     e.preventDefault();
     setIsOpen(false);
@@ -46,158 +65,174 @@ const Navbar = ({ theme, toggleTheme }) => {
 
     const element = document.getElementById(id);
     if (element) {
-      const offset = 84;
+      const offset = 76;
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
-      const offsetPosition = elementRect - bodyRect - offset;
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      window.scrollTo({ top: elementRect - bodyRect - offset, behavior: 'smooth' });
     }
   };
 
   return (
-    <motion.nav
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
-        scrolled
-          ? 'glass-nav py-3 shadow-lg shadow-slate-900/5 dark:shadow-black/30'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <motion.a
+    <>
+      <header
+        className={`fixed top-0 left-0 w-full z-40 bg-[#F4F3EE]/95 backdrop-blur-sm border-b border-[#D4D2CA] transition-shadow duration-200 ${
+          scrolled ? 'shadow-[0_1px_0_0_#D4D2CA]' : ''
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
+          {/* Left: Crisp Uppercase Brand */}
+          <a
             href="#home"
             onClick={(e) => handleNavClick(e, 'home')}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="flex items-center gap-2 text-xl sm:text-2xl font-extrabold tracking-wider font-sans cursor-pointer"
+            className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-[#111111] hover:opacity-75 transition-opacity cursor-pointer"
             title="Return to top"
           >
-            <span className="p-1.5 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white shadow-md shadow-indigo-500/20">
-              <Sparkles size={15} />
-            </span>
-            <span className="text-gradient-animated">
-              RAJU<span className="text-slate-900 dark:text-slate-100 font-light">.DEV</span>
-            </span>
-          </motion.a>
+            RAJU KUMAR
+          </a>
 
-          {/* Desktop Nav with sliding layoutId pill */}
-          <div className="hidden lg:flex items-center space-x-1 bg-slate-100/90 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md shadow-sm">
-            {NAV_LINKS.map((link) => {
-              if (link.isCta) {
-                return (
-                  <motion.a
-                    key={link.id}
-                    href={`#${link.id}`}
-                    onClick={(e) => handleNavClick(e, link.id)}
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.96 }}
-                    className="ml-1.5 px-4 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-indigo-600 via-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 rounded-xl shadow-md shadow-indigo-600/25 cursor-pointer"
-                  >
-                    {link.label}
-                  </motion.a>
-                );
-              }
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={`#${link.id}`}
-                  onClick={(e) => handleNavClick(e, link.id)}
-                  className={`relative px-3.5 py-1.5 text-xs font-semibold rounded-xl cursor-pointer transition-colors ${
-                    isActive
-                      ? 'text-indigo-700 dark:text-cyan-300 font-bold'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavPill"
-                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      className="absolute inset-0 rounded-xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-cyan-500/30 -z-0"
-                    />
-                  )}
-                  <span className="relative z-10">{link.label}</span>
-                </a>
-              );
-            })}
-          </div>
-
-          {/* Controls */}
-          <div className="flex items-center space-x-2">
-            <motion.button
-              whileHover={{ scale: 1.07 }}
-              whileTap={{ scale: 0.92 }}
-              onClick={toggleTheme}
-              className="p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all shadow-sm cursor-pointer"
-              aria-label="Toggle Theme"
-              title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={theme}
-                  initial={{ rotate: -45, opacity: 0, scale: 0.7 }}
-                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                  exit={{ rotate: 45, opacity: 0, scale: 0.7 }}
-                  transition={{ duration: 0.2 }}
-                  className="block"
-                >
-                  {theme === 'dark' ? (
-                    <Sun size={18} className="text-amber-400" />
-                  ) : (
-                    <Moon size={18} className="text-indigo-600" />
-                  )}
-                </motion.span>
-              </AnimatePresence>
-            </motion.button>
-
-            <motion.button
-              whileTap={{ scale: 0.92 }}
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2.5 lg:hidden rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-cyan-300 transition-all shadow-sm cursor-pointer"
-              aria-label="Toggle Menu"
-            >
-              {isOpen ? <X size={18} /> : <Menu size={18} />}
-            </motion.button>
-          </div>
+          {/* Right: Minimalist Two-Line Hamburger Button (=) */}
+          <button
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="w-10 h-10 -mr-2 flex flex-col items-center justify-center gap-1.5 text-[#111111] hover:opacity-70 transition-opacity cursor-pointer"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+          >
+            <motion.span
+              animate={isOpen ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="block w-6 h-[1.75px] bg-[#111111] origin-center"
+            />
+            <motion.span
+              animate={isOpen ? { rotate: -45, y: -3.5 } : { rotate: 0, y: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="block w-6 h-[1.75px] bg-[#111111] origin-center"
+            />
+          </button>
         </div>
-      </div>
+      </header>
 
-      {/* Animated Mobile Drawer */}
+      {/* Slide-Over Full-Height Editorial Navigation Drawer */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden absolute top-full left-0 w-full glass shadow-2xl py-4 border-t border-slate-200 dark:border-slate-800"
-          >
-            <div className="px-4 space-y-2">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.id}
-                  href={`#${link.id}`}
-                  onClick={(e) => handleNavClick(e, link.id)}
-                  className={`block px-4 py-2.5 text-sm font-semibold rounded-xl transition-all ${
-                    link.isCta
-                      ? 'text-center text-white bg-gradient-to-r from-indigo-600 to-cyan-600 shadow-md shadow-indigo-600/20 font-bold mt-2'
-                      : activeSection === link.id
-                      ? 'text-indigo-600 dark:text-cyan-300 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-cyan-500/30'
-                      : 'text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-900'
-                  }`}
+          <div className="fixed inset-0 z-50 flex justify-end">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 bg-[#111111]/35 backdrop-blur-[2px]"
+            />
+
+            {/* Drawer Panel */}
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="relative z-10 w-full max-w-md h-full bg-[#F4F3EE] border-l border-[#111111] flex flex-col justify-between px-6 sm:px-10 py-6 overflow-y-auto"
+              aria-label="Primary Navigation"
+            >
+              {/* Drawer Header */}
+              <div className="flex items-center justify-between pb-5 border-b border-[#D4D2CA]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5A5852]">
+                  INDEX / NAVIGATION
+                </span>
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="font-mono text-xs font-bold uppercase tracking-widest text-[#111111] px-2.5 py-1 border border-[#111111] hover:bg-[#111111] hover:text-[#F4F3EE] transition-colors cursor-pointer"
+                  aria-label="Close navigation drawer"
                 >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </motion.div>
+                  CLOSE ×
+                </button>
+              </div>
+
+              {/* Navigation Links */}
+              <nav className="my-auto py-8 divide-y divide-[#D4D2CA] border-y border-[#D4D2CA]">
+                {NAV_LINKS.map((link, idx) => {
+                  const isActive = activeSection === link.id;
+                  return (
+                    <motion.a
+                      key={link.id}
+                      href={`#${link.id}`}
+                      onClick={(e) => handleNavClick(e, link.id)}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.35,
+                        delay: 0.06 + idx * 0.04,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="group flex items-center justify-between py-4 text-[#111111] hover:pl-2 transition-all duration-200 cursor-pointer"
+                    >
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-mono text-xs text-[#5A5852] group-hover:text-[#111111]">
+                          {link.index}
+                        </span>
+                        <span
+                          className={`text-2xl sm:text-3xl font-bold tracking-tight ${
+                            isActive ? 'underline decoration-2 underline-offset-4' : ''
+                          }`}
+                        >
+                          {link.label}
+                        </span>
+                      </div>
+                      <ArrowUpRight
+                        size={18}
+                        className="text-[#5A5852] group-hover:text-[#111111] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                      />
+                    </motion.a>
+                  );
+                })}
+
+                {/* Resume Link */}
+                <motion.a
+                  href="/raju_resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: 0.06 + NAV_LINKS.length * 0.04,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="group flex items-center justify-between py-4 text-[#111111] hover:pl-2 transition-all duration-200"
+                >
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-mono text-xs text-[#5A5852] group-hover:text-[#111111]">
+                      07
+                    </span>
+                    <span className="text-2xl sm:text-3xl font-bold tracking-tight">
+                      Resume
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 border border-[#111111] bg-[#111111] text-[#F4F3EE]">
+                    PDF ↗
+                  </span>
+                </motion.a>
+              </nav>
+
+              {/* Drawer Footer Metadata */}
+              <div className="pt-5 border-t border-[#D4D2CA] flex flex-col gap-2 font-mono text-[11px] text-[#5A5852]">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 text-[#111111] font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                    OPEN TO FULL-STACK / FRONTEND ROLES
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span>pansariraju489@gmail.com</span>
+                  <span>NITJSR &apos;26 INTERN</span>
+                </div>
+              </div>
+            </motion.aside>
+          </div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </>
   );
 };
 
