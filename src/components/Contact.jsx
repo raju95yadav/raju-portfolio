@@ -1,170 +1,241 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Copy, Check, Send, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, Check, Copy, Mail, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import {
-  SectionHeader,
-  SectionReveal,
-  SpotlightCard,
-  StaggerContainer,
-  StaggerItem,
-} from './MotionPrimitives';
 
-const CONTACT_INFO = [
-  {
-    icon: <Mail className="text-indigo-500 dark:text-cyan-400" size={20} />,
-    label: 'Email Address',
-    value: 'pansariraju489@gmail.com',
-    link: 'mailto:pansariraju489@gmail.com',
-    copyable: true,
-  },
-  {
-    icon: <Phone className="text-emerald-500" size={20} />,
-    label: 'Phone Number',
-    value: '+91 9576207053',
-    link: 'tel:+919576207053',
-    copyable: true,
-  },
-  {
-    icon: (
-      <svg
-        className="w-5 h-5 text-sky-500"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-        <rect width="4" height="12" x="2" y="9" />
-        <circle cx="4" cy="4" r="2" />
-      </svg>
-    ),
-    label: 'LinkedIn Profile',
-    value: 'linkedin.com/in/raju-kumar95',
-    link: 'https://www.linkedin.com/in/raju-kumar95',
-    copyable: false,
-  },
-  {
-    icon: (
-      <svg
-        className="w-5 h-5 text-slate-800 dark:text-slate-200"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-        <path d="M9 18c-4.51 2-5-2-7-2" />
-      </svg>
-    ),
-    label: 'GitHub Profile',
-    value: 'github.com/raju95yadav',
-    link: 'https://github.com/raju95yadav',
-    copyable: false,
-  },
+const REASONS = [
+  'Full-Stack / Frontend Role',
+  'Internship Opportunity',
+  'Freelance / Collaboration',
+  'General Inquiry',
 ];
 
 const Contact = () => {
-  const [copiedIndex, setCopiedIndex] = useState(null);
+  const [copiedField, setCopiedField] = useState(null);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    organization: '',
+    reason: REASONS[0],
+    message: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleCopy = (text, idx, e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigator.clipboard.writeText(text);
-    setCopiedIndex(idx);
+  const handleCopy = (value, field) => {
+    navigator.clipboard.writeText(value);
+    setCopiedField(field);
     confetti({
-      particleCount: 28,
-      spread: 55,
-      origin: { y: 0.75 },
+      particleCount: 24,
+      spread: 50,
+      origin: { y: 0.72 },
     });
-    setTimeout(() => setCopiedIndex(null), 2000);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (submitted) setSubmitted(false);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      `[Portfolio Inquiry: ${formData.reason}] from ${formData.name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\nOrganization: ${
+        formData.organization || 'Not specified'
+      }\nReason: ${formData.reason}\n\nMessage:\n${formData.message}`
+    );
+
+    window.location.href = `mailto:pansariraju489@gmail.com?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    confetti({
+      particleCount: 32,
+      spread: 60,
+      origin: { y: 0.7 },
+    });
   };
 
   return (
-    <section id="contact" className="py-12 relative">
-      <SectionHeader
-        badge="Let's Collaborate"
-        icon={<Send size={14} />}
-        title="Get In Touch"
-        subtitle="Open to Full-Stack MERN, Frontend Engineering roles, internships, and collaborative builds."
+    <section
+      id="contact"
+      className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-10 bg-gradient-to-b from-[#DCE8F2] via-[#BFD7EA] to-[#E8EFF5] border-t border-[#D4D2CA] relative overflow-hidden"
+    >
+      {/* Subtle atmospheric daylight radial highlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.6),transparent_65%)]"
       />
 
-      <SectionReveal className="max-w-2xl mx-auto w-full">
-        <SpotlightCard className="glass p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 shadow-xl group">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/60 dark:border-slate-800/70">
-            <div className="text-left">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                Direct Contact Channels
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Click any channel to connect or copy directly
-              </p>
-            </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-bold self-start sm:self-auto">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Available for Roles</span>
-            </div>
+      {/* Centered Floating Dark Card (#0D0D0D) */}
+      <motion.div
+        initial={{ opacity: 0, y: 26 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 max-w-3xl mx-auto bg-[#0D0D0D] text-[#F4F3EE] border border-[#262626] p-6 sm:p-10 lg:p-12 shadow-[0_28px_70px_-15px_rgba(10,10,10,0.45)]"
+      >
+        {/* Header Row */}
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-[#262626]">
+          <div className="text-left">
+            <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8A8882] block mb-2">
+              GOT AN IDEA, ROLE, OR SYSTEM TO BUILD? LET&apos;S CONNECT.
+            </span>
+            <h2 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[#F4F3EE] leading-none">
+              LET&apos;S TALK
+            </h2>
           </div>
 
-          <StaggerContainer className="space-y-3.5 text-left">
-            {CONTACT_INFO.map((info, idx) => (
-              <StaggerItem key={idx}>
-                <motion.a
-                  whileHover={{ x: 4 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                  href={info.link}
-                  target={info.link.startsWith('http') ? '_blank' : '_self'}
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800/80 hover:border-cyan-500/50 dark:hover:border-cyan-400/50 transition-colors"
-                >
-                  <div className="flex items-center space-x-4 min-w-0">
-                    <div className="p-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200/60 dark:border-slate-700/60 flex-shrink-0">
-                      {info.icon}
-                    </div>
-                    <div className="min-w-0">
-                      <span className="block text-xs text-slate-500 dark:text-slate-400 font-medium">
-                        {info.label}
-                      </span>
-                      <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 break-all">
-                        {info.value}
-                      </span>
-                    </div>
-                  </div>
-
-                  {info.copyable ? (
-                    <button
-                      onClick={(e) => handleCopy(info.value, idx, e)}
-                      className="p-2.5 rounded-xl text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer flex-shrink-0"
-                      title="Copy to clipboard"
-                      aria-label={`Copy ${info.label}`}
-                    >
-                      {copiedIndex === idx ? (
-                        <Check size={16} className="text-emerald-500" />
-                      ) : (
-                        <Copy size={16} />
-                      )}
-                    </button>
-                  ) : (
-                    <ArrowUpRight
-                      size={17}
-                      className="text-slate-400 group-hover:text-cyan-400 flex-shrink-0"
-                    />
-                  )}
-                </motion.a>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-
-          <div className="border-t border-slate-200/70 dark:border-slate-800/70 pt-5 mt-6 flex items-center justify-center space-x-2.5 text-slate-600 dark:text-slate-400 text-sm font-medium">
-            <MapPin size={16} className="text-indigo-500 dark:text-cyan-400 flex-shrink-0" />
-            <span>Bilaspur, Chhattisgarh, India</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#141414] border border-[#262626] font-mono text-[10px] font-bold uppercase tracking-widest text-[#F4F3EE] self-start">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span>OPEN FOR ROLES</span>
           </div>
-        </SpotlightCard>
-      </SectionReveal>
+        </div>
+
+        {/* Quick-Copy Bar (Email + Phone) */}
+        <div className="py-5 border-b border-[#262626] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => handleCopy('pansariraju489@gmail.com', 'email')}
+              className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#141414] border border-[#262626] hover:border-[#F4F3EE] text-xs font-mono text-[#F4F3EE] transition-colors cursor-pointer"
+              title="Copy email address"
+            >
+              <Mail size={13} className="text-[#8A8882]" />
+              <span>pansariraju489@gmail.com</span>
+              {copiedField === 'email' ? (
+                <Check size={13} className="text-emerald-400" />
+              ) : (
+                <Copy size={13} className="text-[#8A8882]" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleCopy('+91 9576207053', 'phone')}
+              className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#141414] border border-[#262626] hover:border-[#F4F3EE] text-xs font-mono text-[#F4F3EE] transition-colors cursor-pointer"
+              title="Copy phone number"
+            >
+              <Phone size={13} className="text-[#8A8882]" />
+              <span>+91 9576207053</span>
+              {copiedField === 'phone' ? (
+                <Check size={13} className="text-emerald-400" />
+              ) : (
+                <Copy size={13} className="text-[#8A8882]" />
+              )}
+            </button>
+          </div>
+
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#8A8882] text-left sm:text-right">
+            {copiedField ? 'COPIED TO CLIPBOARD ✓' : 'CLICK TO COPY DIRECTLY'}
+          </span>
+        </div>
+
+        {/* Interactive Inquiry Form */}
+        <form onSubmit={handleSubmit} className="pt-6 space-y-5 text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="block space-y-1.5">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8882]">
+                NAME *
+              </span>
+              <input
+                type="text"
+                name="name"
+                required
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Your full name"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-[#262626] focus:border-[#F4F3EE] focus:outline-none text-sm text-[#F4F3EE] placeholder-[#5A5852] rounded-none transition-colors"
+              />
+            </label>
+
+            <label className="block space-y-1.5">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8882]">
+                EMAIL *
+              </span>
+              <input
+                type="email"
+                name="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="name@domain.com"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-[#262626] focus:border-[#F4F3EE] focus:outline-none text-sm text-[#F4F3EE] placeholder-[#5A5852] rounded-none transition-colors"
+              />
+            </label>
+
+            <label className="block space-y-1.5">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8882]">
+                ORGANIZATION
+              </span>
+              <input
+                type="text"
+                name="organization"
+                value={formData.organization}
+                onChange={handleChange}
+                placeholder="Company, team, or university"
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-[#262626] focus:border-[#F4F3EE] focus:outline-none text-sm text-[#F4F3EE] placeholder-[#5A5852] rounded-none transition-colors"
+              />
+            </label>
+
+            <label className="block space-y-1.5">
+              <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8882]">
+                REASON
+              </span>
+              <select
+                name="reason"
+                value={formData.reason}
+                onChange={handleChange}
+                className="w-full px-3.5 py-2.5 bg-[#141414] border border-[#262626] focus:border-[#F4F3EE] focus:outline-none text-sm text-[#F4F3EE] rounded-none transition-colors cursor-pointer"
+              >
+                {REASONS.map((r) => (
+                  <option key={r} value={r} className="bg-[#0D0D0D] text-[#F4F3EE]">
+                    {r}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label className="block space-y-1.5">
+            <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8A8882]">
+              MESSAGE *
+            </span>
+            <textarea
+              name="message"
+              required
+              rows={4}
+              value={formData.message}
+              onChange={handleChange}
+              placeholder="A few words about the role, project scope, or collaboration..."
+              className="w-full px-3.5 py-2.5 bg-[#141414] border border-[#262626] focus:border-[#F4F3EE] focus:outline-none text-sm text-[#F4F3EE] placeholder-[#5A5852] rounded-none resize-y transition-colors"
+            />
+          </label>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <motion.button
+              whileHover={{ x: 2 }}
+              whileTap={{ scale: 0.98 }}
+              type="submit"
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-[#F4F3EE] text-[#0D0D0D] hover:bg-[#FFFFFF] font-mono text-xs font-extrabold uppercase tracking-[0.14em] rounded-none transition-colors cursor-pointer"
+            >
+              <span>Send details</span>
+              <ArrowRight size={15} />
+            </motion.button>
+
+            <span className="font-mono text-[11px] text-[#8A8882]">
+              {submitted
+                ? 'Email draft opened in your mail client ✓'
+                : 'Your mail app will open with pre-filled details.'}
+            </span>
+          </div>
+        </form>
+      </motion.div>
     </section>
   );
 };
