@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import { ExternalLink } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 import type { ProjectItem } from "../types/portfolio";
 
 interface ProjectModalProps {
@@ -109,9 +111,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="btn btn--outline"
+            >
+              <SiGithub aria-hidden="true" size={17} /> GitHub
+            </a>
+          )}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn--primary"
             >
-              View source on GitHub <span aria-hidden="true">↗</span>
+              <ExternalLink aria-hidden="true" size={17} /> Live demo
             </a>
           )}
           <button type="button" className="btn btn--ghost" onClick={onClose}>

@@ -1,11 +1,102 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
+import {
+  ArrowDownRight,
+  BrainCircuit,
+  Braces,
+  Boxes,
+  CodeXml,
+  Database,
+  Download,
+  Link2,
+  Mail,
+  MapPin,
+  Monitor,
+  Phone,
+  Network,
+  ShieldCheck,
+  Server,
+  Wrench,
+} from "lucide-react";
+import {
+  SiC,
+  SiCss,
+  SiExpress,
+  SiFastapi,
+  SiGit,
+  SiGithub,
+  SiJavascript,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiNumpy,
+  SiOpenjdk,
+  SiPandas,
+  SiPostman,
+  SiPython,
+  SiReact,
+  SiRedux,
+  SiSqlite,
+  SiTailwindcss,
+  SiTensorflow,
+} from "react-icons/si";
 import { PORTFOLIO_DATA } from "../data/portfolioData";
 import type { ProjectItem } from "../types/portfolio";
+import { CodingProfiles } from "../components/CodingProfiles";
 import { ProjectCard } from "../components/ProjectCard";
 import { ProjectModal } from "../components/ProjectModal";
 import { SectionHeader } from "../components/SectionHeader";
+import { SkillBadge } from "../components/SkillBadge";
 
 type ProjectFilter = "All" | "Full-Stack" | "AI / ML";
+
+const skillIcons: Record<string, ReactNode> = {
+  Java: <SiOpenjdk />,
+  Python: <SiPython />,
+  "JavaScript (ES6+)": <SiJavascript />,
+  SQL: <Database />,
+  C: <SiC />,
+  "React.js": <SiReact />,
+  "Next.js": <SiNextdotjs />,
+  "CSS3": <SiCss />,
+  "Tailwind CSS": <SiTailwindcss />,
+  "Redux Toolkit": <SiRedux />,
+  "Context API": <Braces />,
+  "Node.js": <SiNodedotjs />,
+  "Express.js": <SiExpress />,
+  FastAPI: <SiFastapi />,
+  "RESTful APIs": <Link2 />,
+  "JWT Authentication": <ShieldCheck />,
+  WebSocket: <Network />,
+  "Machine Learning": <BrainCircuit />,
+  NLP: <BrainCircuit />,
+  TensorFlow: <SiTensorflow />,
+  LSTM: <BrainCircuit />,
+  "Sentence Transformers": <BrainCircuit />,
+  Pandas: <SiPandas />,
+  NumPy: <SiNumpy />,
+  MongoDB: <SiMongodb />,
+  MySQL: <SiMysql />,
+  SQLite: <SiSqlite />,
+  "Database Schema Design": <Database />,
+  "Data Structures & Algorithms": <CodeXml />,
+  "Object-Oriented Programming": <Boxes />,
+  DBMS: <Database />,
+  "Operating Systems": <Monitor />,
+  "Computer Networks": <Network />,
+  Git: <SiGit />,
+  GitHub: <SiGithub />,
+  Postman: <SiPostman />,
+  "VS Code": <CodeXml />,
+};
+
+function SkillCategoryIcon({ category }: { category: string }) {
+  if (category.includes("AI")) return <BrainCircuit aria-hidden="true" />;
+  if (category.includes("Database")) return <Database aria-hidden="true" />;
+  if (category.includes("Backend")) return <Server aria-hidden="true" />;
+  if (category.includes("fundamentals")) return <Wrench aria-hidden="true" />;
+  return <Braces aria-hidden="true" />;
+}
 
 export function HomePage() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -47,19 +138,24 @@ export function HomePage() {
 
           <div className="hero-section__actions">
             <a href="#projects" className="btn btn--primary">
-              View my projects <span aria-hidden="true">↘</span>
+              View my projects <ArrowDownRight aria-hidden="true" size={17} />
             </a>
             <a
               href={hero.resumePath}
               download="Shivam_Kumar_Resume.pdf"
-              className="btn btn--secondary"
+              className="hero-icon-link"
+              aria-label="Download resume"
+              title="Download resume"
             >
-              Download resume <span aria-hidden="true">↓</span>
+              <Download aria-hidden="true" size={19} />
             </a>
             <a href="#contact" className="btn btn--ghost">
-              Let's connect <span aria-hidden="true">↗</span>
+              <Mail aria-hidden="true" size={18} />
+              <span className="sr-only">Let's connect</span>
             </a>
           </div>
+
+          <CodingProfiles profiles={profiles} />
 
           <a className="hero-section__scroll" href="#about">
             <span className="hero-section__scroll-line" />
@@ -98,14 +194,21 @@ export function HomePage() {
           <div className="skills-grid">
             {skills.map((group) => (
               <article key={group.category} className="skill-card">
-                <span className="skill-card__number">
-                  {String(skills.indexOf(group) + 1).padStart(2, "0")}
-                </span>
-                <h3 className="skill-card__title">{group.category}</h3>
+                <header className="skill-card__header">
+                  <span className="skill-card__icon">
+                    <SkillCategoryIcon category={group.category} />
+                  </span>
+                  <div>
+                    <span className="skill-card__number">
+                      {String(skills.indexOf(group) + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="skill-card__title">{group.category}</h3>
+                  </div>
+                </header>
                 <ul className="skill-card__list">
                   {group.skills.map((skill) => (
-                    <li key={skill} className="skill-tag">
-                      {skill}
+                    <li key={skill}>
+                      <SkillBadge icon={skillIcons[skill] ?? <CodeXml />} label={skill} />
                     </li>
                   ))}
                 </ul>
@@ -212,7 +315,7 @@ export function HomePage() {
       </section>
 
       <section id="education" className="section education-section">
-        <div className="container education-layout">
+        <div className="container education-layout education-layout--single">
           <div className="education-block">
             <SectionHeader title="Education" />
             <article className="education-card">
@@ -232,30 +335,6 @@ export function HomePage() {
               </div>
             </article>
           </div>
-
-          <div className="profiles-block">
-            <SectionHeader title="Profiles" />
-            <div className="profiles-list">
-              {profiles.map((profile) => (
-                <a
-                  key={profile.platform}
-                  href={profile.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="profile-card"
-                >
-                  <div className="profile-card__info">
-                    <h3>{profile.platform}</h3>
-                    <p className="profile-card__handle">{profile.handle}</p>
-                    <p className="profile-card__stat">{profile.stat}</p>
-                  </div>
-                  <span className="profile-card__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -266,16 +345,25 @@ export function HomePage() {
             <p className="contact-info__text">{contact.subheading}</p>
             <ul className="contact-info__list">
               <li>
-                <span>Email</span>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                <Mail aria-hidden="true" />
+                <div>
+                  <span>Email</span>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                </div>
               </li>
               <li>
-                <span>Phone</span>
-                <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
+                <Phone aria-hidden="true" />
+                <div>
+                  <span>Phone</span>
+                  <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
+                </div>
               </li>
               <li>
-                <span>Location</span>
-                <p>{contact.location}</p>
+                <MapPin aria-hidden="true" />
+                <div>
+                  <span>Location</span>
+                  <p>{contact.location}</p>
+                </div>
               </li>
             </ul>
           </div>

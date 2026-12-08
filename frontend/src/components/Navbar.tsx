@@ -1,11 +1,20 @@
-import { useEffect, useRef, useState } from "react";
-import { BriefcaseBusiness, FolderCode, House, Mail, Search, UserRound } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import {
+  BriefcaseBusiness,
+  FolderCode,
+  House,
+  Mail,
+  Moon,
+  Search,
+  Sun,
+  UserRound,
+} from "lucide-react";
 
 const navItems = [
   { name: "Home", icon: House, id: "home" },
   { name: "About", icon: UserRound, id: "about" },
-  { name: "Projects", icon: FolderCode, id: "projects" },
   { name: "Experience", icon: BriefcaseBusiness, id: "experience" },
+  { name: "Projects", icon: FolderCode, id: "projects" },
   { name: "Contact", icon: Mail, id: "contact" },
 ];
 
@@ -13,8 +22,8 @@ const searchableSections = [
   { name: "Home", id: "home" },
   { name: "About", id: "about" },
   { name: "Skills", id: "skills" },
-  { name: "Projects", id: "projects" },
   { name: "Experience", id: "experience" },
+  { name: "Projects", id: "projects" },
   { name: "Achievements", id: "achievements" },
   { name: "Education", id: "education" },
   { name: "Contact", id: "contact" },
@@ -24,8 +33,16 @@ export function Navbar() {
   const [activeId, setActiveId] = useState("home");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [theme, setTheme] = useState<"dark" | "light">(
+    () => (localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"),
+  );
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchPanelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -119,63 +136,79 @@ export function Navbar() {
         ))}
       </nav>
 
-      <div className="top-navbar__search" ref={searchPanelRef}>
+      <div className="top-navbar__actions">
         <button
           type="button"
-          className="search-toggle"
-          aria-label={searchOpen ? "Close search" : "Open search"}
-          aria-expanded={searchOpen}
-          aria-controls={searchOpen ? "portfolio-search" : undefined}
-          onClick={() => {
-            setSearchOpen((open) => !open);
-            setSearchQuery("");
-          }}
+          className="theme-toggle"
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
         >
-          <Search aria-hidden="true" size={19} strokeWidth={1.8} />
+          {theme === "dark" ? (
+            <Sun aria-hidden="true" size={19} strokeWidth={1.8} />
+          ) : (
+            <Moon aria-hidden="true" size={19} strokeWidth={1.8} />
+          )}
         </button>
 
-        {searchOpen && (
-          <div className="search-panel" id="portfolio-search">
-            <label className="search-panel__label" htmlFor="portfolio-search-input">
-              Search this portfolio
-            </label>
-            <input
-              ref={searchInputRef}
-              id="portfolio-search-input"
-              type="search"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Try a skill or project..."
-              autoComplete="off"
-            />
-            {query ? (
-              searchResults.length > 0 ? (
-                <ul className="search-results" aria-live="polite">
-                  {searchResults.map((result) => (
-                    <li key={result.id}>
-                      <a
-                        href={`#${result.id}`}
-                        onClick={() => {
-                          setSearchOpen(false);
-                          setSearchQuery("");
-                        }}
-                      >
-                        <span className="search-results__section">{result.name}</span>
-                        <span className="search-results__excerpt">{result.excerpt}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+        <div className="top-navbar__search" ref={searchPanelRef}>
+          <button
+            type="button"
+            className="search-toggle"
+            aria-label={searchOpen ? "Close search" : "Open search"}
+            aria-expanded={searchOpen}
+            aria-controls={searchOpen ? "portfolio-search" : undefined}
+            onClick={() => {
+              setSearchOpen((open) => !open);
+              setSearchQuery("");
+            }}
+          >
+            <Search aria-hidden="true" size={19} strokeWidth={1.8} />
+          </button>
+
+          {searchOpen && (
+            <div className="search-panel" id="portfolio-search">
+              <label className="search-panel__label" htmlFor="portfolio-search-input">
+                Search this portfolio
+              </label>
+              <input
+                ref={searchInputRef}
+                id="portfolio-search-input"
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Try a skill or project..."
+                autoComplete="off"
+              />
+              {query ? (
+                searchResults.length > 0 ? (
+                  <ul className="search-results" aria-live="polite">
+                    {searchResults.map((result) => (
+                      <li key={result.id}>
+                        <a
+                          href={`#${result.id}`}
+                          onClick={() => {
+                            setSearchOpen(false);
+                            setSearchQuery("");
+                          }}
+                        >
+                          <span className="search-results__section">{result.name}</span>
+                          <span className="search-results__excerpt">{result.excerpt}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="search-panel__empty" role="status">
+                    No matching content found.
+                  </p>
+                )
               ) : (
-                <p className="search-panel__empty" role="status">
-                  No matching content found.
-                </p>
-              )
-            ) : (
-              <p className="search-panel__hint">Search skills, projects, and experience.</p>
-            )}
-          </div>
-        )}
+                <p className="search-panel__hint">Search skills, projects, and experience.</p>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

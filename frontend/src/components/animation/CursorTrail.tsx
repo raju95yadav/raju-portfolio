@@ -107,7 +107,6 @@ export default function CursorTrail({
     const lines: TrailLine[] = [];
     const nodeCount = Math.max(2, Math.floor(size));
     const trailCount = Math.max(0, Math.floor(trails));
-    let phase = Math.random() * Math.PI * 2;
     let frameId: number | null = null;
     let started = false;
 
@@ -122,8 +121,10 @@ export default function CursorTrail({
       context.globalCompositeOperation = "source-over";
       context.clearRect(0, 0, window.innerWidth, window.innerHeight);
       context.globalCompositeOperation = "lighter";
-      phase += 0.0015;
-      context.strokeStyle = `hsla(${Math.round(285 + Math.sin(phase) * 85)}, 50%, 50%, 0.2)`;
+      context.strokeStyle =
+        document.documentElement.dataset.theme === "light"
+          ? "rgba(128, 184, 107, 0.12)"
+          : "rgba(229, 231, 194, 0.12)";
       context.lineWidth = 1;
 
       for (const line of lines) {

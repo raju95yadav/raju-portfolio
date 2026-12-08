@@ -1,4 +1,6 @@
 import type { ProjectItem } from "../types/portfolio";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -29,19 +31,21 @@ export function ProjectCard({ project, onSelectProject }: ProjectCardProps) {
         <div className="project-card__links">
           <button
             type="button"
-            className="btn btn--secondary btn--small"
+            className="btn btn--secondary btn--small project-card__details"
             onClick={() => onSelectProject(project)}
           >
-            Architecture & details
+            Explore details <ArrowUpRight aria-hidden="true" size={15} />
           </button>
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn--outline btn--small"
+              className="project-card__icon-link"
+              aria-label={`View ${project.title} source on GitHub`}
+              title="GitHub source"
             >
-              GitHub <span aria-hidden="true">↗</span>
+              <SiGithub aria-hidden="true" size={17} />
             </a>
           )}
           {project.liveUrl && (
@@ -49,9 +53,11 @@ export function ProjectCard({ project, onSelectProject }: ProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn--primary btn--small"
+              className="project-card__icon-link"
+              aria-label={`Open ${project.title} live demo`}
+              title="Live demo"
             >
-              Live demo <span aria-hidden="true">↗</span>
+              <ExternalLink aria-hidden="true" size={17} />
             </a>
           )}
         </div>

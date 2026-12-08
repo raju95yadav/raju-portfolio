@@ -1,3 +1,7 @@
+import { FileDown, Mail } from "lucide-react";
+import { FaLinkedin } from "react-icons/fa6";
+import { SiGithub } from "react-icons/si";
+
 interface FooterProps {
   email: string;
   resumePath: string;
@@ -11,7 +15,7 @@ export function Footer({ email, resumePath }: FooterProps) {
           <p className="site-footer__title">
             Shivam Kumar <span>/</span> Software Engineer
           </p>
-          <p className="site-footer__credit">Designed and built with care.</p>
+          <p className="site-footer__credit">Designed &amp; engineered by Shivam Kumar.</p>
           <p className="site-footer__copy">
             © {new Date().getFullYear()} Shivam Kumar. All rights reserved.
           </p>
@@ -19,7 +23,7 @@ export function Footer({ email, resumePath }: FooterProps) {
         <ul className="site-footer__links">
           <li>
             <a href="https://github.com/shivamkumar1104" target="_blank" rel="noreferrer">
-              GitHub
+              <SiGithub aria-hidden="true" size={15} /> GitHub
             </a>
           </li>
           <li>
@@ -28,15 +32,18 @@ export function Footer({ email, resumePath }: FooterProps) {
               target="_blank"
               rel="noreferrer"
             >
+              <FaLinkedin aria-hidden="true" size={15} />
               LinkedIn
             </a>
           </li>
           <li>
-            <a href={`mailto:${email}`}>Email</a>
+            <a href={`mailto:${email}`}>
+              <Mail aria-hidden="true" size={15} /> Email
+            </a>
           </li>
           <li>
             <a href={resumePath} target="_blank" rel="noreferrer">
-              Resume
+              <FileDown aria-hidden="true" size={15} /> Resume
             </a>
           </li>
         </ul>

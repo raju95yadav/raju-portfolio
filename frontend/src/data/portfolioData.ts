@@ -5,11 +5,11 @@ export const PORTFOLIO_DATA = {
     greeting: "Hi, I'm",
     name: "Shivam Kumar",
     role: "Software Engineer | Full-Stack Developer",
-    headline: "Building reliable products, from API to interface.",
+    headline: "Building full-stack applications, from API to interface.",
     intro:
-      "I'm a Computer Science undergraduate who builds web applications with React.js, Node.js, and SQL/NoSQL databases. I care about clean code, solid fundamentals, and software that solves a real problem.",
+      "I build web applications, backend services, and REST APIs with React.js, Node.js, Python, and SQL/NoSQL databases. I focus on practical features, clean code, and reliable user experiences.",
     supporting:
-      "Booking platforms, resume analysis tools, REST APIs with authentication: I build the interface, the backend, and the data layer behind them.",
+      "From booking workflows and NLP-powered resume analysis to authenticated APIs, I work across the interface, backend, and data layer.",
     availability:
       "Open to Software Engineer Intern, SDE, Full-Stack, and entry-level roles. Graduating March 2027.",
     resumePath: "/Shivam_Kumar_Resume.pdf",
@@ -18,33 +18,43 @@ export const PORTFOLIO_DATA = {
     paragraphs: [
       "I'm a final-year B.Tech student in Computer Science and Engineering at Guru Ghasidas Vishwavidyalaya, Bilaspur. My foundation is in Data Structures and Algorithms, Object-Oriented Programming, DBMS, Operating Systems, and Computer Networks, and I apply that foundation by building complete applications.",
       "My flagship projects include a full-stack hotel booking platform with JWT and Google OAuth authentication, and an NLP-powered resume analyzer that evaluates resumes against job descriptions. Both involve designing REST APIs, modelling data, and connecting everything to a responsive React.js interface. I also worked in a six-member team on an LSTM-based forecasting project that reached the Smart India Hackathon 2025 National Grand Finale.",
-      "I'm currently strengthening my backend architecture and system design skills, aiming for a software engineering role where I can ship real features and learn from an experienced engineering team.",
+      "I'm strengthening my backend architecture and system design skills, and looking for a software engineering role where I can contribute to real products and grow with an experienced team.",
     ],
   },
   skills: [
     {
-      category: "Languages",
+      category: "Programming languages",
       skills: ["Java", "Python", "JavaScript (ES6+)", "SQL", "C"],
     },
     {
-      category: "Frontend",
-      skills: ["React.js", "Next.js", "Tailwind CSS", "CSS3", "Redux Toolkit", "Context API"],
+      category: "Frontend development",
+      skills: ["React.js", "Next.js", "CSS3", "Tailwind CSS", "Redux Toolkit", "Context API"],
     },
     {
-      category: "Backend",
-      skills: ["Node.js", "Express.js", "FastAPI", "RESTful APIs", "JWT Auth", "WebSocket"],
+      category: "Backend development",
+      skills: ["Node.js", "Express.js", "FastAPI", "RESTful APIs", "JWT Authentication", "WebSocket"],
+    },
+    {
+      category: "AI & machine learning",
+      skills: ["Machine Learning", "NLP", "TensorFlow", "LSTM", "Sentence Transformers", "Pandas", "NumPy"],
     },
     {
       category: "Databases",
-      skills: ["MongoDB", "MySQL", "SQLite", "Schema Design"],
+      skills: ["MongoDB", "MySQL", "SQLite", "Database Schema Design"],
     },
     {
-      category: "CS Core & Architecture",
-      skills: ["DSA", "OOP", "DBMS", "OS", "Computer Networks", "MVC", "RBAC"],
-    },
-    {
-      category: "Tools & ML",
-      skills: ["Git", "GitHub", "Postman", "VS Code", "TensorFlow", "LSTM", "NLP", "Pandas"],
+      category: "CS fundamentals & tools",
+      skills: [
+        "Data Structures & Algorithms",
+        "Object-Oriented Programming",
+        "DBMS",
+        "Operating Systems",
+        "Computer Networks",
+        "Git",
+        "GitHub",
+        "Postman",
+        "VS Code",
+      ],
     },
   ],
   experience: [
@@ -274,6 +284,12 @@ export const PORTFOLIO_DATA = {
       url: "https://www.linkedin.com/in/shivam-kumar-563680292",
       handle: "Shivam Kumar",
       stat: "Experience, network & updates",
+    },
+    {
+      platform: "LeetCode",
+      url: "https://leetcode.com/u/Shivamkumar1104/",
+      handle: "Shivamkumar1104",
+      stat: "300+ DSA problems solved in Java",
     },
   ],
   contact: {
