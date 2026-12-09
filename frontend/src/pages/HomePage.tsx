@@ -253,7 +253,11 @@ function classifyAchievement(item: AchievementItem): Exclude<CredentialCategory,
   return "Certifications";
 }
 
-export function HomePage() {
+interface HomePageProps {
+  onOpenResume: () => void;
+}
+
+export function HomePage({ onOpenResume }: HomePageProps) {
   const [selectedProject, setSelectedProject] = useState<{
     project: ProjectItem;
     index: number;
@@ -502,15 +506,15 @@ export function HomePage() {
               <a href="#projects" className="btn btn--primary">
                 View my projects <ArrowDownRight aria-hidden="true" size={17} />
               </a>
-              <a
-                href={hero.resumePath}
-                download="Shivam_Kumar_Resume.pdf"
+              <button
+                type="button"
                 className="hero-icon-link"
-                aria-label="Download resume"
-                title="Download Resume (PDF)"
+                aria-label="View resume"
+                title="View Resume (In-Page)"
+                onClick={onOpenResume}
               >
                 <Download aria-hidden="true" size={19} />
-              </a>
+              </button>
               <a
                 href="#contact"
                 className="hero-icon-link"
