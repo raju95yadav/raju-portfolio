@@ -1,14 +1,15 @@
 import { useEffect } from "react";
-import { ExternalLink } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ExternalLink, Layers, Wrench, X } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import type { ProjectItem } from "../types/portfolio";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
+  projectIndex?: number;
   onClose: () => void;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({ project, projectIndex = 0, onClose }: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
 
@@ -28,108 +29,152 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   if (!project) return null;
 
+  const architectureDecisions = [
+    project.architecture.frontend && {
+      label: "Frontend Layer",
+      detail: project.architecture.frontend,
+    },
+    project.architecture.backend && {
+      label: "Backend & API Layer",
+      detail: project.architecture.backend,
+    },
+    project.architecture.database && {
+      label: "Data & Persistence",
+      detail: project.architecture.database,
+    },
+    project.architecture.authOrMl && {
+      label: "Security / ML Pipeline",
+      detail: project.architecture.authOrMl,
+    },
+  ].filter(Boolean) as { label: string; detail: string }[];
+
+  const decisions =
+    architectureDecisions.length > 0
+      ? architectureDecisions
+      : project.features.slice(0, 4).map((f, i) => ({
+          label: `Module ${i + 1}`,
+          detail: f,
+        }));
+
   return (
     <div
-      className="modal-backdrop"
+      className="modal-backdrop case-study-backdrop"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <section
-        className="modal-content"
+        className="case-study-modal"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-project-title"
       >
-        <header className="modal-content__header">
+        <header className="case-study-modal__header">
           <div>
-            {project.badge && <span className="project-card__badge">{project.badge}</span>}
-            <h2 id="modal-project-title">{project.title}</h2>
+            <div className="case-study-modal__eyebrow-row">
+              <span className="case-study-modal__eyebrow">
+                // ARCHITECTURAL CASE STUDY
+              </span>
+              <span className="case-study-modal__num">#{projectIndex + 1}</span>
+            </div>
+            <h2 id="modal-project-title" className="case-study-modal__title">
+              {project.title}
+            </h2>
+            <p className="case-study-modal__tagline">{project.tagline}</p>
           </div>
-          <button
-            type="button"
-            className="modal-content__close"
-            aria-label="Close project details"
-            onClick={onClose}
-          >
-            ×
-          </button>
+
+          <div className="case-study-modal__actions">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="case-study-live-btn"
+              >
+                LIVE <ExternalLink size={14} />
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="case-study-github-btn"
+                title="View Source on GitHub"
+              >
+                <SiGithub size={15} /> Code
+              </a>
+            )}
+            <button
+              type="button"
+              className="header-icon-btn"
+              aria-label="Close case study"
+              onClick={onClose}
+            >
+              <X size={18} />
+            </button>
+          </div>
         </header>
 
-        <div className="modal-content__body">
-          <div className="modal-section">
-            <h3>Problem</h3>
-            <p>{project.problem}</p>
+        <div className="case-study-modal__grid">
+          {/* Left Column */}
+          <div className="case-study-modal__col">
+            <div className="case-study-box">
+              <h3 className="case-study-box__label">
+                <Layers size={14} /> PROBLEM &amp; MOTIVATION
+              </h3>
+              <p className="case-study-box__text">{project.problem}</p>
+            </div>
+
+            <div className="case-study-box">
+              <h3 className="case-study-box__label">
+                <Layers size={14} /> STACK COMPONENTS
+              </h3>
+              <ul className="case-study-stack-list">
+                {project.stack.map((tech) => (
+                  <li key={tech} className="skill-tag">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="modal-section">
-            <h3>Solution</h3>
-            <p>{project.solution}</p>
-          </div>
-          <div className="modal-section">
-            <h3>Key features</h3>
-            <ul>
-              {project.features.map((feature) => (
-                <li key={feature}>{feature}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="modal-section">
-            <h3>Technical architecture</h3>
-            <dl className="architecture-list">
-              {project.architecture.frontend && (
-                <>
-                  <dt>Frontend</dt>
-                  <dd>{project.architecture.frontend}</dd>
-                </>
-              )}
-              {project.architecture.backend && (
-                <>
-                  <dt>Backend</dt>
-                  <dd>{project.architecture.backend}</dd>
-                </>
-              )}
-              {project.architecture.database && (
-                <>
-                  <dt>Database</dt>
-                  <dd>{project.architecture.database}</dd>
-                </>
-              )}
-              {project.architecture.authOrMl && (
-                <>
-                  <dt>Security / ML</dt>
-                  <dd>{project.architecture.authOrMl}</dd>
-                </>
-              )}
-            </dl>
+
+          {/* Right Column */}
+          <div className="case-study-modal__col">
+            <div className="case-study-box">
+              <h3 className="case-study-box__label">
+                <Wrench size={14} /> KEY ARCHITECTURE DECISIONS
+              </h3>
+              <ol className="case-study-decisions">
+                {decisions.map((item, idx) => (
+                  <li key={item.label}>
+                    <span className="case-study-decisions__idx">{idx + 1}</span>
+                    <div>
+                      <strong>{item.label}:</strong> <span>{item.detail}</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="case-study-highlights-row">
+              <div className="case-study-mini case-study-mini--amber">
+                <span className="case-study-mini__label">
+                  <AlertTriangle size={13} /> CHALLENGE SOLVED
+                </span>
+                <p>{project.solution}</p>
+              </div>
+              <div className="case-study-mini case-study-mini--green">
+                <span className="case-study-mini__label">
+                  <CheckCircle2 size={13} /> KEY OUTCOME
+                </span>
+                <p>{project.features[0] ?? project.description}</p>
+              </div>
+            </div>
           </div>
         </div>
-
-        <footer className="modal-content__footer">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--outline"
-            >
-              <SiGithub aria-hidden="true" size={17} /> GitHub
-            </a>
-          )}
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--primary"
-            >
-              <ExternalLink aria-hidden="true" size={17} /> Live demo
-            </a>
-          )}
-          <button type="button" className="btn btn--ghost" onClick={onClose}>
-            Close
-          </button>
-        </footer>
       </section>
     </div>
   );

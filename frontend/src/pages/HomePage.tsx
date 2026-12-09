@@ -1,21 +1,47 @@
-import { useState, type FormEvent, type ReactNode } from "react";
 import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import {
+  Activity,
   ArrowDownRight,
+  ArrowUpRight,
+  Award,
   BrainCircuit,
   Braces,
   Boxes,
-  CodeXml,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  Cpu,
   Database,
   Download,
+  ExternalLink,
+  GitBranch,
+  Globe,
+  GraduationCap,
+  Layers,
   Link2,
   Mail,
   MapPin,
-  Monitor,
-  Phone,
+  MessageSquare,
   Network,
-  ShieldCheck,
+  Phone,
+  Send,
   Server,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  Webhook,
   Wrench,
+  X,
+  ZoomIn,
 } from "lucide-react";
 import {
   SiC,
@@ -41,53 +67,54 @@ import {
   SiTensorflow,
 } from "react-icons/si";
 import { PORTFOLIO_DATA } from "../data/portfolioData";
-import type { ProjectItem } from "../types/portfolio";
+import { PORTFOLIO_MEDIA } from "../data/mediaAndLinks";
+import type { AchievementItem, ProjectItem } from "../types/portfolio";
 import { CodingProfiles } from "../components/CodingProfiles";
-import { ProjectCard } from "../components/ProjectCard";
 import { ProjectModal } from "../components/ProjectModal";
 import { SectionHeader } from "../components/SectionHeader";
 import { SkillBadge } from "../components/SkillBadge";
 
 type ProjectFilter = "All" | "Full-Stack" | "AI / ML";
+type CredentialCategory = "All" | "Hackathons" | "Certifications" | "Skill Badges";
 
 const skillIcons: Record<string, ReactNode> = {
-  Java: <SiOpenjdk />,
-  Python: <SiPython />,
-  "JavaScript (ES6+)": <SiJavascript />,
-  SQL: <Database />,
-  C: <SiC />,
-  "React.js": <SiReact />,
-  "Next.js": <SiNextdotjs />,
-  "CSS3": <SiCss />,
-  "Tailwind CSS": <SiTailwindcss />,
-  "Redux Toolkit": <SiRedux />,
-  "Context API": <Braces />,
-  "Node.js": <SiNodedotjs />,
-  "Express.js": <SiExpress />,
-  FastAPI: <SiFastapi />,
-  "RESTful APIs": <Link2 />,
-  "JWT Authentication": <ShieldCheck />,
-  WebSocket: <Network />,
-  "Machine Learning": <BrainCircuit />,
-  NLP: <BrainCircuit />,
-  TensorFlow: <SiTensorflow />,
-  LSTM: <BrainCircuit />,
-  "Sentence Transformers": <BrainCircuit />,
-  Pandas: <SiPandas />,
-  NumPy: <SiNumpy />,
-  MongoDB: <SiMongodb />,
-  MySQL: <SiMysql />,
-  SQLite: <SiSqlite />,
-  "Database Schema Design": <Database />,
-  "Data Structures & Algorithms": <CodeXml />,
-  "Object-Oriented Programming": <Boxes />,
-  DBMS: <Database />,
-  "Operating Systems": <Monitor />,
-  "Computer Networks": <Network />,
-  Git: <SiGit />,
-  GitHub: <SiGithub />,
-  Postman: <SiPostman />,
-  "VS Code": <CodeXml />,
+  Java: <SiOpenjdk color="#f89820" />,
+  Python: <SiPython color="#3776ab" />,
+  "JavaScript (ES6+)": <SiJavascript color="#f7df1e" />,
+  SQL: <Database size={14} color="#38bdf8" />,
+  C: <SiC color="#659ad2" />,
+  "React.js": <SiReact color="#61dafb" />,
+  "Next.js": <SiNextdotjs color="#ffffff" />,
+  CSS3: <SiCss color="#264de4" />,
+  "Tailwind CSS": <SiTailwindcss color="#38bdf8" />,
+  "Redux Toolkit": <SiRedux color="#764abc" />,
+  "Context API": <Layers size={14} color="#81e7c2" />,
+  "Node.js": <SiNodedotjs color="#5fa04e" />,
+  "Express.js": <SiExpress color="#e2e8f0" />,
+  FastAPI: <SiFastapi color="#009688" />,
+  "RESTful APIs": <Webhook size={14} color="#81e7c2" />,
+  "JWT Authentication": <ShieldCheck size={14} color="#34d399" />,
+  WebSocket: <Activity size={14} color="#38bdf8" />,
+  "Machine Learning": <BrainCircuit size={14} color="#c084fc" />,
+  NLP: <MessageSquare size={14} color="#f472b6" />,
+  TensorFlow: <SiTensorflow color="#ff6f00" />,
+  LSTM: <GitBranch size={14} color="#fb923c" />,
+  "Sentence Transformers": <Sparkles size={14} color="#a78bfa" />,
+  Pandas: <SiPandas color="#e2e8f0" />,
+  NumPy: <SiNumpy color="#4dabcf" />,
+  MongoDB: <SiMongodb color="#47a248" />,
+  MySQL: <SiMysql color="#4479a1" />,
+  SQLite: <SiSqlite color="#38bdf8" />,
+  "Database Schema Design": <Database size={14} color="#81e7c2" />,
+  "Data Structures & Algorithms": <Code2 size={14} color="#81e7c2" />,
+  "Object-Oriented Programming": <Boxes size={14} color="#38bdf8" />,
+  DBMS: <Server size={14} color="#a78bfa" />,
+  "Operating Systems": <Cpu size={14} color="#fbbf24" />,
+  "Computer Networks": <Network size={14} color="#34d399" />,
+  Git: <SiGit color="#f05032" />,
+  GitHub: <SiGithub color="#ffffff" />,
+  Postman: <SiPostman color="#ff6c37" />,
+  "VS Code": <Terminal size={14} color="#38bdf8" />,
 };
 
 function SkillCategoryIcon({ category }: { category: string }) {
@@ -98,101 +125,466 @@ function SkillCategoryIcon({ category }: { category: string }) {
   return <Braces aria-hidden="true" />;
 }
 
+const SERVICE_OPTIONS = [
+  "Full-Stack Web Application",
+  "Frontend / UI Engineering",
+  "Backend & REST API Integration",
+  "Machine Learning & Data Pipeline",
+];
+
+const COMPANY_CAPABILITIES = [
+  {
+    number: "01",
+    icon: Layers,
+    title: "Full-Stack Web Applications",
+    description:
+      "End-to-end React/Next.js + Node/FastAPI architectures, authentication, payments, and role-based dashboards.",
+    tags: ["React.js", "Next.js", "Node.js", "FastAPI"],
+  },
+  {
+    number: "02",
+    icon: Server,
+    title: "Scalable REST APIs & Real-Time Systems",
+    description:
+      "Low-latency WebSockets, Kafka event pipelines, and normalized SQL/NoSQL schema design.",
+    tags: ["REST APIs", "WebSocket", "Kafka", "MongoDB"],
+  },
+  {
+    number: "03",
+    icon: BrainCircuit,
+    title: "Applied Machine Learning & NLP",
+    description:
+      "Semantic document search, resume/text parsers, and predictive LSTM time-series forecasting models.",
+    tags: ["NLP", "Sentence Transformers", "TensorFlow", "Python"],
+  },
+  {
+    number: "04",
+    icon: ShieldCheck,
+    title: "Performance, Security & UI Engineering",
+    description:
+      "Responsive design systems, OWASP security hardening, technical SEO, and Core Web Vitals optimization.",
+    tags: ["Tailwind CSS", "JWT / OAuth", "Core Web Vitals", "SEO"],
+  },
+];
+
+const EDUCATION_HISTORY = [
+  {
+    duration: "July 2023 – March 2027",
+    degree: "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
+    institution: "Guru Ghasidas Vishwavidyalaya, Bilaspur, Chhattisgarh",
+    score: "CGPA: 7.7 / 10",
+    highlights: [
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming",
+      "Database Management Systems (DBMS)",
+      "Operating Systems",
+      "Computer Networks",
+    ],
+  },
+  {
+    duration: "2020 – 2022",
+    degree: "Senior Secondary (Class XII — Science & Mathematics)",
+    institution: "Intermediate Education, Patna, Bihar (CBSE / State Board)",
+    score: "Core Focus: Physics, Chemistry, Mathematics & Computer Science",
+    highlights: ["Mathematics", "Physics", "Computer Fundamentals", "Analytical Problem Solving"],
+  },
+  {
+    duration: "2019 – 2020",
+    degree: "Secondary School (Class X — Matriculation)",
+    institution: "High School Education, Patna, Bihar",
+    score: "Foundation in Mathematics, Science & Information Technology",
+    highlights: ["Mathematics", "Science", "Information Technology"],
+  },
+];
+
+const MONTHS: Record<string, number> = {
+  january: 1,
+  jan: 1,
+  february: 2,
+  feb: 2,
+  march: 3,
+  mar: 3,
+  april: 4,
+  apr: 4,
+  may: 5,
+  june: 6,
+  jun: 6,
+  july: 7,
+  jul: 7,
+  august: 8,
+  aug: 8,
+  september: 9,
+  sept: 9,
+  sep: 9,
+  october: 10,
+  oct: 10,
+  november: 11,
+  nov: 11,
+  december: 12,
+  dec: 12,
+};
+
+function parseDurationScore(duration: string): number {
+  const yearMatch = duration.match(/\d{4}/g);
+  const year = yearMatch ? Math.max(...yearMatch.map(Number)) : 0;
+  const lower = duration.toLowerCase();
+  let month = 0;
+  for (const [name, num] of Object.entries(MONTHS)) {
+    if (lower.includes(name)) {
+      month = Math.max(month, num);
+    }
+  }
+  return year * 100 + month;
+}
+
+function getCompanyMonogram(org: string): string {
+  const clean = org.replace(/\(.*?\)/g, "").trim();
+  const words = clean.split(/\s+/).filter(Boolean);
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return `${words[0][0] ?? ""}${words[1][0] ?? ""}`.toUpperCase();
+}
+
+function classifyAchievement(item: AchievementItem): Exclude<CredentialCategory, "All"> {
+  const text = `${item.title} ${item.issuer} ${item.description}`.toLowerCase();
+  if (text.includes("hackathon") || text.includes("finalist")) return "Hackathons";
+  if (text.includes("badge") || text.includes("dsa") || text.includes("5-star") || text.includes("study jams")) {
+    return "Skill Badges";
+  }
+  return "Certifications";
+}
+
 export function HomePage() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<{
+    project: ProjectItem;
+    index: number;
+  } | null>(null);
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [formStatus, setFormStatus] = useState<"idle" | "submitted">("idle");
-  const { hero, about, skills, experience, projects, achievements, education, profiles, contact } =
+
+  /* Coverflow Credentials State */
+  const [credCategory, setCredCategory] = useState<CredentialCategory>("All");
+  const [activeCredIndex, setActiveCredIndex] = useState(0);
+  const [inspectCred, setInspectCred] = useState<AchievementItem | null>(null);
+
+  /* Interactive "Let's Connect" Modal Form State */
+  const [connectOpen, setConnectOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState(SERVICE_OPTIONS[0]);
+  const [customNeed, setCustomNeed] = useState("");
+  const [helpDetails, setHelpDetails] = useState("");
+  const [clientName, setClientName] = useState("");
+  const [clientEmail, setClientEmail] = useState("");
+  const [clientWhatsapp, setClientWhatsapp] = useState("");
+  const [trustedWork, setTrustedWork] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitNotice, setSubmitNotice] = useState<string | null>(null);
+
+  /* About DSA Count-Up & Services Scroll-Reveal */
+  const [dsaCount, setDsaCount] = useState(0);
+  const [servicesVisible, setServicesVisible] = useState(false);
+  const aboutMetricsRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = aboutMetricsRef.current;
+    if (!el) return;
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        const start = performance.now();
+        const duration = 1200;
+        const tick = (now: number) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setDsaCount(Math.round(300 * eased));
+          if (progress < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+        observer.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = servicesRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setServicesVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const { hero, about, skills, experience, projects, achievements, profiles, contact } =
     PORTFOLIO_DATA;
 
-  const filteredProjects =
+  const filteredProjects: ProjectItem[] =
     activeFilter === "All"
-      ? projects
-      : projects.filter((project) => project.category === activeFilter);
+      ? (projects as ProjectItem[])
+      : (projects as ProjectItem[]).filter((project) => project.category === activeFilter);
 
-  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const sortedExperience = useMemo(
+    () =>
+      [...experience].sort(
+        (a, b) => parseDurationScore(b.duration) - parseDurationScore(a.duration),
+      ),
+    [experience],
+  );
+
+  const classifiedAchievements = useMemo(
+    () =>
+      (achievements as AchievementItem[]).map((item) => ({
+        ...item,
+        badgeType: classifyAchievement(item),
+      })),
+    [achievements],
+  );
+
+  const categoryCounts = useMemo(
+    () => ({
+      All: classifiedAchievements.length,
+      Hackathons: classifiedAchievements.filter((a) => a.badgeType === "Hackathons").length,
+      Certifications: classifiedAchievements.filter((a) => a.badgeType === "Certifications").length,
+      "Skill Badges": classifiedAchievements.filter((a) => a.badgeType === "Skill Badges").length,
+    }),
+    [classifiedAchievements],
+  );
+
+  const visibleCredentials = useMemo(
+    () =>
+      credCategory === "All"
+        ? classifiedAchievements
+        : classifiedAchievements.filter((item) => item.badgeType === credCategory),
+    [classifiedAchievements, credCategory],
+  );
+
+  const safeCredIndex =
+    visibleCredentials.length > 0
+      ? Math.min(activeCredIndex, visibleCredentials.length - 1)
+      : 0;
+  const activeCred = visibleCredentials[safeCredIndex];
+
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (inspectCred || connectOpen || selectedProject) {
+        if (e.key === "Escape") setInspectCred(null);
+        return;
+      }
+      if (visibleCredentials.length <= 1) return;
+      if (e.key === "ArrowLeft") {
+        setActiveCredIndex((prev) => (prev - 1 + visibleCredentials.length) % visibleCredentials.length);
+      } else if (e.key === "ArrowRight") {
+        setActiveCredIndex((prev) => (prev + 1) % visibleCredentials.length);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [visibleCredentials.length, inspectCred, connectOpen, selectedProject]);
+
+  const handleCardPointerMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
+  const handleConnectSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`,
-    );
-    window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
-    setFormStatus("submitted");
+    setIsSubmitting(true);
+    setSubmitNotice(null);
+
+    const finalNeed = customNeed.trim()
+      ? `${selectedService} (${customNeed.trim()})`
+      : selectedService;
+
+    const summaryText = [
+      `Hi Shivam, I would like to work with you.`,
+      `• Name: ${clientName}`,
+      `• Looking for: ${finalNeed}`,
+      `• How you can help: ${helpDetails}`,
+      `• Client WhatsApp: ${clientWhatsapp}`,
+      `• Client Email: ${clientEmail}`,
+      `• Commitment: ${trustedWork ? "Ready to begin with full trust" : "Initial discussion"}`,
+    ].join("\n");
+
+    const cleanOwnerPhone = contact.phone.replace(/[^\d]/g, "");
+    const fallbackWhatsappUrl = `https://wa.me/${cleanOwnerPhone}?text=${encodeURIComponent(
+      summaryText,
+    )}`;
+
+    let emailDelivered = false;
+    let whatsappUrl = fallbackWhatsappUrl;
+
+    try {
+      const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
+      if (web3Key) {
+        const w3Res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `Portfolio Inquiry from ${clientName} — ${finalNeed}`,
+            from_name: clientName,
+            email: clientEmail,
+            message: summaryText,
+          }),
+        });
+        if (w3Res.ok) emailDelivered = true;
+      }
+
+      if (!emailDelivered) {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            clientName,
+            clientEmail,
+            clientWhatsapp,
+            selectedService,
+            customNeed,
+            helpDetails,
+            trustedWork,
+          }),
+        });
+        const result = await response.json();
+        if (result.whatsappUrl) whatsappUrl = result.whatsappUrl;
+        if (response.ok) emailDelivered = true;
+      }
+    } catch {
+      // Fallback handled below
+    }
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+    if (emailDelivered) {
+      setSubmitNotice(
+        `Instant alert sent to ${contact.email} and WhatsApp opened for ${contact.phone}!`,
+      );
+    } else {
+      const mailSubject = encodeURIComponent(`New Project / Hiring Inquiry from ${clientName}`);
+      const mailBody = encodeURIComponent(summaryText);
+      window.location.href = `mailto:${contact.email}?subject=${mailSubject}&body=${mailBody}`;
+      setSubmitNotice(
+        `WhatsApp opened for ${contact.phone} and Email client launched for ${contact.email}.`,
+      );
+    }
+
+    setIsSubmitting(false);
   };
 
   return (
     <main>
+      {/* 1. HERO SECTION */}
       <section id="home" className="hero-section">
-        <div className="container hero-section__inner">
-          <p className="hero-section__availability">
-            <span className="status-dot" />
-            {hero.availability}
-          </p>
-          <p className="hero-section__greeting">{hero.greeting}</p>
-          <h1 className="hero-section__name">{hero.name}</h1>
-          <p className="hero-section__role">{hero.role}</p>
-          <h2 className="hero-section__headline">{hero.headline}</h2>
-          <p className="hero-section__intro">{hero.intro}</p>
-          <p className="hero-section__supporting">{hero.supporting}</p>
+        <div className="container hero-section__grid-layout">
+          <div className="hero-section__content">
+            <p className="hero-section__availability">
+              <span className="status-dot" />
+              {hero.availability}
+            </p>
+            <p className="hero-section__greeting">{hero.greeting}</p>
+            <h1 className="hero-section__name">{hero.name}</h1>
+            <p className="hero-section__role">{hero.role}</p>
+            <h2 className="hero-section__headline">{hero.headline}</h2>
+            <p className="hero-section__intro">{hero.intro}</p>
 
-          <div className="hero-section__actions">
-            <a href="#projects" className="btn btn--primary">
-              View my projects <ArrowDownRight aria-hidden="true" size={17} />
-            </a>
-            <a
-              href={hero.resumePath}
-              download="Shivam_Kumar_Resume.pdf"
-              className="hero-icon-link"
-              aria-label="Download resume"
-              title="Download resume"
-            >
-              <Download aria-hidden="true" size={19} />
-            </a>
-            <a href="#contact" className="btn btn--ghost">
-              <Mail aria-hidden="true" size={18} />
-              <span className="sr-only">Let's connect</span>
-            </a>
+            <div className="hero-section__actions">
+              <a href="#projects" className="btn btn--primary">
+                View my projects <ArrowDownRight aria-hidden="true" size={17} />
+              </a>
+              <a
+                href={hero.resumePath}
+                download="Shivam_Kumar_Resume.pdf"
+                className="hero-icon-link"
+                aria-label="Download resume"
+                title="Download Resume (PDF)"
+              >
+                <Download aria-hidden="true" size={19} />
+              </a>
+              <a
+                href="#contact"
+                className="hero-icon-link"
+                aria-label="Let's connect"
+                title="Let's Connect"
+              >
+                <Mail aria-hidden="true" size={19} />
+              </a>
+            </div>
+
+            <CodingProfiles profiles={profiles} />
           </div>
 
-          <CodingProfiles profiles={profiles} />
-
-          <a className="hero-section__scroll" href="#about">
-            <span className="hero-section__scroll-line" />
-            Scroll to explore
-          </a>
-        </div>
-        <div className="hero-section__orb" aria-hidden="true" />
-        <div className="hero-section__grid" aria-hidden="true" />
-      </section>
-
-      <section id="about" className="section about-section">
-        <div className="container">
-          <SectionHeader title="About me" />
-          <div className="about-section__layout">
-            <figure className="about-section__portrait">
+          <div className="hero-section__visual">
+            <div className="hero-portrait-frame">
               <img
                 src="/images/shivam-kumar-portrait.jpeg"
-                alt="Portrait of Shivam Kumar"
+                alt="Shivam Kumar — Software Engineer"
                 decoding="async"
+                draggable={false}
               />
-            </figure>
-            <div className="about-section__content">
+              <div className="hero-portrait-frame__tag">
+                <span className="status-dot" />
+                <span>Software Engineer · Full-Stack</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. ABOUT SECTION */}
+      <section id="about" className="section about-section">
+        <div className="container">
+          <SectionHeader
+            eyebrow="PORTFOLIO / ENGINEERING MINDSET"
+            title="Turning complex ideas into scalable, production-ready software."
+            subtitle="Focused on clean architecture, intuitive interfaces, and measurable impact."
+          />
+          <div className="about-card">
+            <div className="about-card__paragraphs">
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="about-section__paragraph">
                   {paragraph}
                 </p>
               ))}
             </div>
+            <div className="about-card__metrics" ref={aboutMetricsRef}>
+              <div className="metric-box">
+                <span className="metric-box__value">{dsaCount}+</span>
+                <span className="metric-box__label">LeetCode &amp; DSA Problems Solved</span>
+              </div>
+              <div className="metric-box">
+                <span className="metric-box__value">SIH &apos;25 Finalist</span>
+                <span className="metric-box__label">National Grand Finale · Gov. of India</span>
+              </div>
+              <div className="metric-box">
+                <span className="metric-box__value">4+ Systems</span>
+                <span className="metric-box__label">React · Node.js · FastAPI · SQL/NoSQL</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
+      {/* 3. TECHNICAL SKILLS */}
       <section id="skills" className="section skills-section">
         <div className="container">
-          <SectionHeader title="Technical skills" subtitle="Tools and technologies I work with." />
+          <SectionHeader
+            eyebrow="PORTFOLIO / TECHNICAL ARSENAL"
+            title="Production stack built for speed, scale, and intelligence."
+            subtitle="Languages, frameworks, databases, and core computer science fundamentals."
+          />
           <div className="skills-grid">
-            {skills.map((group) => (
+            {skills.map((group, idx) => (
               <article key={group.category} className="skill-card">
                 <header className="skill-card__header">
                   <span className="skill-card__icon">
@@ -200,7 +592,7 @@ export function HomePage() {
                   </span>
                   <div>
                     <span className="skill-card__number">
-                      {String(skills.indexOf(group) + 1).padStart(2, "0")}
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                     <h3 className="skill-card__title">{group.category}</h3>
                   </div>
@@ -208,7 +600,7 @@ export function HomePage() {
                 <ul className="skill-card__list">
                   {group.skills.map((skill) => (
                     <li key={skill}>
-                      <SkillBadge icon={skillIcons[skill] ?? <CodeXml />} label={skill} />
+                      <SkillBadge icon={skillIcons[skill] ?? <Code2 size={14} />} label={skill} />
                     </li>
                   ))}
                 </ul>
@@ -218,44 +610,78 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 4. CENTERED ALTERNATING CONNECTING-WIRE EXPERIENCE TIMELINE */}
       <section id="experience" className="section experience-section">
         <div className="container">
-          <SectionHeader title="Experience" subtitle="Learning by building and collaborating." />
-          <div className="experience-list">
-            {experience.map((item) => (
-              <article key={item.id} className="experience-card">
-                <header className="experience-card__header">
-                  <div>
-                    <span className="experience-card__type">{item.type}</span>
-                    <h3 className="experience-card__title">{item.title}</h3>
-                    <p className="experience-card__org">{item.organization}</p>
+          <SectionHeader
+            eyebrow="PORTFOLIO / WORK & INTERNSHIPS"
+            title="Hands-on engineering experience shipped in real environments."
+            subtitle="Ordered Latest → Earliest along an interactive engineering timeline."
+          />
+
+          <div className="alt-timeline">
+            <div className="alt-timeline__line" aria-hidden="true" />
+            {sortedExperience.map((item, index) => {
+              const isLeft = index % 2 === 0;
+              return (
+                <div
+                  key={item.id}
+                  className={`alt-timeline__row ${
+                    isLeft ? "alt-timeline__row--left" : "alt-timeline__row--right"
+                  }`}
+                >
+                  <div className="alt-timeline__card-slot">
+                    <article
+                      className="experience-card experience-card--glow"
+                      onMouseMove={handleCardPointerMove}
+                    >
+                      <header className="experience-card__header">
+                        <div>
+                          <span className="experience-card__type">{item.type}</span>
+                          <h3 className="experience-card__title">{item.title}</h3>
+                          <p className="experience-card__org">{item.organization}</p>
+                        </div>
+                        <span className="experience-card__duration experience-card__duration--mobile">
+                          {item.duration}
+                        </span>
+                      </header>
+                      <p className="experience-card__overview">{item.overview}</p>
+                      <ul className="experience-card__highlights">
+                        {item.highlights.map((highlight) => (
+                          <li key={highlight}>{highlight}</li>
+                        ))}
+                      </ul>
+                      <ul className="experience-card__tech" aria-label="Technologies used">
+                        {item.technologies.map((technology) => (
+                          <li key={technology} className="skill-tag skill-tag--small">
+                            {technology}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
                   </div>
-                  <span className="experience-card__duration">{item.duration}</span>
-                </header>
-                <p className="experience-card__overview">{item.overview}</p>
-                <ul className="experience-card__highlights">
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-                <ul className="experience-card__tech" aria-label="Technologies used">
-                  {item.technologies.map((technology) => (
-                    <li key={technology} className="skill-tag skill-tag--small">
-                      {technology}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+
+                  <div className="alt-timeline__node" aria-hidden="true">
+                    <span>{getCompanyMonogram(item.organization)}</span>
+                  </div>
+
+                  <div className="alt-timeline__date-slot">
+                    <span className="alt-timeline__date-pill">{item.duration}</span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
+      {/* 5. PROJECTS */}
       <section id="projects" className="section projects-section">
         <div className="container">
           <SectionHeader
-            title="Featured projects"
-            subtitle="Selected work across full-stack engineering and applied machine learning."
+            eyebrow="PORTFOLIO / SELECTED WORK"
+            title="Engineered solutions solving real-world problems."
+            subtitle="Hover or tap any card to inspect the Problem, Solution, Tech Stack, and Live links."
           />
           <div className="project-filters" aria-label="Filter projects by category">
             {(["All", "Full-Stack", "AI / ML"] as ProjectFilter[]).map((category) => (
@@ -270,79 +696,430 @@ export function HomePage() {
                 <span>
                   {category === "All"
                     ? projects.length
-                    : projects.filter((project) => project.category === category).length}
+                    : projects.filter((p) => p.category === category).length}
                 </span>
               </button>
             ))}
           </div>
+
           <div className="projects-grid">
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onSelectProject={setSelectedProject}
-              />
-            ))}
+            {filteredProjects.map((project, idx) => {
+              const previewImg = PORTFOLIO_MEDIA.projects[project.id];
+              return (
+                <article
+                  key={project.id}
+                  className="project-case-card"
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Open ${project.title} architectural case study`}
+                  onClick={() => setSelectedProject({ project, index: idx })}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedProject({ project, index: idx });
+                    }
+                  }}
+                >
+                  <div className="project-case-card__preview">
+                    {previewImg ? (
+                      <img
+                        src={previewImg}
+                        alt={`${project.title} preview`}
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    ) : (
+                      <div className="project-case-card__fallback">{project.title}</div>
+                    )}
+
+                    <div className="project-case-card__hover-cta">
+                      {project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="case-study-live-btn"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          VIEW LIVE <ExternalLink size={14} />
+                        </a>
+                      ) : (
+                        <span className="case-study-live-btn">
+                          VIEW CASE STUDY <ArrowUpRight size={14} />
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="project-case-card__body">
+                    <div className="project-case-card__title-row">
+                      <h3 className="project-case-card__title">{project.title}</h3>
+                      <div className="project-case-card__icon-links">
+                        {project.liveUrl ? (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-circle-btn"
+                            aria-label={`${project.title} Live Demo`}
+                            title="Live Demo"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <Globe size={16} />
+                          </a>
+                        ) : project.githubUrl ? (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-circle-btn"
+                            aria-label={`${project.title} GitHub`}
+                            title="GitHub Repository"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <SiGithub size={16} />
+                          </a>
+                        ) : (
+                          <span className="project-circle-btn" title="View Case Study">
+                            <ArrowUpRight size={16} />
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="project-case-card__desc">{project.description}</p>
+
+                    <ul className="project-card__stack">
+                      {project.stack.map((tech) => (
+                        <li key={tech} className="skill-tag skill-tag--small">
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal
+        project={selectedProject?.project ?? null}
+        projectIndex={selectedProject?.index ?? 0}
+        onClose={() => setSelectedProject(null)}
+      />
 
+      {/* 6. INTERACTIVE 3D COVERFLOW CREDENTIALS DECK */}
       <section id="achievements" className="section achievements-section">
         <div className="container">
-          <SectionHeader title="Achievements & certifications" />
-          <div className="achievements-grid">
-            {achievements.map((item) => (
-              <article key={item.id} className="achievement-card">
-                <span className="achievement-card__year">{item.year}</span>
-                <h3 className="achievement-card__title">{item.title}</h3>
-                <p className="achievement-card__issuer">{item.issuer}</p>
-                <p className="achievement-card__desc">{item.description}</p>
-                {item.credentialPath && (
-                  <a
-                    className="achievement-card__credential"
-                    href={item.credentialPath}
-                    target="_blank"
-                    rel="noopener noreferrer"
+          <SectionHeader
+            eyebrow="PORTFOLIO / CREDENTIALS & BADGES"
+            title="Verified milestones, hackathons, and technical certifications."
+            subtitle="Filter by category, use arrow keys or click side cards, and inspect credentials."
+          />
+
+          <div className="cred-tabs" role="tablist" aria-label="Filter credentials">
+            {(["All", "Hackathons", "Certifications", "Skill Badges"] as CredentialCategory[]).map(
+              (cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={credCategory === cat}
+                  className={`filter-btn ${credCategory === cat ? "filter-btn--active" : ""}`}
+                  onClick={() => {
+                    setCredCategory(cat);
+                    setActiveCredIndex(0);
+                  }}
+                >
+                  {cat}
+                  <span>{String(categoryCounts[cat]).padStart(2, "0")}</span>
+                </button>
+              ),
+            )}
+          </div>
+
+          {activeCred && (
+            <div className="coverflow-shell">
+              <div className="coverflow-shell__topbar">
+                <span className="coverflow-shell__hint">
+                  <span className="status-dot" />
+                  Credentials &amp; Badges · Click side cards or use arrow keys
+                </span>
+                <span className="coverflow-shell__counter">
+                  {String(safeCredIndex + 1).padStart(2, "0")} /{" "}
+                  {String(visibleCredentials.length).padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="coverflow-stage">
+                {visibleCredentials.map((item, idx) => {
+                  const offset = idx - safeCredIndex;
+                  const absOffset = Math.abs(offset);
+                  if (absOffset > 2) return null;
+
+                  const positionClass =
+                    offset === 0
+                      ? "coverflow-card--center"
+                      : offset === -1
+                        ? "coverflow-card--left-1"
+                        : offset === 1
+                          ? "coverflow-card--right-1"
+                          : offset < -1
+                            ? "coverflow-card--left-2"
+                            : "coverflow-card--right-2";
+
+                  return (
+                    <article
+                      key={item.id}
+                      className={`coverflow-card ${positionClass}`}
+                      onClick={() => {
+                        if (offset === 0) setInspectCred(item);
+                        else setActiveCredIndex(idx);
+                      }}
+                    >
+                      <div className="coverflow-card__header">
+                        <span className="coverflow-card__issuer-pill">{item.issuer}</span>
+                        <span className="coverflow-card__year">{item.year}</span>
+                      </div>
+                      <div className="coverflow-card__body">
+                        <Award size={26} className="coverflow-card__award-icon" />
+                        <h4>{item.title}</h4>
+                        <p>{item.description}</p>
+                      </div>
+                      <div className="coverflow-card__footer-badge">
+                        <CheckCircle2 size={13} />
+                        <span>{item.badgeType}</span>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Active Card Metadata Bar */}
+              <div className="coverflow-meta">
+                <div className="coverflow-meta__info">
+                  <div className="coverflow-meta__badges">
+                    <span className="coverflow-meta__type">{activeCred.badgeType}</span>
+                    <span className="coverflow-meta__date">{activeCred.year}</span>
+                    <span className="coverflow-meta__verified">• Verified credential</span>
+                  </div>
+                  <h3 className="coverflow-meta__title">{activeCred.title}</h3>
+                  <p className="coverflow-meta__issuer">{activeCred.issuer}</p>
+                </div>
+
+                <div className="coverflow-meta__actions">
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--small"
+                    onClick={() => setInspectCred(activeCred)}
                   >
-                    View certificate <span aria-hidden="true">↗</span>
-                  </a>
+                    <ZoomIn size={14} /> Inspect
+                  </button>
+                  {activeCred.credentialPath && (
+                    <button
+                      type="button"
+                      className="btn btn--primary btn--small"
+                      onClick={() => setInspectCred(activeCred)}
+                    >
+                      View Certificate <ExternalLink size={14} />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Bottom Thumbnail Strip + Prev/Next */}
+              <div className="coverflow-controls">
+                <div className="coverflow-thumbs" role="listbox" aria-label="Credential thumbnails">
+                  {visibleCredentials.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`coverflow-thumb ${
+                        idx === safeCredIndex ? "coverflow-thumb--active" : ""
+                      }`}
+                      title={item.title}
+                      onClick={() => setActiveCredIndex(idx)}
+                    >
+                      <span>{String(idx + 1).padStart(2, "0")}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="coverflow-arrows">
+                  <button
+                    type="button"
+                    className="header-icon-btn"
+                    aria-label="Previous credential"
+                    onClick={() =>
+                      setActiveCredIndex(
+                        (safeCredIndex - 1 + visibleCredentials.length) % visibleCredentials.length,
+                      )
+                    }
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    className="header-icon-btn"
+                    aria-label="Next credential"
+                    onClick={() =>
+                      setActiveCredIndex((safeCredIndex + 1) % visibleCredentials.length)
+                    }
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Lightbox Inspect Modal — Opens Certificate Inside Website */}
+        {inspectCred && (
+          <div
+            className="connect-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="inspect-cred-title"
+            onClick={() => setInspectCred(null)}
+          >
+            <div className="connect-modal inspect-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="connect-modal__header">
+                <div>
+                  <p className="eyebrow">
+                    {inspectCred.issuer} · REF #{inspectCred.id.toUpperCase()}
+                  </p>
+                  <h3 id="inspect-cred-title">{inspectCred.title}</h3>
+                </div>
+                <button
+                  type="button"
+                  className="header-icon-btn"
+                  aria-label="Close inspection modal"
+                  onClick={() => setInspectCred(null)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="inspect-modal__card">
+                <div className="inspect-modal__meta-row">
+                  <span className="inspect-modal__year">Issued: {inspectCred.year}</span>
+                  <span className="inspect-modal__ref">Credential ID: {inspectCred.id}</span>
+                </div>
+                <p className="inspect-modal__desc">{inspectCred.description}</p>
+                {inspectCred.credentialPath && (
+                  <div className="inspect-modal__viewer">
+                    <iframe
+                      title={inspectCred.title}
+                      src={`${inspectCred.credentialPath}#toolbar=0&navpanes=0`}
+                    />
+                  </div>
                 )}
+              </div>
+              <div className="inspect-modal__actions">
+                <span className="cert-scroll-card__verified">
+                  <CheckCircle2 size={15} /> Verified Credential
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* 7. EDUCATION */}
+      <section id="education" className="section education-section">
+        <div className="container">
+          <SectionHeader
+            eyebrow="PORTFOLIO / ACADEMIC BACKGROUND"
+            title="Strong foundation in computer science and mathematics."
+            subtitle="University degree and higher secondary education."
+          />
+          <div className="education-grid">
+            {EDUCATION_HISTORY.map((edu) => (
+              <article key={edu.degree} className="education-card">
+                <div className="education-card__top">
+                  <span className="education-card__icon">
+                    <GraduationCap size={18} />
+                  </span>
+                  <span className="education-card__duration">{edu.duration}</span>
+                </div>
+                <h3 className="education-card__degree">{edu.degree}</h3>
+                <p className="education-card__institution">{edu.institution}</p>
+                <p className="education-card__cgpa">{edu.score}</p>
+                <div className="education-card__coursework">
+                  <ul>
+                    {edu.highlights.map((course) => (
+                      <li key={course} className="skill-tag skill-tag--small">
+                        {course}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="education" className="section education-section">
-        <div className="container education-layout education-layout--single">
-          <div className="education-block">
-            <SectionHeader title="Education" />
-            <article className="education-card">
-              <span className="education-card__duration">{education.duration}</span>
-              <h3 className="education-card__degree">{education.degree}</h3>
-              <p className="education-card__institution">{education.institution}</p>
-              <p className="education-card__cgpa">CGPA: {education.cgpa}</p>
-              <div className="education-card__coursework">
-                <h4>Relevant coursework</h4>
-                <ul>
-                  {education.coursework.map((course) => (
-                    <li key={course} className="skill-tag skill-tag--small">
-                      {course}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
+      {/* 8. NEW SECTION — WHAT I CAN BUILD FOR YOUR COMPANY */}
+      <section
+        id="services"
+        ref={servicesRef}
+        className={`section services-section ${servicesVisible ? "services-section--visible" : ""}`}
+      >
+        <div className="container">
+          <SectionHeader
+            eyebrow="PORTFOLIO / SERVICES"
+            title="What I can build for your company."
+            subtitle="Production-grade engineering across web platforms, APIs, and applied ML."
+          />
+          <div className="services-grid">
+            {COMPANY_CAPABILITIES.map((cap, idx) => {
+              const Icon = cap.icon;
+              return (
+                <article
+                  key={cap.number}
+                  className="service-card service-card--reveal"
+                  style={{ transitionDelay: `${idx * 90}ms` }}
+                  onMouseMove={handleCardPointerMove}
+                >
+                  <div className="service-card__top">
+                    <span className="skill-card__icon">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <span className="skill-card__number">{cap.number}</span>
+                  </div>
+                  <h3 className="service-card__title">{cap.title}</h3>
+                  <p className="service-card__desc">{cap.description}</p>
+                  <ul className="service-card__tags">
+                    {cap.tags.map((tag) => (
+                      <li key={tag} className="skill-tag skill-tag--small">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
+      {/* 9. CONTACT SECTION */}
       <section id="contact" className="section contact-section">
-        <div className="container contact-layout">
-          <div className="contact-info">
-            <SectionHeader title={contact.heading} />
-            <p className="contact-info__text">{contact.subheading}</p>
+        <div className="container contact-dynamic-box">
+          <div className="contact-dynamic-box__left">
+            <p className="eyebrow">PORTFOLIO / INITIATE COLLABORATION</p>
+            <h2 className="contact-dynamic-box__heading">Let’s build something together.</h2>
+            <p className="contact-dynamic-box__highlight">
+              <strong>
+                Available for Software Engineering roles, Full-Stack product builds, and backend
+                integrations — let’s turn your requirements into shipped software.
+              </strong>
+            </p>
+          </div>
+
+          <div className="contact-dynamic-box__right">
             <ul className="contact-info__list">
               <li>
                 <Mail aria-hidden="true" />
@@ -354,7 +1131,7 @@ export function HomePage() {
               <li>
                 <Phone aria-hidden="true" />
                 <div>
-                  <span>Phone</span>
+                  <span>Phone / WhatsApp</span>
                   <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>{contact.phone}</a>
                 </div>
               </li>
@@ -366,60 +1143,142 @@ export function HomePage() {
                 </div>
               </li>
             </ul>
-          </div>
 
-          <form className="contact-form" onSubmit={handleContactSubmit}>
-            <div className="form-group">
-              <label htmlFor="contact-name">Name</label>
-              <input
-                id="contact-name"
-                type="text"
-                autoComplete="name"
-                required
-                value={formData.name}
-                onChange={(event) =>
-                  setFormData((previous) => ({ ...previous, name: event.target.value }))
-                }
-                placeholder="Your name"
-              />
-            </div>
-            <div className="form-group">
-              <label htmlFor="contact-email">Email</label>
-              <input
-                id="contact-email"
-                type="email"
-                autoComplete="email"
-                required
-                value={formData.email}
-                onChange={(event) =>
-                  setFormData((previous) => ({ ...previous, email: event.target.value }))
-                }
-                placeholder="you@example.com"
-              />
-            </div>
-            <div className="form-group">
-              <label htmlFor="contact-message">Message</label>
-              <textarea
-                id="contact-message"
-                rows={5}
-                required
-                value={formData.message}
-                onChange={(event) =>
-                  setFormData((previous) => ({ ...previous, message: event.target.value }))
-                }
-                placeholder="Tell me about the role or project..."
-              />
-            </div>
-            <button type="submit" className="btn btn--primary">
-              Send message <span aria-hidden="true">↗</span>
+            <button
+              type="button"
+              className="btn btn--primary contact-connect-btn"
+              onClick={() => {
+                setConnectOpen(true);
+                setSubmitNotice(null);
+              }}
+            >
+              <span>Let’s Connect</span>
+              <Link2 size={17} />
             </button>
-            {formStatus === "submitted" && (
-              <p className="contact-form__feedback" role="status">
-                Your email app should open with this message addressed to {contact.email}.
-              </p>
-            )}
-          </form>
+          </div>
         </div>
+
+        {/* Interactive Collaboration Form Modal */}
+        {connectOpen && (
+          <div
+            className="connect-modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="connect-modal-title"
+          >
+            <div className="connect-modal">
+              <div className="connect-modal__header">
+                <div>
+                  <p className="eyebrow">DIRECT PROJECT &amp; HIRING INQUIRY</p>
+                  <h3 id="connect-modal-title">Let’s start a conversation</h3>
+                </div>
+                <button
+                  type="button"
+                  className="header-icon-btn"
+                  aria-label="Close form"
+                  onClick={() => setConnectOpen(false)}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <form className="connect-modal__form" onSubmit={handleConnectSubmit}>
+                <div className="form-group">
+                  <label>1. What do you want from me?</label>
+                  <div className="choice-chips">
+                    {SERVICE_OPTIONS.map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        className={`choice-chip ${
+                          selectedService === option ? "choice-chip--active" : ""
+                        }`}
+                        onClick={() => setSelectedService(option)}
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                  <input
+                    type="text"
+                    value={customNeed}
+                    onChange={(e) => setCustomNeed(e.target.value)}
+                    placeholder="Or type your specific requirement..."
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="help-details">2. How can I help you?</label>
+                  <textarea
+                    id="help-details"
+                    rows={3}
+                    required
+                    value={helpDetails}
+                    onChange={(e) => setHelpDetails(e.target.value)}
+                    placeholder="Briefly describe your project goals, timeline, or open role..."
+                  />
+                </div>
+
+                <div className="connect-modal__grid-2">
+                  <div className="form-group">
+                    <label htmlFor="client-name">Your Name</label>
+                    <input
+                      id="client-name"
+                      type="text"
+                      required
+                      value={clientName}
+                      onChange={(e) => setClientName(e.target.value)}
+                      placeholder="Enter your name"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="client-whatsapp">Your WhatsApp Number</label>
+                    <input
+                      id="client-whatsapp"
+                      type="tel"
+                      required
+                      value={clientWhatsapp}
+                      onChange={(e) => setClientWhatsapp(e.target.value)}
+                      placeholder="+91 98765 43210"
+                    />
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="client-email">Your Email Address</label>
+                  <input
+                    id="client-email"
+                    type="email"
+                    required
+                    value={clientEmail}
+                    onChange={(e) => setClientEmail(e.target.value)}
+                    placeholder="you@company.com"
+                  />
+                </div>
+
+                <label className="trust-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={trustedWork}
+                    onChange={(e) => setTrustedWork(e.target.checked)}
+                  />
+                  <span>3. Let’s begin the work with full trust &amp; transparent communication.</span>
+                </label>
+
+                <button type="submit" className="btn btn--primary" disabled={isSubmitting}>
+                  <span>{isSubmitting ? "Sending..." : "Send to WhatsApp & Email"}</span>
+                  <Send size={16} />
+                </button>
+
+                {submitNotice && (
+                  <p className="contact-form__feedback" role="status">
+                    {submitNotice}
+                  </p>
+                )}
+              </form>
+            </div>
+          </div>
+        )}
       </section>
     </main>
   );
