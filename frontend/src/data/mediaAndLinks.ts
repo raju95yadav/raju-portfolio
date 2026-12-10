@@ -10,7 +10,7 @@
  */
 
 export const PORTFOLIO_MEDIA = {
-  portrait: "/images/shivam-kumar-portrait.jpeg",
+  // portrait: "/images/shivam-kumar-portrait.jpeg",
   favicon: "/favicon.png",
   resume: "/Shivam_Kumar_Resume.pdf",
   projects: {

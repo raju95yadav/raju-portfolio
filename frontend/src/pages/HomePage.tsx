@@ -497,33 +497,35 @@ export function HomePage({ onOpenResume }: HomePageProps) {
             <h2 className="hero-section__headline">{hero.headline}</h2>
             <p className="hero-section__intro">{hero.intro}</p>
 
-            <div className="hero-section__actions">
-              <a href="#projects" className="btn btn--primary">
-                View my projects <ArrowDownRight aria-hidden="true" size={17} />
-              </a>
-              <button
-                type="button"
-                className="hero-icon-link"
-                aria-label="View resume"
-                title="View Resume (In-Page)"
-                onClick={onOpenResume}
-              >
-                <Download aria-hidden="true" size={19} />
-              </button>
-              <a
-                href="#contact"
-                className="hero-icon-link"
-                aria-label="Let's connect"
-                title="Let's Connect"
-              >
-                <Mail aria-hidden="true" size={19} />
-              </a>
-            </div>
+            <div className="hero-section__links-bar">
+              <div className="hero-section__actions">
+                <a href="#projects" className="btn btn--primary">
+                  View my projects <ArrowDownRight aria-hidden="true" size={17} />
+                </a>
+                <button
+                  type="button"
+                  className="hero-icon-link"
+                  aria-label="View resume"
+                  title="View Resume (In-Page)"
+                  onClick={onOpenResume}
+                >
+                  <Download aria-hidden="true" size={19} />
+                </button>
+                <a
+                  href="#contact"
+                  className="hero-icon-link"
+                  aria-label="Let's connect"
+                  title="Let's Connect"
+                >
+                  <Mail aria-hidden="true" size={19} />
+                </a>
+              </div>
 
-            <CodingProfiles profiles={profiles} />
+              <CodingProfiles profiles={profiles} />
+            </div>
           </div>
 
-          <div className="hero-section__visual">
+          {/* <div className="hero-section__visual">
             <div className="hero-portrait-frame">
               <img
                 src="/images/shivam-kumar-portrait.jpeg"
@@ -535,7 +537,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                 <span>Software Engineer · Full-Stack</span>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 
@@ -545,7 +547,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           <SectionHeader
             eyebrow="PORTFOLIO / ENGINEERING MINDSET"
             title="Turning complex ideas into scalable, production-ready software."
-            subtitle="Focused on clean architecture, intuitive interfaces, and measurable impact."
+            // subtitle="Focused on clean architecture, intuitive interfaces, and measurable impact."
           />
           <div className="about-card">
             <div className="about-card__left">
@@ -595,7 +597,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           <SectionHeader
             eyebrow="PORTFOLIO / TECHNICAL ARSENAL"
             title="Production stack built for speed, scale, and intelligence."
-            subtitle="Languages, frameworks, databases, and core computer science fundamentals."
+            // subtitle="Languages, frameworks, databases, and core computer science fundamentals."
           />
           <div className="skills-grid">
             {skills.map((group, idx) => (
@@ -630,7 +632,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           <SectionHeader
             eyebrow="PORTFOLIO / WORK & INTERNSHIPS"
             title="Hands-on engineering experience shipped in real environments."
-            subtitle="Ordered Latest → Earliest along an interactive engineering timeline."
+            // subtitle="Ordered Latest → Earliest along an interactive engineering timeline."
           />
 
           <div className="alt-timeline">
@@ -695,7 +697,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           <SectionHeader
             eyebrow="PORTFOLIO / SELECTED WORK"
             title="Engineered solutions solving real-world problems."
-            subtitle="Hover or tap any card to inspect the Problem, Solution, Tech Stack, and Live links."
+            // subtitle="Hover or tap any card to inspect the Problem, Solution, Tech Stack, and Live links."
           />
           <div className="project-filters" aria-label="Filter projects by category">
             {(["All", "Full-Stack", "AI / ML"] as ProjectFilter[]).map((category) => (
@@ -831,7 +833,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           <SectionHeader
             eyebrow="PORTFOLIO / CREDENTIALS & BADGES"
             title="Verified milestones, hackathons, and technical certifications."
-            subtitle="Filter by category, use arrow keys or click side cards, and inspect credentials."
+            // subtitle="Filter by category, use arrow keys or click side cards, and inspect credentials."
           />
 
           <div className="cred-tabs" role="tablist" aria-label="Filter credentials">
@@ -1048,7 +1050,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           <SectionHeader
             eyebrow="PORTFOLIO / ACADEMIC BACKGROUND"
             title="Strong foundation in computer science and mathematics."
-            subtitle="University degree and higher secondary education."
+            // subtitle="University degree and higher secondary education."
           />
           <div className="education-grid">
             {EDUCATION_HISTORY.map((edu) => (

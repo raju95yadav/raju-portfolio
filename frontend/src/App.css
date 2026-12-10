@@ -3191,3 +3191,80 @@ body::before {
   align-items: center;
   gap: 8px;
 }
+
+/* =========================================================
+   CENTERED HERO LAYOUT & SINGLE-ROW LINKS BAR
+   ========================================================= */
+.hero-section {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(48px, 8vw, 88px);
+}
+
+.hero-section__grid-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-section__content {
+  max-width: 780px;
+  width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-section__intro {
+  max-width: 660px;
+  margin-inline: auto;
+}
+
+.hero-section__links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-section__links-bar .hero-section__actions {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-section__links-bar .coding-profiles {
+  margin-top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-section__links-bar .hero-section__socials {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Full-width section header titles so they don't wrap awkwardly */
+.section-header__left {
+  max-width: 100%;
+  width: 100%;
+}
+
+.section__title {
+  font-size: clamp(1.8rem, 3vw, 2rem);
+  line-height: 1.18;
+  font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
