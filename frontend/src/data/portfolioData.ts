@@ -5,20 +5,19 @@ export const PORTFOLIO_DATA = {
     greeting: "Hi, I'm",
     name: "Shivam Kumar",
     role: "Software Engineer | Full-Stack Developer",
-    headline: "Building full-stack applications, from API to interface.",
+    headline: "Engineering scalable web systems, from database to UI.",
     intro:
       "I build web applications, backend services, and REST APIs with React.js, Node.js, Python, and SQL/NoSQL databases. I focus on practical features, clean code, and reliable user experiences.",
     supporting:
       "From booking workflows and NLP-powered resume analysis to authenticated APIs, I work across the interface, backend, and data layer.",
-    availability:
-      "Open to Software Engineer Intern, SDE, Full-Stack, and entry-level roles. Graduating March 2027.",
+    // availability:
+    //   "Open to Software Engineer Intern, SDE, Full-Stack, and entry-level roles. Graduating March 2027.",
     resumePath: "/Shivam_Kumar_Resume.pdf",
   },
   about: {
     paragraphs: [
-      "I'm a final-year B.Tech student in Computer Science and Engineering at Guru Ghasidas Vishwavidyalaya, Bilaspur. My foundation is in Data Structures and Algorithms, Object-Oriented Programming, DBMS, Operating Systems, and Computer Networks, and I apply that foundation by building complete applications.",
-      "My flagship projects include a full-stack hotel booking platform with JWT and Google OAuth authentication, and an NLP-powered resume analyzer that evaluates resumes against job descriptions. Both involve designing REST APIs, modelling data, and connecting everything to a responsive React.js interface. I also worked in a six-member team on an LSTM-based forecasting project that reached the Smart India Hackathon 2025 National Grand Finale.",
-      "I'm strengthening my backend architecture and system design skills, and looking for a software engineering role where I can contribute to real products and grow with an experienced team.",
+      "Final-year B.Tech CSE student at GGV Bilaspur with a strong grip on DSA, DBMS, OS, and Networks—focused on turning core CS concepts into working software.",
+      // "Diving deeper into system design and backend architecture while looking for SDE / Full-Stack opportunities to ship real-world products.",
     ],
   },
   skills: [
@@ -65,12 +64,11 @@ export const PORTFOLIO_DATA = {
       type: "Internship",
       duration: "May 2026",
       overview:
-        "Worked with the development team on the front end of the product, engineering reusable interface components that behave consistently across screen sizes and browsers.",
+        "Built modular, responsive React.js UI components with consistent cross-browser behavior.",
       highlights: [
-        "Built responsive React.js interface components with JavaScript, HTML, and CSS, focusing on modular, reusable UI.",
-        "Engineered responsive layouts so components behave consistently across mobile and desktop viewports.",
-        "Debugged UI issues and organized styling into modular pieces to improve maintainability and reliability.",
-        "Executed cross-browser testing and collaborated closely within a shared team codebase.",
+        "Developed reusable React.js components using JavaScript, HTML5, and CSS3.",
+        "Optimized responsive layouts across mobile and desktop viewports.",
+        "Resolved UI bugs and collaborated within a shared team codebase.",
       ],
       technologies: ["React.js", "JavaScript (ES6+)", "HTML5", "CSS3"],
     },
@@ -81,11 +79,11 @@ export const PORTFOLIO_DATA = {
       type: "Virtual Job Simulation",
       duration: "January 2026",
       overview:
-        "Completed a guided backend engineering simulation modeled on enterprise financial software workflows.",
+        "Built a layered financial backend workflow using REST APIs, MVC, and event-driven queues.",
       highlights: [
-        "Implemented a layered backend workflow applying REST API design, MVC principles, and Controller-Service-Repository architecture.",
-        "Integrated Apache Kafka messaging queues and an H2 in-memory database for event-driven processing.",
-        "Validated and tested REST endpoints and request payloads using Postman.",
+        "Implemented Controller-Service-Repository architecture with RESTful endpoints.",
+        "Integrated Apache Kafka messaging queues and an H2 in-memory database.",
+        "Validated API contracts and request payloads using Postman.",
       ],
       technologies: ["REST APIs", "Apache Kafka", "H2 Database", "MVC Architecture", "Postman"],
     },

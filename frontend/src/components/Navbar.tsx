@@ -148,8 +148,10 @@ export function Navbar() {
     <header className="site-header">
       <div className="container site-header__inner">
         <a href="#home" className="site-header__brand" onClick={() => setActiveId("home")}>
-          <span className="site-header__brand-dot" />
-          <span>shivam.dev</span>
+          {/* <span className="site-header__brand-dot" /> */}
+          <span style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif' }}>
+            Shivam Kumar
+          </span>
         </a>
 
         <nav className="site-header__nav" aria-label="Main navigation">

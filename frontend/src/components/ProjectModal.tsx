@@ -118,7 +118,7 @@ export function ProjectModal({ project, projectIndex = 0, onClose }: ProjectModa
         </header>
 
         <div className="case-study-modal__grid">
-          {/* Left Column */}
+          {/* Left Column: Problem & Key Architecture Decisions */}
           <div className="case-study-modal__col">
             <div className="case-study-box">
               <h3 className="case-study-box__label">
@@ -127,22 +127,6 @@ export function ProjectModal({ project, projectIndex = 0, onClose }: ProjectModa
               <p className="case-study-box__text">{project.problem}</p>
             </div>
 
-            <div className="case-study-box">
-              <h3 className="case-study-box__label">
-                <Layers size={14} /> STACK COMPONENTS
-              </h3>
-              <ul className="case-study-stack-list">
-                {project.stack.map((tech) => (
-                  <li key={tech} className="skill-tag">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Right Column */}
-          <div className="case-study-modal__col">
             <div className="case-study-box">
               <h3 className="case-study-box__label">
                 <Wrench size={14} /> KEY ARCHITECTURE DECISIONS
@@ -157,6 +141,22 @@ export function ProjectModal({ project, projectIndex = 0, onClose }: ProjectModa
                   </li>
                 ))}
               </ol>
+            </div>
+          </div>
+
+          {/* Right Column: Stack Components & Highlights */}
+          <div className="case-study-modal__col">
+            <div className="case-study-box">
+              <h3 className="case-study-box__label">
+                <Layers size={14} /> STACK COMPONENTS
+              </h3>
+              <ul className="case-study-stack-list">
+                {project.stack.map((tech) => (
+                  <li key={tech} className="skill-tag">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="case-study-highlights-row">

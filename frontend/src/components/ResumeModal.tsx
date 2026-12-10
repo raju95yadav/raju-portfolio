@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Download, FileText, X } from "lucide-react";
+import { Download, X } from "lucide-react";
 
 interface ResumeModalProps {
   open: boolean;
@@ -71,11 +71,6 @@ export function ResumeModal({ open, resumePath, onClose }: ResumeModalProps) {
           />
         </div>
 
-        <div className="inspect-modal__actions" style={{ marginTop: "12px" }}>
-          <span className="cert-scroll-card__verified">
-            <FileText size={14} /> Viewing in-page · No external tab required
-          </span>
-        </div>
       </section>
     </div>
   );

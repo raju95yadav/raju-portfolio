@@ -33,15 +33,15 @@ export const PORTFOLIO_LINKS = {
   leetcode: "https://leetcode.com/",
   email: "shivamkumaar2004@gmail.com",
   phone: "+91-7493056960",
-  whatsappNumber: "917493056960",
+  whatsappNumber: "7493056960",
   projects: {
     equalirio: {
       github: "https://github.com/shivamkumar1104/EQUALIRIO",
-      live: "",
+      live: "https://equalirio.onrender.com",
     },
     resumeiq: {
-      github: "",
-      live: "",
+      github: "https://github.com/shivamkumar1104/Resume_IQ",
+      live: "https://resume-iq-frontend-zvqb.onrender.com",
     },
     "palm-oil-simulator": {
       github: "",

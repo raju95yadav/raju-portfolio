@@ -78,7 +78,7 @@ export interface PortfolioData {
     headline: string;
     intro: string;
     supporting: string;
-    availability: string;
+    availability?: string;
     resumePath: string;
   };
   about: {

@@ -3053,3 +3053,141 @@ section {
   border-color: var(--accent);
   color: var(--accent);
 }
+
+/* About Focus Cards + Compact 2x2 Metric Grid */
+.about-card__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.about-focus-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.about-focus-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-focus-card__title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.about-focus-card__desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.about-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .about-focus-cards,
+  .about-card__metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   CARBON BLACK (#08080a) & SELECTIVE HEXAGON HIGHLIGHTS
+   ========================================================= */
+:root {
+  --bg-carbon: #08080a;
+  --surface-carbon: #0e0e11;
+  --hex-stroke: rgba(255, 255, 255, 0.035);
+  --hex-highlight-stroke: rgba(255, 255, 255, 0.09);
+}
+
+html,
+body {
+  background-color: var(--bg-carbon) !important;
+  background-image: none !important;
+  color: #f4f4f5;
+}
+
+.portfolio-bg,
+.portfolio-bg__hex-layer,
+.portfolio-bg__hex-spotlight {
+  display: none !important;
+}
+
+main,
+section,
+.site-footer,
+.hero-section {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #08080a;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.035) 0%, transparent 35%),
+    radial-gradient(circle at 78% 75%, rgba(255, 255, 255, 0.03) 0%, transparent 35%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='200' viewBox='0 0 112 200'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.04' stroke-width='1'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 100L0 150v-34l28-16 28 16v34l-28 16zM84 66L56 50V16L84 0l28 16v34L84 66zm0 100l-28-16v-34l28-16 28 16v34l-28 16z'/%3E%3Cpath d='M56 116L28 100V66l28-16 28 16v34l-28 16zm56 0L84 100V66l28-16 28 16v34l-28 16zM0 116l-28-16V66L0 50l28 16v34L0 116z'/%3E%3C/g%3E%3Cpolygon points='28,0 56,16 56,50 28,66 0,50 0,16' fill='%23ffffff' fill-opacity='0.025' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1'/%3E%3Cpolygon points='84,100 112,116 112,150 84,166 56,150 56,116' fill='%23ffffff' fill-opacity='0.02' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 112px 200px;
+  background-position: center;
+}
+
+.skill-card,
+.experience-card,
+.project-case-card,
+.education-card,
+.service-card,
+.about-card,
+.contact-dynamic-box,
+.coverflow-shell {
+  background: #0f0f12 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* =========================================================
+   FINAL POLISH: ABOUT FLOW, COMPACT SKILLS & EXPERIENCE
+   ========================================================= */
+.about-card {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  gap: 28px;
+}
+
+.skill-card {
+  min-height: auto !important;
+  padding: 20px !important;
+}
+
+.skill-card__header {
+  margin-bottom: 14px !important;
+}
+
+.experience-card {
+  padding: 20px 22px !important;
+  gap: 10px !important;
+}
+
+.project-case-card__icon-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

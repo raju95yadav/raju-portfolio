@@ -184,16 +184,9 @@ const EDUCATION_HISTORY = [
   {
     duration: "2020 – 2022",
     degree: "Senior Secondary (Class XII — Science & Mathematics)",
-    institution: "Intermediate Education, Patna, Bihar (CBSE / State Board)",
-    score: "Core Focus: Physics, Chemistry, Mathematics & Computer Science",
-    highlights: ["Mathematics", "Physics", "Computer Fundamentals", "Analytical Problem Solving"],
-  },
-  {
-    duration: "2019 – 2020",
-    degree: "Secondary School (Class X — Matriculation)",
-    institution: "High School Education, Patna, Bihar",
-    score: "Foundation in Mathematics, Science & Information Technology",
-    highlights: ["Mathematics", "Science", "Information Technology"],
+    institution: "College of Commerce, Arts and Science, Patna, Bihar",
+    score: "Percentage: 80%",
+    highlights: ["Mathematics", "Physics", "Chemistry", "Computer Science"],
   },
 ];
 
@@ -492,10 +485,12 @@ export function HomePage({ onOpenResume }: HomePageProps) {
       <section id="home" className="hero-section">
         <div className="container hero-section__grid-layout">
           <div className="hero-section__content">
-            <p className="hero-section__availability">
-              <span className="status-dot" />
-              {hero.availability}
-            </p>
+            {"availability" in hero && Boolean((hero as { availability?: string }).availability) && (
+              <p className="hero-section__availability">
+                <span className="status-dot" />
+                {(hero as { availability?: string }).availability}
+              </p>
+            )}
             <p className="hero-section__greeting">{hero.greeting}</p>
             <h1 className="hero-section__name">{hero.name}</h1>
             <p className="hero-section__role">{hero.role}</p>
@@ -537,7 +532,6 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                 draggable={false}
               />
               <div className="hero-portrait-frame__tag">
-                <span className="status-dot" />
                 <span>Software Engineer · Full-Stack</span>
               </div>
             </div>
@@ -554,25 +548,41 @@ export function HomePage({ onOpenResume }: HomePageProps) {
             subtitle="Focused on clean architecture, intuitive interfaces, and measurable impact."
           />
           <div className="about-card">
-            <div className="about-card__paragraphs">
-              {about.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="about-section__paragraph">
-                  {paragraph}
-                </p>
-              ))}
+            <div className="about-card__left">
+              <div className="about-card__paragraphs">
+                {about.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="about-section__paragraph">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              <div className="about-focus-cards">
+                <div className="about-focus-card">
+                  <span className="about-focus-card__title">System Design &amp; Backend</span>
+                  <span className="about-focus-card__desc">APIs, auth &amp; data modeling</span>
+                </div>
+                <div className="about-focus-card">
+                  <span className="about-focus-card__title">SDE / Full-Stack Focus</span>
+                  <span className="about-focus-card__desc">Shipping real-world products</span>
+                </div>
+              </div>
             </div>
             <div className="about-card__metrics" ref={aboutMetricsRef}>
               <div className="metric-box">
                 <span className="metric-box__value">{dsaCount}+</span>
-                <span className="metric-box__label">LeetCode &amp; DSA Problems Solved</span>
+                <span className="metric-box__label">LeetCode &amp; DSA</span>
               </div>
               <div className="metric-box">
-                <span className="metric-box__value">SIH &apos;25 Finalist</span>
-                <span className="metric-box__label">National Grand Finale · Gov. of India</span>
+                <span className="metric-box__value">SIH &apos;25</span>
+                <span className="metric-box__label">National Grand Finalist</span>
               </div>
               <div className="metric-box">
-                <span className="metric-box__value">4+ Systems</span>
-                <span className="metric-box__label">React · Node.js · FastAPI · SQL/NoSQL</span>
+                <span className="metric-box__value">CS Core</span>
+                <span className="metric-box__label">DSA · DBMS · OS · Networks</span>
+              </div>
+              <div className="metric-box">
+                <span className="metric-box__value">Full-Stack</span>
+                <span className="metric-box__label">React · Node · FastAPI</span>
               </div>
             </div>
           </div>
@@ -759,7 +769,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                     <div className="project-case-card__title-row">
                       <h3 className="project-case-card__title">{project.title}</h3>
                       <div className="project-case-card__icon-links">
-                        {project.liveUrl ? (
+                        {project.liveUrl && (
                           <a
                             href={project.liveUrl}
                             target="_blank"
@@ -771,7 +781,8 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                           >
                             <Globe size={16} />
                           </a>
-                        ) : project.githubUrl ? (
+                        )}
+                        {project.githubUrl && (
                           <a
                             href={project.githubUrl}
                             target="_blank"
@@ -783,7 +794,8 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                           >
                             <SiGithub size={16} />
                           </a>
-                        ) : (
+                        )}
+                        {!project.liveUrl && !project.githubUrl && (
                           <span className="project-circle-btn" title="View Case Study">
                             <ArrowUpRight size={16} />
                           </span>
