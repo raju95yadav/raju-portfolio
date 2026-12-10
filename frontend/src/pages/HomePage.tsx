@@ -1089,7 +1089,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           <SectionHeader
             eyebrow="PORTFOLIO / SERVICES"
             title="What I can build for your company."
-            subtitle="Production-grade engineering across web platforms, APIs, and applied ML."
+            // subtitle="Production-grade engineering across web platforms, APIs, and applied ML."
           />
           <div className="services-grid">
             {COMPANY_CAPABILITIES.map((cap, idx) => {
