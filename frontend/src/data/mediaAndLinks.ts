@@ -14,8 +14,8 @@ export const PORTFOLIO_MEDIA = {
   favicon: "/favicon.png",
   resume: "/Shivam_Kumar_Resume.pdf",
   projects: {
-    equalirio: "/images/projects/equalirio.svg",
-    resumeiq: "/images/projects/resumeiq.svg",
+    equalirio: "/images/projects/equalirio.png",
+    resumeiq: "/images/projects/resumeiq.png",
     "palm-oil-simulator": "/images/projects/palm-oil-simulator.svg",
   } as Record<string, string>,
   certificates: {

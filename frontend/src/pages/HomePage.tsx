@@ -860,10 +860,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           {activeCred && (
             <div className="coverflow-shell">
               <div className="coverflow-shell__topbar">
-                <span className="coverflow-shell__hint">
-                  <span className="status-dot" />
-                  Credentials &amp; Badges · Click side cards or use arrow keys
-                </span>
+                <span />
                 <span className="coverflow-shell__counter">
                   {String(safeCredIndex + 1).padStart(2, "0")} /{" "}
                   {String(visibleCredentials.length).padStart(2, "0")}
