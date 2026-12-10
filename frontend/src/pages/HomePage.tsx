@@ -67,12 +67,14 @@ import {
   SiTensorflow,
 } from "react-icons/si";
 import { PORTFOLIO_DATA } from "../data/portfolioData";
-import { PORTFOLIO_MEDIA } from "../data/mediaAndLinks";
+import { PORTFOLIO_LINKS, PORTFOLIO_MEDIA } from "../data/mediaAndLinks";
 import type { AchievementItem, ProjectItem } from "../types/portfolio";
+import { AstrolabeClock } from "../components/AstrolabeClock";
 import { CodingProfiles } from "../components/CodingProfiles";
 import { ProjectModal } from "../components/ProjectModal";
 import { SectionHeader } from "../components/SectionHeader";
 import { SkillBadge } from "../components/SkillBadge";
+import { SpotlightCard } from "../components/SpotlightCard";
 
 type ProjectFilter = "All" | "Full-Stack" | "AI / ML";
 type CredentialCategory = "All" | "Hackathons" | "Certifications" | "Skill Badges";
@@ -183,7 +185,7 @@ const EDUCATION_HISTORY = [
   },
   {
     duration: "2020 – 2022",
-    degree: "Senior Secondary (Class XII — Science & Mathematics)",
+    degree: "Senior Secondary (Class XII, Science & Mathematics)",
     institution: "College of Commerce, Arts and Science, Patna, Bihar",
     score: "Percentage: 80%",
     highlights: ["Mathematics", "Physics", "Chemistry", "Computer Science"],
@@ -274,11 +276,31 @@ export function HomePage({ onOpenResume }: HomePageProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitNotice, setSubmitNotice] = useState<string | null>(null);
 
-  /* About DSA Count-Up & Services Scroll-Reveal */
+  /* About DSA Count-Up, Experience Scroll Progress & Services Scroll-Reveal */
   const [dsaCount, setDsaCount] = useState(0);
+  const [expProgress, setExpProgress] = useState(0);
   const [servicesVisible, setServicesVisible] = useState(false);
   const aboutMetricsRef = useRef<HTMLDivElement>(null);
+  const expRef = useRef<HTMLElement>(null);
   const servicesRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleExpScroll = () => {
+      const el = expRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = el.offsetHeight - window.innerHeight * 0.4;
+      if (total <= 0) {
+        setExpProgress(1);
+        return;
+      }
+      const passed = window.innerHeight * 0.55 - rect.top;
+      setExpProgress(Math.max(0, Math.min(1, passed / total)));
+    };
+    handleExpScroll();
+    window.addEventListener("scroll", handleExpScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleExpScroll);
+  }, []);
 
   useEffect(() => {
     const el = aboutMetricsRef.current;
@@ -481,63 +503,51 @@ export function HomePage({ onOpenResume }: HomePageProps) {
 
   return (
     <main>
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION — 12-Col Asymmetric Split + Chronograph Dial */}
       <section id="home" className="hero-section">
-        <div className="container hero-section__grid-layout">
-          <div className="hero-section__content">
-            {"availability" in hero && Boolean((hero as { availability?: string }).availability) && (
-              <p className="hero-section__availability">
-                <span className="status-dot" />
-                {(hero as { availability?: string }).availability}
-              </p>
-            )}
-            <p className="hero-section__greeting">{hero.greeting}</p>
-            <h1 className="hero-section__name">{hero.name}</h1>
-            <p className="hero-section__role">{hero.role}</p>
-            <h2 className="hero-section__headline">{hero.headline}</h2>
-            <p className="hero-section__intro">{hero.intro}</p>
+        <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 text-left hero-editorial">
+            <p className="font-mono text-xs tracking-[0.25em] text-red-500 uppercase mb-3">
+              {hero.greeting}
+            </p>
+            <h1 className="hero-section__name text-left">{hero.name}</h1>
+            <p className="hero-role-bar font-mono text-xs sm:text-sm tracking-[0.14em] text-slate-400 uppercase mt-2 mb-4">
+              SOFTWARE ENGINEER <span className="text-red-500 font-bold mx-1.5">|</span> FULL-STACK DEVELOPER
+            </p>
+            <h2 className="hero-section__headline text-left">{hero.headline}</h2>
+            <p className="hero-section__intro-left">{hero.intro}</p>
 
-            <div className="hero-section__links-bar">
-              <div className="hero-section__actions">
-                <a href="#projects" className="btn btn--primary">
-                  View my projects <ArrowDownRight aria-hidden="true" size={17} />
-                </a>
-                <button
-                  type="button"
-                  className="hero-icon-link"
-                  aria-label="View resume"
-                  title="View Resume (In-Page)"
-                  onClick={onOpenResume}
-                >
-                  <Download aria-hidden="true" size={19} />
-                </button>
-                <a
-                  href="#contact"
-                  className="hero-icon-link"
-                  aria-label="Let's connect"
-                  title="Let's Connect"
-                >
-                  <Mail aria-hidden="true" size={19} />
-                </a>
-              </div>
-
+            <div className="flex flex-wrap items-center gap-3 mt-7">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-red-800 to-red-600 border border-red-400/30 shadow-[0_0_25px_rgba(220,38,38,0.3)] hover:shadow-[0_0_32px_rgba(220,38,38,0.5)] transition-all"
+              >
+                View my projects <ArrowDownRight aria-hidden="true" size={17} />
+              </a>
+              <button
+                type="button"
+                className="hero-icon-link"
+                aria-label="View resume"
+                title="View Resume (In-Page)"
+                onClick={onOpenResume}
+              >
+                <Download aria-hidden="true" size={19} />
+              </button>
+              <a
+                href="#contact"
+                className="hero-icon-link"
+                aria-label="Let's connect"
+                title="Let's Connect"
+              >
+                <Mail aria-hidden="true" size={19} />
+              </a>
               <CodingProfiles profiles={profiles} />
             </div>
           </div>
 
-          {/* <div className="hero-section__visual">
-            <div className="hero-portrait-frame">
-              <img
-                src="/images/shivam-kumar-portrait.jpeg"
-                alt="Shivam Kumar — Software Engineer"
-                decoding="async"
-                draggable={false}
-              />
-              <div className="hero-portrait-frame__tag">
-                <span>Software Engineer · Full-Stack</span>
-              </div>
-            </div>
-          </div> */}
+          <div className="lg:col-span-5 flex justify-center overflow-visible">
+            <AstrolabeClock />
+          </div>
         </div>
       </section>
 
@@ -545,9 +555,8 @@ export function HomePage({ onOpenResume }: HomePageProps) {
       <section id="about" className="section about-section">
         <div className="container">
           <SectionHeader
-            eyebrow="PORTFOLIO / ENGINEERING MINDSET"
-            title="Turning complex ideas into scalable, production-ready software."
-            // subtitle="Focused on clean architecture, intuitive interfaces, and measurable impact."
+            eyebrow="PORTFOLIO / ABOUT"
+            title="Full-Stack & Backend Systems"
           />
           <div className="about-card">
             <div className="about-card__left">
@@ -559,33 +568,45 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                 ))}
               </div>
               <div className="about-focus-cards">
-                <div className="about-focus-card">
-                  <span className="about-focus-card__title">System Design &amp; Backend</span>
-                  <span className="about-focus-card__desc">APIs, auth &amp; data modeling</span>
-                </div>
-                <div className="about-focus-card">
-                  <span className="about-focus-card__title">SDE / Full-Stack Focus</span>
-                  <span className="about-focus-card__desc">Shipping real-world products</span>
-                </div>
+                <SpotlightCard className="p-4">
+                  <div className="flex flex-col gap-1">
+                    <span className="about-focus-card__title">System Design &amp; Backend</span>
+                    <span className="about-focus-card__desc">APIs, auth &amp; data modeling</span>
+                  </div>
+                </SpotlightCard>
+                <SpotlightCard className="p-4">
+                  <div className="flex flex-col gap-1">
+                    <span className="about-focus-card__title">C-DAC Noida</span>
+                    <span className="about-focus-card__desc">Cybersecurity &amp; Penetration Testing</span>
+                  </div>
+                </SpotlightCard>
               </div>
             </div>
             <div className="about-card__metrics" ref={aboutMetricsRef}>
-              <div className="metric-box">
-                <span className="metric-box__value">{dsaCount}+</span>
-                <span className="metric-box__label">LeetCode &amp; DSA</span>
-              </div>
-              <div className="metric-box">
-                <span className="metric-box__value">SIH &apos;25</span>
-                <span className="metric-box__label">National Grand Finalist</span>
-              </div>
-              <div className="metric-box">
-                <span className="metric-box__value">CS Core</span>
-                <span className="metric-box__label">DSA · DBMS · OS · Networks</span>
-              </div>
-              <div className="metric-box">
-                <span className="metric-box__value">Full-Stack</span>
-                <span className="metric-box__label">React · Node · FastAPI</span>
-              </div>
+              <SpotlightCard className="p-4">
+                <div className="flex flex-col gap-1">
+                  <span className="metric-box__value">{dsaCount}+</span>
+                  <span className="metric-box__label">LeetCode &amp; DSA</span>
+                </div>
+              </SpotlightCard>
+              <SpotlightCard className="p-4">
+                <div className="flex flex-col gap-1">
+                  <span className="metric-box__value">SIH &apos;25</span>
+                  <span className="metric-box__label">National Grand Finalist</span>
+                </div>
+              </SpotlightCard>
+              <SpotlightCard className="p-4">
+                <div className="flex flex-col gap-1">
+                  <span className="metric-box__value">CS Core</span>
+                  <span className="metric-box__label">DSA · DBMS · OS · Networks</span>
+                </div>
+              </SpotlightCard>
+              <SpotlightCard className="p-4">
+                <div className="flex flex-col gap-1">
+                  <span className="metric-box__value">Full-Stack</span>
+                  <span className="metric-box__label">React · Node · FastAPI</span>
+                </div>
+              </SpotlightCard>
             </div>
           </div>
         </div>
@@ -595,48 +616,53 @@ export function HomePage({ onOpenResume }: HomePageProps) {
       <section id="skills" className="section skills-section">
         <div className="container">
           <SectionHeader
-            eyebrow="PORTFOLIO / TECHNICAL ARSENAL"
-            title="Production stack built for speed, scale, and intelligence."
-            // subtitle="Languages, frameworks, databases, and core computer science fundamentals."
+            eyebrow="PORTFOLIO / TECHNICAL STACK"
+            title="Languages, Frameworks & Core CS"
           />
           <div className="skills-grid">
             {skills.map((group, idx) => (
-              <article key={group.category} className="skill-card">
-                <header className="skill-card__header">
-                  <span className="skill-card__icon">
-                    <SkillCategoryIcon category={group.category} />
-                  </span>
-                  <div>
-                    <span className="skill-card__number">
-                      {String(idx + 1).padStart(2, "0")}
+              <SpotlightCard key={group.category} className="skill-card-wrap">
+                <article className="skill-card-inner">
+                  <header className="skill-card__header">
+                    <span className="skill-card__icon">
+                      <SkillCategoryIcon category={group.category} />
                     </span>
-                    <h3 className="skill-card__title">{group.category}</h3>
-                  </div>
-                </header>
-                <ul className="skill-card__list">
-                  {group.skills.map((skill) => (
-                    <li key={skill}>
-                      <SkillBadge icon={skillIcons[skill] ?? <Code2 size={14} />} label={skill} />
-                    </li>
-                  ))}
-                </ul>
-              </article>
+                    <div>
+                      <span className="skill-card__number">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="skill-card__title">{group.category}</h3>
+                    </div>
+                  </header>
+                  <ul className="skill-card__list">
+                    {group.skills.map((skill) => (
+                      <li key={skill}>
+                        <SkillBadge icon={skillIcons[skill] ?? <Code2 size={14} />} label={skill} />
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </SpotlightCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* 4. CENTERED ALTERNATING CONNECTING-WIRE EXPERIENCE TIMELINE */}
-      <section id="experience" className="section experience-section">
+      <section id="experience" ref={expRef} className="section experience-section pb-12">
         <div className="container">
           <SectionHeader
-            eyebrow="PORTFOLIO / WORK & INTERNSHIPS"
-            title="Hands-on engineering experience shipped in real environments."
-            // subtitle="Ordered Latest → Earliest along an interactive engineering timeline."
+            eyebrow="PORTFOLIO / EXPERIENCE"
+            title="Engineering Experience"
           />
 
-          <div className="alt-timeline">
-            <div className="alt-timeline__line" aria-hidden="true" />
+          <div className="alt-timeline pb-6">
+            <div className="alt-timeline__line" aria-hidden="true">
+              <div
+                className="alt-timeline__progress"
+                style={{ height: `${Math.round(expProgress * 100)}%` }}
+              />
+            </div>
             {sortedExperience.map((item, index) => {
               const isLeft = index % 2 === 0;
               return (
@@ -695,9 +721,8 @@ export function HomePage({ onOpenResume }: HomePageProps) {
       <section id="projects" className="section projects-section">
         <div className="container">
           <SectionHeader
-            eyebrow="PORTFOLIO / SELECTED WORK"
-            title="Engineered solutions solving real-world problems."
-            // subtitle="Hover or tap any card to inspect the Problem, Solution, Tech Stack, and Live links."
+            eyebrow="PORTFOLIO / PROJECTS"
+            title="Shipped Projects"
           />
           <div className="project-filters" aria-label="Filter projects by category">
             {(["All", "Full-Stack", "AI / ML"] as ProjectFilter[]).map((category) => (
@@ -718,40 +743,70 @@ export function HomePage({ onOpenResume }: HomePageProps) {
             ))}
           </div>
 
-          <div className="projects-grid">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project, idx) => {
               const previewImg = PORTFOLIO_MEDIA.projects[project.id];
+              const linkEntry = PORTFOLIO_LINKS.projects[project.id];
+              const liveUrl = linkEntry?.live || project.liveUrl;
+              const githubUrl = linkEntry?.github || project.githubUrl;
+              const domainLabel =
+                project.id === "equalirio"
+                  ? "equalirio.app"
+                  : project.id === "resumeiq"
+                    ? "resumeiq.ai"
+                    : "sih25-tariff-sim.internal";
+
               return (
                 <article
                   key={project.id}
-                  className="project-case-card"
+                  className="project-case-card group"
                   tabIndex={0}
                   role="button"
                   aria-label={`Open ${project.title} architectural case study`}
-                  onClick={() => setSelectedProject({ project, index: idx })}
+                  onClick={() => setSelectedProject({ project: { ...project, liveUrl, githubUrl }, index: idx })}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setSelectedProject({ project, index: idx });
+                      setSelectedProject({ project: { ...project, liveUrl, githubUrl }, index: idx });
                     }
                   }}
                 >
-                  <div className="project-case-card__preview">
+                  {/* macOS-style Dark Window Frame */}
+                  <div className="project-window-bar h-7 px-3 flex items-center justify-between border-b border-white/[0.08] bg-[#060911]">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-slate-500/70" />
+                    </div>
+                    <span className="font-mono text-[10px] tracking-wider text-slate-400">
+                      {domainLabel}
+                    </span>
+                    <span className="w-8" />
+                  </div>
+
+                  <div className="project-case-card__preview aspect-[16/10]">
                     {previewImg ? (
                       <img
                         src={previewImg}
                         alt={`${project.title} preview`}
                         loading="lazy"
                         draggable={false}
+                        className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
                       />
                     ) : (
                       <div className="project-case-card__fallback">{project.title}</div>
                     )}
 
+                    {project.id === "palm-oil-simulator" && (
+                      <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold tracking-wider bg-red-600/90 text-white border border-red-400/40 shadow-md">
+                        SIH &apos;25 GRAND FINALIST
+                      </span>
+                    )}
+
                     <div className="project-case-card__hover-cta">
-                      {project.liveUrl ? (
+                      {liveUrl ? (
                         <a
-                          href={project.liveUrl}
+                          href={liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="case-study-live-btn"
@@ -771,9 +826,9 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                     <div className="project-case-card__title-row">
                       <h3 className="project-case-card__title">{project.title}</h3>
                       <div className="project-case-card__icon-links">
-                        {project.liveUrl && (
+                        {liveUrl && (
                           <a
-                            href={project.liveUrl}
+                            href={liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="project-circle-btn"
@@ -784,9 +839,9 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                             <Globe size={16} />
                           </a>
                         )}
-                        {project.githubUrl && (
+                        {githubUrl && (
                           <a
-                            href={project.githubUrl}
+                            href={githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="project-circle-btn"
@@ -797,7 +852,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                             <SiGithub size={16} />
                           </a>
                         )}
-                        {!project.liveUrl && !project.githubUrl && (
+                        {!liveUrl && !githubUrl && (
                           <span className="project-circle-btn" title="View Case Study">
                             <ArrowUpRight size={16} />
                           </span>
@@ -831,9 +886,8 @@ export function HomePage({ onOpenResume }: HomePageProps) {
       <section id="achievements" className="section achievements-section">
         <div className="container">
           <SectionHeader
-            eyebrow="PORTFOLIO / CREDENTIALS & BADGES"
-            title="Verified milestones, hackathons, and technical certifications."
-            // subtitle="Filter by category, use arrow keys or click side cards, and inspect credentials."
+            eyebrow="PORTFOLIO / CREDENTIALS"
+            title="Certifications & Hackathons"
           />
 
           <div className="cred-tabs" role="tablist" aria-label="Filter credentials">
@@ -917,7 +971,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                   <div className="coverflow-meta__badges">
                     <span className="coverflow-meta__type">{activeCred.badgeType}</span>
                     <span className="coverflow-meta__date">{activeCred.year}</span>
-                    <span className="coverflow-meta__verified">• Verified credential</span>
+                    <span className="coverflow-meta__verified">Verified credential</span>
                   </div>
                   <h3 className="coverflow-meta__title">{activeCred.title}</h3>
                   <p className="coverflow-meta__issuer">{activeCred.issuer}</p>
@@ -1045,9 +1099,8 @@ export function HomePage({ onOpenResume }: HomePageProps) {
       <section id="education" className="section education-section">
         <div className="container">
           <SectionHeader
-            eyebrow="PORTFOLIO / ACADEMIC BACKGROUND"
-            title="Strong foundation in computer science and mathematics."
-            // subtitle="University degree and higher secondary education."
+            eyebrow="PORTFOLIO / EDUCATION"
+            title="Education"
           />
           <div className="education-grid">
             {EDUCATION_HISTORY.map((edu) => (
@@ -1076,7 +1129,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
         </div>
       </section>
 
-      {/* 8. NEW SECTION — WHAT I CAN BUILD FOR YOUR COMPANY */}
+      {/* 8. CORE ENGINEERING CAPABILITIES */}
       <section
         id="services"
         ref={servicesRef}
@@ -1084,36 +1137,38 @@ export function HomePage({ onOpenResume }: HomePageProps) {
       >
         <div className="container">
           <SectionHeader
-            eyebrow="PORTFOLIO / SERVICES"
-            title="What I can build for your company."
-            // subtitle="Production-grade engineering across web platforms, APIs, and applied ML."
+            eyebrow="PORTFOLIO / CAPABILITIES"
+            title="What I Build"
           />
           <div className="services-grid">
             {COMPANY_CAPABILITIES.map((cap, idx) => {
               const Icon = cap.icon;
               return (
-                <article
+                <SpotlightCard
                   key={cap.number}
-                  className="service-card service-card--reveal"
-                  style={{ transitionDelay: `${idx * 90}ms` }}
-                  onMouseMove={handleCardPointerMove}
+                  className={`service-card-wrap service-card--reveal`}
                 >
-                  <div className="service-card__top">
-                    <span className="skill-card__icon">
-                      <Icon size={20} aria-hidden="true" />
-                    </span>
-                    <span className="skill-card__number">{cap.number}</span>
-                  </div>
-                  <h3 className="service-card__title">{cap.title}</h3>
-                  <p className="service-card__desc">{cap.description}</p>
-                  <ul className="service-card__tags">
-                    {cap.tags.map((tag) => (
-                      <li key={tag} className="skill-tag skill-tag--small">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
+                  <article
+                    className="service-card-inner"
+                    style={{ transitionDelay: `${idx * 90}ms` }}
+                  >
+                    <div className="service-card__top">
+                      <span className="skill-card__icon">
+                        <Icon size={20} aria-hidden="true" />
+                      </span>
+                      <span className="skill-card__number">{cap.number}</span>
+                    </div>
+                    <h3 className="service-card__title">{cap.title}</h3>
+                    <p className="service-card__desc">{cap.description}</p>
+                    <ul className="service-card__tags">
+                      {cap.tags.map((tag) => (
+                        <li key={tag} className="skill-tag skill-tag--small">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -1129,7 +1184,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
             <p className="contact-dynamic-box__highlight">
               <strong>
                 Available for Software Engineering roles, Full-Stack product builds, and backend
-                integrations — let’s turn your requirements into shipped software.
+                integrations. Let&apos;s build and ship reliable software.
               </strong>
             </p>
           </div>

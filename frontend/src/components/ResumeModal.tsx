@@ -42,8 +42,8 @@ export function ResumeModal({ open, resumePath, onClose }: ResumeModalProps) {
       >
         <div className="connect-modal__header">
           <div>
-            <p className="eyebrow">CURRICULUM VITAE · PDF PREVIEW</p>
-            <h3 id="resume-modal-title">Shivam Kumar — Resume</h3>
+            <p className="eyebrow">RESUME PREVIEW</p>
+            <h3 id="resume-modal-title">Shivam Kumar - Resume</h3>
           </div>
           <div className="case-study-modal__actions">
             <a

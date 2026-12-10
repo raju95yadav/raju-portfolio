@@ -74,7 +74,7 @@ export function ProjectModal({ project, projectIndex = 0, onClose }: ProjectModa
           <div>
             <div className="case-study-modal__eyebrow-row">
               <span className="case-study-modal__eyebrow">
-                // ARCHITECTURAL CASE STUDY
+                CASE STUDY
               </span>
               <span className="case-study-modal__num">#{projectIndex + 1}</span>
             </div>

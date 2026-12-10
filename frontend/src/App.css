@@ -3268,3 +3268,241 @@ body::before {
   line-height: 1.18;
   font-family:Verdana, Geneva, Tahoma, sans-serif;
 }
+
+
+/* =========================================================
+   ROYAL CHRONOGRAPH & OBSIDIAN OVERHAUL
+   ========================================================= */
+:root {
+  --accent: #dc2626;
+  --accent-bright: #ef4444;
+  --accent-deep: #991b1b;
+  --navy: #0f172a;
+  --navy-bright: #1e3a8a;
+  --page-bg: #050507;
+  --surface: rgba(10, 14, 23, 0.8);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(148, 163, 184, 0.2);
+}
+
+html,
+body {
+  background-color: #050507 !important;
+  background-image:
+    radial-gradient(circle at 85% 12%, rgba(15, 23, 42, 0.75) 0%, transparent 45%),
+    radial-gradient(circle at 12% 55%, rgba(153, 27, 27, 0.12) 0%, transparent 40%) !important;
+  background-attachment: fixed !important;
+  color: #f8fafc;
+}
+
+body::before {
+  display: none !important;
+}
+
+/* Header & Nav Pills */
+.site-header {
+  background: rgba(5, 5, 7, 0.86) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.site-header__brand-dot {
+  background: #dc2626 !important;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.75) !important;
+}
+
+.site-header__link:hover,
+.site-header__link--active {
+  background: rgba(220, 38, 38, 0.14) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+}
+
+.header-icon-btn:hover,
+.hero-icon-link:hover {
+  border-color: rgba(220, 38, 38, 0.55) !important;
+  color: #ef4444 !important;
+}
+
+/* Hero Editorial Split */
+.hero-section {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(44px, 6vw, 76px);
+}
+
+.hero-section__intro-left {
+  margin: 14px 0 0;
+  max-width: 600px;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.hero-editorial .hero-section__socials {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Eyebrows, Numbers & Primary Buttons -> Blood Red */
+.eyebrow,
+.skill-card__number,
+.experience-card__type,
+.alt-timeline__date-pill,
+.coverflow-shell__counter,
+.coverflow-meta__type,
+.coverflow-card__award-icon,
+.coverflow-card__footer-badge,
+.cert-scroll-card__verified,
+.site-footer__top-btn,
+.contact-info__list li svg {
+  color: #ef4444 !important;
+}
+
+.btn--primary {
+  background: linear-gradient(90deg, #991b1b, #dc2626) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(248, 113, 113, 0.32) !important;
+  box-shadow: 0 0 25px rgba(220, 38, 38, 0.28);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 0 32px rgba(220, 38, 38, 0.48);
+}
+
+/* Elevated Glass Cards */
+.skill-card-inner,
+.service-card-inner {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.skill-card__icon {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  color: #ef4444 !important;
+}
+
+.metric-box__value {
+  color: #ef4444 !important;
+}
+
+.experience-card,
+.project-case-card,
+.education-card,
+.contact-dynamic-box,
+.coverflow-shell {
+  background: rgba(10, 14, 23, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px);
+}
+
+.project-case-card:hover,
+.experience-card--glow:hover {
+  border-color: rgba(220, 38, 38, 0.45) !important;
+}
+
+/* Filter Buttons -> Blood Red Active */
+.filter-btn--active,
+.filter-btn:hover,
+.choice-chip--active,
+.choice-chip:hover {
+  border-color: rgba(220, 38, 38, 0.65) !important;
+  background: rgba(220, 38, 38, 0.14) !important;
+  color: #f87171 !important;
+}
+
+.filter-btn--active span {
+  background: rgba(220, 38, 38, 0.25) !important;
+  color: #fca5a5 !important;
+}
+
+/* Scroll-Linked Crimson Experience Timeline */
+.alt-timeline__line {
+  background: rgba(148, 163, 184, 0.16) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.alt-timeline__progress {
+  width: 100%;
+  background: linear-gradient(to bottom, #991b1b, #dc2626, #ef4444);
+  box-shadow: 0 0 14px rgba(220, 38, 38, 0.65);
+  transition: height 120ms linear;
+}
+
+.alt-timeline__node {
+  background: #0f172a !important;
+  border: 2px solid #1e3a8a !important;
+  color: #f8fafc !important;
+  box-shadow: 0 0 18px rgba(30, 58, 138, 0.55) !important;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.alt-timeline__row:hover .alt-timeline__node {
+  background: #991b1b !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 22px rgba(220, 38, 38, 0.65) !important;
+}
+
+/* Credentials Stack — Prevent Background Card Bleed-Through */
+.coverflow-card--center {
+  border-color: rgba(220, 38, 38, 0.55) !important;
+  background: rgba(10, 14, 23, 0.96) !important;
+  backdrop-filter: blur(24px) !important;
+}
+
+.coverflow-card--left-1,
+.coverflow-card--right-1 {
+  opacity: 0.25 !important;
+  filter: blur(2px);
+}
+
+.coverflow-card--left-1 {
+  transform: translateX(-52%) scale(0.92) rotateY(14deg) !important;
+}
+
+.coverflow-card--right-1 {
+  transform: translateX(52%) scale(0.92) rotateY(-14deg) !important;
+}
+
+.coverflow-card--left-2,
+.coverflow-card--right-2 {
+  opacity: 0.12 !important;
+  filter: blur(3px);
+}
+
+.coverflow-card__issuer-pill,
+.coverflow-meta__type {
+  background: rgba(220, 38, 38, 0.14) !important;
+  border-color: rgba(220, 38, 38, 0.35) !important;
+  color: #f87171 !important;
+}
+
+.coverflow-thumb--active,
+.coverflow-thumb:hover {
+  border-color: #dc2626 !important;
+  background: rgba(220, 38, 38, 0.16) !important;
+  color: #f87171 !important;
+}
+
+.case-study-live-btn:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+/* Contact Highlight Bar */
+.contact-dynamic-box__highlight {
+  border-left-color: #dc2626 !important;
+  background: rgba(220, 38, 38, 0.08) !important;
+}
+
+.connect-modal input:focus,
+.connect-modal textarea:focus {
+  border-color: #dc2626 !important;
+}

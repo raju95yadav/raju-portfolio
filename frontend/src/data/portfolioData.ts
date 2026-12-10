@@ -4,10 +4,10 @@ export const PORTFOLIO_DATA = {
   hero: {
     greeting: "Hi, I'm",
     name: "Shivam Kumar",
-    role: "Software Engineer | Full-Stack Developer",
-    headline: "Engineering scalable web systems, from database to UI.",
+    role: "SOFTWARE ENGINEER | FULL-STACK DEVELOPER",
+    headline: "Full-stack systems engineered for low latency and clean execution.",
     intro:
-      "I build web applications, backend services, and REST APIs with React.js, Node.js, Python, and SQL/NoSQL databases. I focus on practical features, clean code, and reliable user experiences.",
+      "I architect end-to-end web applications, event-driven APIs, and applied NLP/ML pipelines using React, Node.js, FastAPI, and SQL/NoSQL databases.",
     supporting:
       "From booking workflows and NLP-powered resume analysis to authenticated APIs, I work across the interface, backend, and data layer.",
     // availability:
@@ -16,7 +16,7 @@ export const PORTFOLIO_DATA = {
   },
   about: {
     paragraphs: [
-      "Final-year B.Tech CSE student at GGV Bilaspur with a strong grip on DSA, DBMS, OS, and Networks—focused on turning core CS concepts into working software.",
+      "Final-year B.Tech CSE student at GGV Bilaspur with a strong grip on DSA, DBMS, OS, and Networks, focused on turning core CS concepts into working software.",
       // "Diving deeper into system design and backend architecture while looking for SDE / Full-Stack opportunities to ship real-world products.",
     ],
   },
@@ -115,6 +115,7 @@ export const PORTFOLIO_DATA = {
       },
       stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Google OAuth", "Tailwind CSS"],
       githubUrl: "https://github.com/shivamkumar1104/EQUALIRIO",
+      liveUrl: "https://equalirio.onrender.com",
     },
     {
       id: "resumeiq",
@@ -140,6 +141,8 @@ export const PORTFOLIO_DATA = {
         authOrMl: "NLP, Sentence Transformers",
       },
       stack: ["Python", "FastAPI", "React.js", "NLP", "Sentence Transformers"],
+      githubUrl: "https://github.com/shivamkumar1104/Resume_IQ",
+      liveUrl: "https://resume-iq-frontend-zvqb.onrender.com",
     },
     {
       id: "palm-oil-simulator",
@@ -168,7 +171,7 @@ export const PORTFOLIO_DATA = {
   achievements: [
     {
       id: "sih-2025",
-      title: "National Grand Finalist — Smart India Hackathon 2025",
+      title: "National Grand Finalist: Smart India Hackathon 2025",
       issuer: "Ministry of Education, Government of India",
       year: "2025",
       description:
@@ -188,7 +191,7 @@ export const PORTFOLIO_DATA = {
       issuer: "C-DAC Noida",
       year: "2025",
       description:
-        "Completed training in security fundamentals, network analysis, and vulnerability assessment—principles applied directly to building secure web APIs.",
+        "Completed training in security fundamentals, network analysis, and vulnerability assessment, applying these principles directly to secure web APIs.",
       credentialPath: "/certificates/cdac-ethical-hacking-training.pdf",
     },
     {

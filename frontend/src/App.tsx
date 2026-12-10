@@ -1,6 +1,5 @@
 import { useState } from "react";
 import "./App.css";
-import CursorTrail from "./components/animation/CursorTrail";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { PortfolioBackground } from "./components/PortfolioBackground";
@@ -14,7 +13,6 @@ export default function App() {
   return (
     <div className="portfolio-app">
       <PortfolioBackground />
-      <CursorTrail className="cursor-trail" />
       <Navbar />
       <HomePage onOpenResume={() => setResumeOpen(true)} />
       <Footer
