@@ -7,6 +7,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import {
   Activity,
   ArrowDownRight,
@@ -410,6 +411,19 @@ export function HomePage({ onOpenResume }: HomePageProps) {
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [visibleCredentials.length, inspectCred, connectOpen, selectedProject]);
+
+  useEffect(() => {
+    if (!connectOpen) return;
+    document.body.style.overflow = "hidden";
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setConnectOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.body.style.overflow = "unset";
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [connectOpen]);
 
   const handleCardPointerMove = (e: MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -1229,127 +1243,137 @@ export function HomePage({ onOpenResume }: HomePageProps) {
           </div>
         </div>
 
-        {/* Interactive Collaboration Form Modal */}
-        {connectOpen && (
-          <div
-            className="connect-modal-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="connect-modal-title"
-          >
-            <div className="connect-modal">
-              <div className="connect-modal__header">
-                <div>
-                  <p className="eyebrow">DIRECT PROJECT &amp; HIRING INQUIRY</p>
-                  <h3 id="connect-modal-title">Let’s start a conversation</h3>
+        {/* Interactive Collaboration Form Modal via React Portal */}
+        {connectOpen &&
+          createPortal(
+            <div
+              className="fixed inset-0 z-[9999] bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="connect-modal-title"
+              onMouseDown={(e) => {
+                if (e.target === e.currentTarget) setConnectOpen(false);
+              }}
+            >
+              <div className="connect-modal relative w-full max-w-lg max-h-[90dvh] flex flex-col rounded-t-2xl sm:rounded-2xl bg-[#0B0F19] border border-white/15 overflow-hidden !p-0">
+                <div className="sticky top-0 z-20 flex items-center justify-between px-5 py-4 bg-[#0B0F19]/95 backdrop-blur-md border-b border-white/10">
+                  <div>
+                    <p className="eyebrow">DIRECT PROJECT &amp; HIRING INQUIRY</p>
+                    <h3 id="connect-modal-title" className="text-lg font-semibold text-white m-0">
+                      Let&apos;s start a conversation
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    className="w-9 h-9 rounded-lg bg-white/10 hover:bg-red-600/30 border border-white/15 text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                    aria-label="Close modal"
+                    onClick={() => setConnectOpen(false)}
+                  >
+                    <X size={18} />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  className="header-icon-btn"
-                  aria-label="Close form"
-                  onClick={() => setConnectOpen(false)}
+
+                <form
+                  className="connect-modal__form flex-1 overflow-y-auto overscroll-contain px-5 py-5 pb-8 space-y-4"
+                  onSubmit={handleConnectSubmit}
                 >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <form className="connect-modal__form" onSubmit={handleConnectSubmit}>
-                <div className="form-group">
-                  <label>1. What do you want from me?</label>
-                  <div className="choice-chips">
-                    {SERVICE_OPTIONS.map((option) => (
-                      <button
-                        key={option}
-                        type="button"
-                        className={`choice-chip ${
-                          selectedService === option ? "choice-chip--active" : ""
-                        }`}
-                        onClick={() => setSelectedService(option)}
-                      >
-                        {option}
-                      </button>
-                    ))}
-                  </div>
-                  <input
-                    type="text"
-                    value={customNeed}
-                    onChange={(e) => setCustomNeed(e.target.value)}
-                    placeholder="Or type your specific requirement..."
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="help-details">2. How can I help you?</label>
-                  <textarea
-                    id="help-details"
-                    rows={3}
-                    required
-                    value={helpDetails}
-                    onChange={(e) => setHelpDetails(e.target.value)}
-                    placeholder="Briefly describe your project goals, timeline, or open role..."
-                  />
-                </div>
-
-                <div className="connect-modal__grid-2">
                   <div className="form-group">
-                    <label htmlFor="client-name">Your Name</label>
+                    <label>1. What do you want from me?</label>
+                    <div className="choice-chips">
+                      {SERVICE_OPTIONS.map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          className={`choice-chip ${
+                            selectedService === option ? "choice-chip--active" : ""
+                          }`}
+                          onClick={() => setSelectedService(option)}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                    </div>
                     <input
-                      id="client-name"
                       type="text"
-                      required
-                      value={clientName}
-                      onChange={(e) => setClientName(e.target.value)}
-                      placeholder="Enter your name"
+                      value={customNeed}
+                      onChange={(e) => setCustomNeed(e.target.value)}
+                      placeholder="Or type your specific requirement..."
                     />
                   </div>
+
                   <div className="form-group">
-                    <label htmlFor="client-whatsapp">Your WhatsApp Number</label>
-                    <input
-                      id="client-whatsapp"
-                      type="tel"
+                    <label htmlFor="help-details">2. How can I help you?</label>
+                    <textarea
+                      id="help-details"
+                      rows={3}
                       required
-                      value={clientWhatsapp}
-                      onChange={(e) => setClientWhatsapp(e.target.value)}
-                      placeholder="+91 98765 43210"
+                      value={helpDetails}
+                      onChange={(e) => setHelpDetails(e.target.value)}
+                      placeholder="Briefly describe your project goals, timeline, or open role..."
                     />
                   </div>
-                </div>
 
-                <div className="form-group">
-                  <label htmlFor="client-email">Your Email Address</label>
-                  <input
-                    id="client-email"
-                    type="email"
-                    required
-                    value={clientEmail}
-                    onChange={(e) => setClientEmail(e.target.value)}
-                    placeholder="you@company.com"
-                  />
-                </div>
+                  <div className="connect-modal__grid-2">
+                    <div className="form-group">
+                      <label htmlFor="client-name">Your Name</label>
+                      <input
+                        id="client-name"
+                        type="text"
+                        required
+                        value={clientName}
+                        onChange={(e) => setClientName(e.target.value)}
+                        placeholder="Enter your name"
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="client-whatsapp">Your WhatsApp Number</label>
+                      <input
+                        id="client-whatsapp"
+                        type="tel"
+                        required
+                        value={clientWhatsapp}
+                        onChange={(e) => setClientWhatsapp(e.target.value)}
+                        placeholder="+91 98765 43210"
+                      />
+                    </div>
+                  </div>
 
-                <label className="trust-checkbox">
-                  <input
-                    type="checkbox"
-                    checked={trustedWork}
-                    onChange={(e) => setTrustedWork(e.target.checked)}
-                  />
-                  <span>3. Let’s begin the work with full trust &amp; transparent communication.</span>
-                </label>
+                  <div className="form-group">
+                    <label htmlFor="client-email">Your Email Address</label>
+                    <input
+                      id="client-email"
+                      type="email"
+                      required
+                      value={clientEmail}
+                      onChange={(e) => setClientEmail(e.target.value)}
+                      placeholder="you@company.com"
+                    />
+                  </div>
 
-                <button type="submit" className="btn btn--primary" disabled={isSubmitting}>
-                  <span>{isSubmitting ? "Sending..." : "Send to WhatsApp & Email"}</span>
-                  <Send size={16} />
-                </button>
+                  <label className="trust-checkbox">
+                    <input
+                      type="checkbox"
+                      checked={trustedWork}
+                      onChange={(e) => setTrustedWork(e.target.checked)}
+                    />
+                    <span>3. Let’s begin the work with full trust &amp; transparent communication.</span>
+                  </label>
 
-                {submitNotice && (
-                  <p className="contact-form__feedback" role="status">
-                    {submitNotice}
-                  </p>
-                )}
-              </form>
-            </div>
-          </div>
-        )}
+                  <button type="submit" className="btn btn--primary w-full justify-center" disabled={isSubmitting}>
+                    <span>{isSubmitting ? "Sending..." : "Send to WhatsApp & Email"}</span>
+                    <Send size={16} />
+                  </button>
+
+                  {submitNotice && (
+                    <p className="contact-form__feedback" role="status">
+                      {submitNotice}
+                    </p>
+                  )}
+                </form>
+              </div>
+            </div>,
+            document.body,
+          )}
       </section>
     </main>
   );
