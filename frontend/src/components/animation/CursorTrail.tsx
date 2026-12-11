@@ -109,6 +109,7 @@ export default function CursorTrail({
     const trailCount = Math.max(0, Math.floor(trails));
     let frameId: number | null = null;
     let started = false;
+    let hue = 0;
 
     const resizeCanvas = () => {
       const pixelRatio = window.devicePixelRatio || 1;
@@ -121,15 +122,15 @@ export default function CursorTrail({
       context.globalCompositeOperation = "source-over";
       context.clearRect(0, 0, window.innerWidth, window.innerHeight);
       context.globalCompositeOperation = "lighter";
-      context.strokeStyle =
-        document.documentElement.dataset.theme === "light"
-          ? "rgba(128, 184, 107, 0.12)"
-          : "rgba(229, 231, 194, 0.12)";
-      context.lineWidth = 1;
+      context.lineWidth = 1.1;
 
-      for (const line of lines) {
-        line.update(pointer, dampening, tension);
-        line.draw(context);
+      hue = (hue + 0.65) % 360;
+
+      for (let i = 0; i < lines.length; i += 1) {
+        const lineHue = Math.round((hue + i * 7) % 360);
+        context.strokeStyle = `hsla(${lineHue}, 85%, 60%, 0.14)`;
+        lines[i].update(pointer, dampening, tension);
+        lines[i].draw(context);
       }
 
       frameId = window.requestAnimationFrame(render);
