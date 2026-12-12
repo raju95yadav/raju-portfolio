@@ -1,5 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://shivamfolio.onrender.com/sitemap.xml
-

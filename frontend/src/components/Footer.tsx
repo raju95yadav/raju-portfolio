@@ -1,6 +1,7 @@
 import { ArrowUp, FileDown, Mail } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
 import { SiGithub } from "react-icons/si";
+import { PORTFOLIO_LINKS } from "../data/mediaAndLinks";
 
 interface FooterProps {
   email: string;
@@ -42,14 +43,14 @@ export function Footer({ email, onOpenResume }: FooterProps) {
             style={{ whiteSpace: "nowrap" }}
           >
             <span style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif' }}>
-              Shivam Kumar
+              Raju Kumar
             </span>
           </a>
           <p
             className="site-footer__role text-sm"
             style={{ margin: "2px 0 0 0", lineHeight: 1.4 }}
           >
-            Software Engineer · Full-Stack &amp; AI/ML
+            Full-Stack MERN Developer · Real-Time &amp; AI Systems
           </p>
         </div>
 
@@ -79,7 +80,7 @@ export function Footer({ email, onOpenResume }: FooterProps) {
             >
               <li>
                 <a
-                  href="https://github.com/shivamkumar1104"
+                  href={PORTFOLIO_LINKS.github}
                   target="_blank"
                   rel="noreferrer"
                   title="GitHub"
@@ -89,7 +90,7 @@ export function Footer({ email, onOpenResume }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://www.linkedin.com/in/shivam-kumar-563680292"
+                  href={PORTFOLIO_LINKS.linkedin}
                   target="_blank"
                   rel="noreferrer"
                   title="LinkedIn"

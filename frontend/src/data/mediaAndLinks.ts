@@ -10,42 +10,39 @@
  */
 
 export const PORTFOLIO_MEDIA = {
-  // portrait: "/images/shivam-kumar-portrait.jpeg",
-  favicon: "/favicon.png",
-  resume: "/Shivam_Kumar_Resume.pdf",
+  portrait: "/images/raju-avatar.jpg",
+  favicon: "/favicon.svg",
+  resume: "/Raju_Kumar_Resume.pdf",
   projects: {
-    equalirio: "/images/projects/equalirio.png",
-    resumeiq: "/images/projects/resumeiq.png",
-    "palm-oil-simulator": "/images/projects/palm-oil-simulator.svg",
+    "talk-sphere": "/images/projects/talk-sphere.png",
+    "glam-beauty": "/images/projects/glam-beauty.png",
+    "medledger-ehr": "/images/projects/healthcare-blockchain.jpg",
   } as Record<string, string>,
   certificates: {
-    cdacSecurity: "/certificates/cdac-ethical-hacking-training.pdf",
-    dsaCpp: "/certificates/dsa-cpp-bootcamp.pdf",
-    genAiWebinar: "/certificates/genai-projects-webinar.pdf",
-    inamigosSelection: "/certificates/internshala-graphic-design-selection.pdf",
-    inamigosInternship: "/certificates/inamigos-graphic-design-internship.pdf",
+    nitInternship: "/certificates/nit-internship-2026.pdf",
+    nitInternshipImage: "/certificates/nit-internship-certificate.jpg",
   },
 } as const;
 
 export const PORTFOLIO_LINKS = {
-  github: "https://github.com/shivamkumar1104",
-  linkedin: "https://www.linkedin.com/in/shivam-kumar-563680292",
-  leetcode: "https://leetcode.com/",
-  email: "shivamkumaar2004@gmail.com",
-  phone: "+91-7493056960",
-  whatsappNumber: "7493056960",
+  github: "https://github.com/raju95yadav",
+  linkedin: "https://www.linkedin.com/in/raju-kumar27",
+  email: "rajuyadavsky489@gmail.com",
+  phone: "+91 9576207053",
+  whatsappNumber: "919576207053",
   projects: {
-    equalirio: {
-      github: "https://github.com/shivamkumar1104/EQUALIRIO",
-      live: "https://equalirio.onrender.com",
+    "talk-sphere": {
+      github: "https://github.com/raju95yadav/talk-sphere",
+      live: "https://talk-sphere-pi.vercel.app/",
     },
-    resumeiq: {
-      github: "https://github.com/shivamkumar1104/Resume_IQ",
-      live: "https://resume-iq-frontend-zvqb.onrender.com",
+    "glam-beauty": {
+      github: "https://github.com/raju95yadav/beauty-glam",
+      live: "https://beauty-glam-five.vercel.app",
+      admin: "https://beauty-admin-pied.vercel.app",
     },
-    "palm-oil-simulator": {
+    "medledger-ehr": {
       github: "",
       live: "",
     },
-  } as Record<string, { github?: string; live?: string }>,
+  } as Record<string, { github?: string; live?: string; admin?: string }>,
 } as const;

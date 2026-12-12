@@ -95,6 +95,17 @@ export function ProjectModal({ project, projectIndex = 0, onClose }: ProjectModa
                 LIVE <ExternalLink size={14} />
               </a>
             )}
+            {project.adminUrl && (
+              <a
+                href={project.adminUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="case-study-github-btn"
+                title="Open Admin Portal"
+              >
+                Admin <ExternalLink size={14} />
+              </a>
+            )}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}

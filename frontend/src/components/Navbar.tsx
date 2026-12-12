@@ -150,7 +150,7 @@ export function Navbar() {
         <a href="#home" className="site-header__brand" onClick={() => setActiveId("home")}>
           {/* <span className="site-header__brand-dot" /> */}
           <span style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif' }}>
-            Shivam Kumar
+            Raju Kumar
           </span>
         </a>
 

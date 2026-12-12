@@ -13,26 +13,23 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Award,
-  BrainCircuit,
+  BarChart3,
   Braces,
   Boxes,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Code2,
-  Cpu,
   Database,
   Download,
   ExternalLink,
-  GitBranch,
   Globe,
   GraduationCap,
   Layers,
   Link2,
+  Lock,
   Mail,
   MapPin,
-  MessageSquare,
-  Network,
   Phone,
   Send,
   Server,
@@ -46,26 +43,25 @@ import {
 } from "lucide-react";
 import {
   SiC,
-  SiCss,
+  SiCloudinary,
   SiExpress,
-  SiFastapi,
+  SiFirebase,
   SiGit,
   SiGithub,
+  SiGooglegemini,
   SiJavascript,
   SiMongodb,
-  SiMysql,
   SiNextdotjs,
   SiNodedotjs,
-  SiNumpy,
   SiOpenjdk,
-  SiPandas,
   SiPostman,
-  SiPython,
+  SiRazorpay,
   SiReact,
-  SiRedux,
-  SiSqlite,
+  SiSocketdotio,
   SiTailwindcss,
-  SiTensorflow,
+  SiVercel,
+  SiVite,
+  SiWebrtc,
 } from "react-icons/si";
 import { PORTFOLIO_DATA } from "../data/portfolioData";
 import { PORTFOLIO_LINKS, PORTFOLIO_MEDIA } from "../data/mediaAndLinks";
@@ -77,43 +73,37 @@ import { SectionHeader } from "../components/SectionHeader";
 import { SkillBadge } from "../components/SkillBadge";
 import { SpotlightCard } from "../components/SpotlightCard";
 
-type ProjectFilter = "All" | "Full-Stack" | "AI / ML";
+type ProjectFilter = "All" | "Full-Stack" | "Blockchain";
 type CredentialCategory = "All" | "Hackathons" | "Certifications" | "Skill Badges";
 
 const skillIcons: Record<string, ReactNode> = {
-  Java: <SiOpenjdk color="#f89820" />,
-  Python: <SiPython color="#3776ab" />,
   "JavaScript (ES6+)": <SiJavascript color="#f7df1e" />,
-  SQL: <Database size={14} color="#38bdf8" />,
+  Java: <SiOpenjdk color="#f89820" />,
   C: <SiC color="#659ad2" />,
+  SQL: <Database size={14} color="#38bdf8" />,
   "React.js": <SiReact color="#61dafb" />,
   "Next.js": <SiNextdotjs color="#ffffff" />,
-  CSS3: <SiCss color="#264de4" />,
   "Tailwind CSS": <SiTailwindcss color="#38bdf8" />,
-  "Redux Toolkit": <SiRedux color="#764abc" />,
-  "Context API": <Layers size={14} color="#81e7c2" />,
+  Vite: <SiVite color="#646cff" />,
+  "Socket.io": <SiSocketdotio color="#34d399" />,
+  WebRTC: <SiWebrtc color="#38bdf8" />,
+  Recharts: <BarChart3 size={14} color="#10b981" />,
+  "WaveSurfer.js": <Activity size={14} color="#818cf8" />,
   "Node.js": <SiNodedotjs color="#5fa04e" />,
   "Express.js": <SiExpress color="#e2e8f0" />,
-  FastAPI: <SiFastapi color="#009688" />,
+  MongoDB: <SiMongodb color="#47a248" />,
   "RESTful APIs": <Webhook size={14} color="#81e7c2" />,
   "JWT Authentication": <ShieldCheck size={14} color="#34d399" />,
-  WebSocket: <Activity size={14} color="#38bdf8" />,
-  "Machine Learning": <BrainCircuit size={14} color="#c084fc" />,
-  NLP: <MessageSquare size={14} color="#f472b6" />,
-  TensorFlow: <SiTensorflow color="#ff6f00" />,
-  LSTM: <GitBranch size={14} color="#fb923c" />,
-  "Sentence Transformers": <Sparkles size={14} color="#a78bfa" />,
-  Pandas: <SiPandas color="#e2e8f0" />,
-  NumPy: <SiNumpy color="#4dabcf" />,
-  MongoDB: <SiMongodb color="#47a248" />,
-  MySQL: <SiMysql color="#4479a1" />,
-  SQLite: <SiSqlite color="#38bdf8" />,
-  "Database Schema Design": <Database size={14} color="#81e7c2" />,
-  "Data Structures & Algorithms": <Code2 size={14} color="#81e7c2" />,
-  "Object-Oriented Programming": <Boxes size={14} color="#38bdf8" />,
-  DBMS: <Server size={14} color="#a78bfa" />,
-  "Operating Systems": <Cpu size={14} color="#fbbf24" />,
-  "Computer Networks": <Network size={14} color="#34d399" />,
+  "MongoDB Atlas": <SiMongodb color="#47a248" />,
+  "Google Gemini API": <SiGooglegemini color="#8e75ff" />,
+  Cloudinary: <SiCloudinary color="#3448c5" />,
+  Razorpay: <SiRazorpay color="#3395ff" />,
+  Firebase: <SiFirebase color="#ffca28" />,
+  Vercel: <SiVercel color="#ffffff" />,
+  "Hyperledger Fabric": <Boxes size={14} color="#38bdf8" />,
+  "Smart Contracts": <Code2 size={14} color="#81e7c2" />,
+  IPFS: <Globe size={14} color="#65c2cb" />,
+  "AES-256-CBC": <Lock size={14} color="#f59e0b" />,
   Git: <SiGit color="#f05032" />,
   GitHub: <SiGithub color="#ffffff" />,
   Postman: <SiPostman color="#ff6c37" />,
@@ -121,75 +111,70 @@ const skillIcons: Record<string, ReactNode> = {
 };
 
 function SkillCategoryIcon({ category }: { category: string }) {
-  if (category.includes("AI")) return <BrainCircuit aria-hidden="true" />;
-  if (category.includes("Database")) return <Database aria-hidden="true" />;
+  if (category.includes("AI")) return <Sparkles aria-hidden="true" />;
   if (category.includes("Backend")) return <Server aria-hidden="true" />;
-  if (category.includes("fundamentals")) return <Wrench aria-hidden="true" />;
+  if (category.includes("Blockchain")) return <ShieldCheck aria-hidden="true" />;
+  if (category.includes("Frontend")) return <Layers aria-hidden="true" />;
+  if (category.includes("Tools")) return <Wrench aria-hidden="true" />;
   return <Braces aria-hidden="true" />;
 }
 
 const SERVICE_OPTIONS = [
-  "Full-Stack Web Application",
-  "Frontend / UI Engineering",
-  "Backend & REST API Integration",
-  "Machine Learning & Data Pipeline",
+  "Full-Stack MERN Application",
+  "Real-Time WebRTC & Socket.io System",
+  "E-Commerce & Razorpay Integration",
+  "AI / Gemini API Integration",
 ];
 
 const COMPANY_CAPABILITIES = [
   {
     number: "01",
     icon: Layers,
-    title: "Full-Stack Web Applications",
+    title: "Full-Stack MERN Applications",
     description:
-      "End-to-end React/Next.js + Node/FastAPI architectures, authentication, payments, and role-based dashboards.",
-    tags: ["React.js", "Next.js", "Node.js", "FastAPI"],
+      "End-to-end React/Next.js + Node.js/Express architectures, JWT role-based access control, and MongoDB aggregation pipelines.",
+    tags: ["React.js", "Next.js", "Node.js", "MongoDB"],
   },
   {
     number: "02",
     icon: Server,
-    title: "Scalable REST APIs & Real-Time Systems",
+    title: "Real-Time P2P & AI Systems",
     description:
-      "Low-latency WebSockets, Kafka event pipelines, and normalized SQL/NoSQL schema design.",
-    tags: ["REST APIs", "WebSocket", "Kafka", "MongoDB"],
+      "Low-latency WebRTC audio/video calling, Socket.io event-driven messaging, WaveSurfer.js waveforms, and streaming Gemini AI assistants.",
+    tags: ["Socket.io", "WebRTC", "WaveSurfer.js", "Google Gemini API"],
   },
   {
     number: "03",
-    icon: BrainCircuit,
-    title: "Applied Machine Learning & NLP",
+    icon: BarChart3,
+    title: "Enterprise E-Commerce & Analytics",
     description:
-      "Semantic document search, resume/text parsers, and predictive LSTM time-series forecasting models.",
-    tags: ["NLP", "Sentence Transformers", "TensorFlow", "Python"],
+      "Dual-portal storefronts and Super Admin dashboards with idempotent Razorpay webhooks, Cloudinary media, and Recharts analytics.",
+    tags: ["Razorpay", "JWT RBAC", "Cloudinary", "Recharts"],
   },
   {
     number: "04",
     icon: ShieldCheck,
-    title: "Performance, Security & UI Engineering",
+    title: "Blockchain & Access Control",
     description:
-      "Responsive design systems, OWASP security hardening, technical SEO, and Core Web Vitals optimization.",
-    tags: ["Tailwind CSS", "JWT / OAuth", "Core Web Vitals", "SEO"],
+      "Decentralized smart-contract access control combining client-side AES-256-CBC encryption, IPFS CIDs, and Hyperledger Fabric policies.",
+    tags: ["Hyperledger Fabric", "Smart Contracts", "IPFS", "AES-256-CBC"],
   },
 ];
 
 const EDUCATION_HISTORY = [
   {
-    duration: "July 2023 – March 2027",
-    degree: "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
-    institution: "Guru Ghasidas Vishwavidyalaya, Bilaspur, Chhattisgarh",
-    score: "CGPA: 7.7 / 10",
+    duration: "Oct 2023 – May 2027",
+    degree: "B.Tech in Computer Science & Engineering",
+    institution:
+      "Guru Ghasidas Vishwavidyalaya (GGV, Central University, NAAC A++ Grade), Bilaspur (C.G.)",
+    score: "CGPA: 7.68 / 10 (After Sem VI) • Sem VI SGPA: 7.80",
     highlights: [
-      "Data Structures & Algorithms",
-      "Object-Oriented Programming",
-      "Database Management Systems (DBMS)",
-      "Operating Systems",
-      "Computer Networks",
+      "MERN Stack Development",
+      "Real-Time WebRTC & Socket.io",
+      "REST APIs & JWT RBAC",
+      "Blockchain & Access Control",
+      "DBMS & SQL",
     ],
-  },
-  {
-    duration: "2020 – 2022",
-    degree: "Senior Secondary (Class XII, Science & Mathematics)",
-    institution: "College of Commerce, Arts and Science, Patna, Bihar",
-    score: "Percentage: 80%",
-    highlights: ["Mathematics", "Physics", "Chemistry", "Computer Science"],
   },
 ];
 
@@ -277,8 +262,8 @@ export function HomePage({ onOpenResume }: HomePageProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitNotice, setSubmitNotice] = useState<string | null>(null);
 
-  /* About DSA Count-Up, Experience Scroll Progress & Services Scroll-Reveal */
-  const [dsaCount, setDsaCount] = useState(0);
+  /* About CGPA Count-Up, Experience Scroll Progress & Services Scroll-Reveal */
+  const [cgpaValue, setCgpaValue] = useState(0);
   const [expProgress, setExpProgress] = useState(0);
   const [servicesVisible, setServicesVisible] = useState(false);
   const aboutMetricsRef = useRef<HTMLDivElement>(null);
@@ -315,7 +300,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
         const tick = (now: number) => {
           const progress = Math.min(1, (now - start) / duration);
           const eased = 1 - Math.pow(1 - progress, 3);
-          setDsaCount(Math.round(300 * eased));
+          setCgpaValue(7.68 * eased);
           if (progress < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -441,7 +426,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
       : selectedService;
 
     const summaryText = [
-      `Hi Shivam, I would like to work with you.`,
+      `Hi Raju, I would like to work with you.`,
       `• Name: ${clientName}`,
       `• Looking for: ${finalNeed}`,
       `• How you can help: ${helpDetails}`,
@@ -527,7 +512,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
             </p>
             <h1 className="hero-section__name text-left">{hero.name}</h1>
             <p className="hero-role-bar font-mono text-xs sm:text-sm tracking-[0.14em] text-slate-400 uppercase mt-2 mb-4">
-              SOFTWARE ENGINEER <span className="text-red-500 font-bold mx-1.5">|</span> FULL-STACK DEVELOPER
+              FULL-STACK MERN DEVELOPER <span className="text-red-500 font-bold mx-1.5">|</span> REAL-TIME &amp; AI SYSTEMS
             </p>
             <h2 className="hero-section__headline text-left">{hero.headline}</h2>
             <p className="hero-section__intro-left">{hero.intro}</p>
@@ -585,14 +570,14 @@ export function HomePage({ onOpenResume }: HomePageProps) {
               <div className="about-focus-cards">
                 <SpotlightCard className="p-4">
                   <div className="flex flex-col gap-1">
-                    <span className="about-focus-card__title">System Design &amp; Backend</span>
-                    <span className="about-focus-card__desc">APIs, auth &amp; data modeling</span>
+                    <span className="about-focus-card__title">Full-Stack MERN &amp; Real-Time</span>
+                    <span className="about-focus-card__desc">React, Node.js, WebRTC &amp; Socket.io</span>
                   </div>
                 </SpotlightCard>
                 <SpotlightCard className="p-4">
                   <div className="flex flex-col gap-1">
-                    <span className="about-focus-card__title">C-DAC Noida</span>
-                    <span className="about-focus-card__desc">Cybersecurity &amp; Penetration Testing</span>
+                    <span className="about-focus-card__title">NIT Jamshedpur Intern &apos;26</span>
+                    <span className="about-focus-card__desc">Blockchain Access Control for EHR</span>
                   </div>
                 </SpotlightCard>
               </div>
@@ -600,26 +585,26 @@ export function HomePage({ onOpenResume }: HomePageProps) {
             <div className="about-card__metrics" ref={aboutMetricsRef}>
               <SpotlightCard className="p-4">
                 <div className="flex flex-col gap-1">
-                  <span className="metric-box__value">{dsaCount}+</span>
-                  <span className="metric-box__label">LeetCode &amp; DSA</span>
+                  <span className="metric-box__value">{cgpaValue.toFixed(2)}</span>
+                  <span className="metric-box__label">CGPA (After Sem VI)</span>
                 </div>
               </SpotlightCard>
               <SpotlightCard className="p-4">
                 <div className="flex flex-col gap-1">
-                  <span className="metric-box__value">SIH &apos;25</span>
-                  <span className="metric-box__label">National Grand Finalist</span>
+                  <span className="metric-box__value">7.80</span>
+                  <span className="metric-box__label">Sem VI SGPA</span>
                 </div>
               </SpotlightCard>
               <SpotlightCard className="p-4">
                 <div className="flex flex-col gap-1">
-                  <span className="metric-box__value">CS Core</span>
-                  <span className="metric-box__label">DSA · DBMS · OS · Networks</span>
+                  <span className="metric-box__value">2027</span>
+                  <span className="metric-box__label">B.Tech CSE @ GGV</span>
                 </div>
               </SpotlightCard>
               <SpotlightCard className="p-4">
                 <div className="flex flex-col gap-1">
-                  <span className="metric-box__value">Full-Stack</span>
-                  <span className="metric-box__label">React · Node · FastAPI</span>
+                  <span className="metric-box__value">NIT JSR</span>
+                  <span className="metric-box__label">Summer Intern &apos;26</span>
                 </div>
               </SpotlightCard>
             </div>
@@ -740,7 +725,7 @@ export function HomePage({ onOpenResume }: HomePageProps) {
             title="Shipped Projects"
           />
           <div className="project-filters" aria-label="Filter projects by category">
-            {(["All", "Full-Stack", "AI / ML"] as ProjectFilter[]).map((category) => (
+            {(["All", "Full-Stack", "Blockchain"] as ProjectFilter[]).map((category) => (
               <button
                 key={category}
                 type="button"
@@ -764,12 +749,13 @@ export function HomePage({ onOpenResume }: HomePageProps) {
               const linkEntry = PORTFOLIO_LINKS.projects[project.id];
               const liveUrl = linkEntry?.live || project.liveUrl;
               const githubUrl = linkEntry?.github || project.githubUrl;
+              const adminUrl = linkEntry?.admin || project.adminUrl;
               const domainLabel =
-                project.id === "equalirio"
-                  ? "equalirio.app"
-                  : project.id === "resumeiq"
-                    ? "resumeiq.ai"
-                    : "sih25-tariff-sim.internal";
+                project.id === "talk-sphere"
+                  ? "talk-sphere-pi.vercel.app"
+                  : project.id === "glam-beauty"
+                    ? "beauty-glam-five.vercel.app"
+                    : "nitjsr-medledger.research";
 
               return (
                 <article
@@ -778,11 +764,19 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                   tabIndex={0}
                   role="button"
                   aria-label={`Open ${project.title} architectural case study`}
-                  onClick={() => setSelectedProject({ project: { ...project, liveUrl, githubUrl }, index: idx })}
+                  onClick={() =>
+                    setSelectedProject({
+                      project: { ...project, liveUrl, githubUrl, adminUrl },
+                      index: idx,
+                    })
+                  }
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setSelectedProject({ project: { ...project, liveUrl, githubUrl }, index: idx });
+                      setSelectedProject({
+                        project: { ...project, liveUrl, githubUrl, adminUrl },
+                        index: idx,
+                      });
                     }
                   }}
                 >
@@ -812,9 +806,9 @@ export function HomePage({ onOpenResume }: HomePageProps) {
                       <div className="project-case-card__fallback">{project.title}</div>
                     )}
 
-                    {project.id === "palm-oil-simulator" && (
+                    {project.id === "medledger-ehr" && (
                       <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold tracking-wider bg-red-600/90 text-white border border-red-400/40 shadow-md">
-                        SIH &apos;25 GRAND FINALIST
+                        NIT JSR &apos;26 RESEARCH
                       </span>
                     )}
 
@@ -1198,8 +1192,8 @@ export function HomePage({ onOpenResume }: HomePageProps) {
             <h2 className="contact-dynamic-box__heading">Let’s build something together.</h2>
             <p className="contact-dynamic-box__highlight">
               <strong>
-                Available for Software Engineering roles, Full-Stack product builds, and backend
-                integrations. Let&apos;s build and ship reliable software.
+                Open to Full-Stack and Frontend engineering roles, project collaborations, and
+                impactful MERN systems. Let&apos;s build and ship reliable software.
               </strong>
             </p>
           </div>

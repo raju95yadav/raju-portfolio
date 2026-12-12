@@ -414,7 +414,7 @@ export function AstrolabeClock() {
       {/* 7. Live IST Engineering Status Pill */}
       <div className="relative z-20 -mt-3 inline-flex items-center rounded-full border border-white/10 bg-[#0A0E17]/85 px-4 py-1.5 backdrop-blur-md">
         <span className="font-mono text-[11px] tracking-[0.1em] text-slate-300">
-          BILASPUR, IN · IST {istTime} · OPEN TO SDE ROLES
+          BILASPUR, IN · IST {istTime} · OPEN TO FULL-STACK ROLES
         </span>
       </div>
     </div>

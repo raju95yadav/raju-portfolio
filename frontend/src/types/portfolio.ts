@@ -27,7 +27,7 @@ export interface ProjectItem {
   title: string;
   tagline: string;
   badge?: string;
-  category: "Full-Stack" | "AI / ML";
+  category: "Full-Stack" | "Blockchain";
   description: string;
   problem: string;
   solution: string;
@@ -36,6 +36,7 @@ export interface ProjectItem {
   stack: string[];
   githubUrl?: string;
   liveUrl?: string;
+  adminUrl?: string;
 }
 
 export interface AchievementItem {

@@ -43,12 +43,12 @@ export function ResumeModal({ open, resumePath, onClose }: ResumeModalProps) {
         <div className="connect-modal__header">
           <div>
             <p className="eyebrow">RESUME PREVIEW</p>
-            <h3 id="resume-modal-title">Shivam Kumar - Resume</h3>
+            <h3 id="resume-modal-title">Raju Kumar - Resume</h3>
           </div>
           <div className="case-study-modal__actions">
             <a
               href={resumePath}
-              download="Shivam_Kumar_Resume.pdf"
+              download="Raju_Kumar_Resume.pdf"
               className="btn btn--primary btn--small"
             >
               <Download size={14} /> Download PDF
@@ -66,7 +66,7 @@ export function ResumeModal({ open, resumePath, onClose }: ResumeModalProps) {
 
         <div className="inspect-modal__viewer" style={{ height: "min(72vh, 640px)", marginTop: 0 }}>
           <iframe
-            title="Shivam Kumar Resume"
+            title="Raju Kumar Resume"
             src={`${resumePath}#toolbar=0&navpanes=0`}
           />
         </div>

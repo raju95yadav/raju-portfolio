@@ -7,8 +7,8 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const OWNER_EMAIL = process.env.OWNER_EMAIL || "shivamkumaar2004@gmail.com";
-const OWNER_WHATSAPP = process.env.OWNER_WHATSAPP || "917493056960";
+const OWNER_EMAIL = process.env.OWNER_EMAIL || "rajuyadavsky489@gmail.com";
+const OWNER_WHATSAPP = process.env.OWNER_WHATSAPP || "919576207053";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -16,7 +16,6 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://shivamfolio.onrender.com",
       process.env.FRONTEND_URL,
     ].filter(Boolean),
     methods: ["GET", "POST", "OPTIONS"],
@@ -53,7 +52,7 @@ app.post("/api/contact", async (req, res) => {
     : "Initial discussion";
 
   const summaryText = [
-    `Hi Shivam, I would like to work with you.`,
+    `Hi Raju, I would like to work with you.`,
     `• Name: ${clientName}`,
     `• Looking for: ${finalNeed}`,
     `• How you can help: ${helpDetails}`,
