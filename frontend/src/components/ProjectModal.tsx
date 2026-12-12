@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { AlertTriangle, CheckCircle2, ExternalLink, Layers, Wrench, X } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import type { ProjectItem } from "../types/portfolio";
@@ -27,7 +28,7 @@ export function ProjectModal({ project, projectIndex = 0, onClose }: ProjectModa
     };
   }, [project, onClose]);
 
-  if (!project) return null;
+  if (!project || typeof document === "undefined") return null;
 
   const architectureDecisions = [
     project.architecture.frontend && {
@@ -56,7 +57,7 @@ export function ProjectModal({ project, projectIndex = 0, onClose }: ProjectModa
           detail: f,
         }));
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop case-study-backdrop"
       role="presentation"
@@ -187,6 +188,7 @@ export function ProjectModal({ project, projectIndex = 0, onClose }: ProjectModa
           </div>
         </div>
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }

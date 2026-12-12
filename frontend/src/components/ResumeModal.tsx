@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Download, X } from "lucide-react";
 
 interface ResumeModalProps {
@@ -24,9 +25,9 @@ export function ResumeModal({ open, resumePath, onClose }: ResumeModalProps) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       className="connect-modal-backdrop"
       role="presentation"
@@ -72,6 +73,7 @@ export function ResumeModal({ open, resumePath, onClose }: ResumeModalProps) {
         </div>
 
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }

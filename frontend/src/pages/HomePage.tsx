@@ -250,6 +250,22 @@ export function HomePage({ onOpenResume }: HomePageProps) {
   const [activeCredIndex, setActiveCredIndex] = useState(0);
   const [inspectCred, setInspectCred] = useState<AchievementItem | null>(null);
 
+  useEffect(() => {
+    if (!inspectCred) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setInspectCred(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [inspectCred]);
+
   /* Interactive "Let's Connect" Modal Form State */
   const [connectOpen, setConnectOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(SERVICE_OPTIONS[0]);
@@ -1054,54 +1070,93 @@ export function HomePage({ onOpenResume }: HomePageProps) {
         </div>
 
         {/* Lightbox Inspect Modal — Opens Certificate Inside Website */}
-        {inspectCred && (
-          <div
-            className="connect-modal-backdrop"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="inspect-cred-title"
-            onClick={() => setInspectCred(null)}
-          >
-            <div className="connect-modal inspect-modal" onClick={(e) => e.stopPropagation()}>
-              <div className="connect-modal__header">
-                <div>
-                  <p className="eyebrow">
-                    {inspectCred.issuer} · REF #{inspectCred.id.toUpperCase()}
-                  </p>
-                  <h3 id="inspect-cred-title">{inspectCred.title}</h3>
-                </div>
-                <button
-                  type="button"
-                  className="header-icon-btn"
-                  aria-label="Close inspection modal"
-                  onClick={() => setInspectCred(null)}
-                >
-                  <X size={18} />
-                </button>
-              </div>
-              <div className="inspect-modal__card">
-                <div className="inspect-modal__meta-row">
-                  <span className="inspect-modal__year">Issued: {inspectCred.year}</span>
-                  <span className="inspect-modal__ref">Credential ID: {inspectCred.id}</span>
-                </div>
-                <p className="inspect-modal__desc">{inspectCred.description}</p>
-                {inspectCred.credentialPath && (
-                  <div className="inspect-modal__viewer">
-                    <iframe
-                      title={inspectCred.title}
-                      src={`${inspectCred.credentialPath}#toolbar=0&navpanes=0`}
-                    />
+        {inspectCred &&
+          typeof document !== "undefined" &&
+          createPortal(
+            <div
+              className="connect-modal-backdrop"
+              role="presentation"
+              onMouseDown={(e) => {
+                if (e.target === e.currentTarget) setInspectCred(null);
+              }}
+            >
+              <div
+                className="connect-modal inspect-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="inspect-cred-title"
+              >
+                <div className="connect-modal__header">
+                  <div>
+                    <p className="eyebrow">
+                      {inspectCred.issuer} · REF #{inspectCred.id.toUpperCase()}
+                    </p>
+                    <h3 id="inspect-cred-title">{inspectCred.title}</h3>
                   </div>
-                )}
+                  <button
+                    type="button"
+                    className="header-icon-btn"
+                    aria-label="Close inspection modal"
+                    onClick={() => setInspectCred(null)}
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                <div className="inspect-modal__body">
+                  <div className="inspect-modal__card">
+                    <div className="inspect-modal__meta-row">
+                      <span className="inspect-modal__year">Issued: {inspectCred.year}</span>
+                      <span className="inspect-modal__ref">Credential ID: {inspectCred.id}</span>
+                    </div>
+                    <p className="inspect-modal__desc">{inspectCred.description}</p>
+                    {inspectCred.credentialPath && (
+                      <div className="inspect-modal__viewer">
+                        {/\.(png|jpe?g|webp|gif|svg)$/i.test(inspectCred.credentialPath) ? (
+                          <img
+                            src={inspectCred.credentialPath}
+                            alt={inspectCred.title}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <iframe
+                            title={inspectCred.title}
+                            src={`${inspectCred.credentialPath}#view=FitH&toolbar=0&navpanes=0`}
+                          />
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="inspect-modal__actions">
+                  <span className="cert-scroll-card__verified">
+                    <CheckCircle2 size={15} /> Verified Credential
+                  </span>
+                  {inspectCred.credentialPath && (
+                    <div className="inspect-modal__cta-group">
+                      <a
+                        href={inspectCred.credentialPath}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn--secondary btn--small"
+                      >
+                        Open Full View <ExternalLink size={14} />
+                      </a>
+                      <a
+                        href={inspectCred.credentialPath}
+                        download
+                        className="btn btn--primary btn--small"
+                      >
+                        <Download size={14} /> Download
+                      </a>
+                    </div>
+                  )}
+                </div>
               </div>
-              <div className="inspect-modal__actions">
-                <span className="cert-scroll-card__verified">
-                  <CheckCircle2 size={15} /> Verified Credential
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
+            </div>,
+            document.body,
+          )}
       </section>
 
       {/* 7. EDUCATION */}
