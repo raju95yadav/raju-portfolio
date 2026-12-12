@@ -2,6 +2,10 @@
   "engines": {
     "node": "22.x"
   },
+  "scripts": {
+    "postinstall": "npm --prefix backend install",
+    "start": "npm --prefix backend start"
+  },
   "dependencies": {
     "framer-motion": "^15.0.2",
     "lucide-react": "^1.89.0",
